@@ -66,28 +66,46 @@ body:has(.barra-cierre:not([hidden])){padding-top:38px}
 .precio s{font-size:26px;color:rgba(255,255,255,.5);text-decoration-color:var(--rosa);text-decoration-thickness:3px}
 .precio b{font-size:72px;letter-spacing:-.03em}
 .precio small{font-size:20px;margin-left:6px;letter-spacing:0}
-.precio-nota{text-align:center;font-size:15px;color:var(--gris);margin-top:8px}
+.precio-nota{text-align:center;font-size:15px;color:var(--gris);margin-top:8px;text-wrap:balance}
 .precio-nota b{color:#fff}
 .off{font-family:var(--display);font-weight:800;font-size:34px;line-height:1;letter-spacing:-.02em;color:#FFE14D;text-align:center;transform:rotate(-3deg);margin:0 0 10px}
 .off small{display:block;font-family:var(--mano);font-weight:700;font-size:24px;letter-spacing:0;color:#fff;margin-top:2px}
 
 /* HERO */
-.hero{position:relative;padding:30px 0 44px;background:radial-gradient(90% 46% at 50% 0%,#3a0c22 0%,var(--negro) 72%)}
-.hero h1{font-size:clamp(44px,13vw,66px);margin-bottom:14px}
-.hero .sub{font-size:18px;color:#E7DEE2;max-width:430px;margin:0 auto}
-.hero-foto{position:relative;margin:6px auto -120px;max-width:480px;
-  -webkit-mask-image:linear-gradient(#000 60%,transparent 94%);mask-image:linear-gradient(#000 60%,transparent 94%)}
+/* Compacto en celular: el precio y el botón caben en la primera pantalla */
+.hero{position:relative;padding:16px 0 34px;background:radial-gradient(90% 46% at 50% 0%,#3a0c22 0%,var(--negro) 72%)}
+.hero .bf-logo{width:112px;margin-bottom:12px}
+.hero h1{font-size:clamp(34px,10.4vw,44px);margin-bottom:8px}
+.hero .sub{font-size:16px;line-height:1.42;color:#E7DEE2;max-width:340px;margin:0 auto;text-wrap:balance}
+.hero-foto{position:relative;margin:4px auto -84px;max-width:min(60vw,250px);
+  -webkit-mask-image:linear-gradient(#000 52%,transparent 92%);mask-image:linear-gradient(#000 52%,transparent 92%)}
+.hero .off{font-size:28px;margin-bottom:4px}
+.hero .precio b{font-size:62px}
+.hero .precio s{font-size:23px}
+.hero .precio-nota{font-size:14px;margin-top:2px}
+/* Pantallas bajitas (navegador de Instagram, teléfonos chicos): la foto cede espacio al botón */
+@media (max-height:720px) and (max-width:699px){.hero-foto{max-width:46vw;margin-bottom:-66px}}
+@media (min-width:700px){
+  .hero{padding:30px 0 44px}
+  .hero .bf-logo{width:190px;margin-bottom:22px}
+  .hero h1{font-size:66px;margin-bottom:14px}
+  .hero .sub{font-size:18px;max-width:430px}
+  .hero-foto{max-width:400px;margin-bottom:-120px}
+  .hero .off{font-size:34px;margin-bottom:10px}
+  .hero .precio b{font-size:72px}
+  .hero .precio s{font-size:26px}
+}
 .retos-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px -8px 10px}
 .retos-fotos img{width:100%;aspect-ratio:9/14;object-fit:cover;object-position:top;border-radius:10px}
 .retos-fotos img:nth-child(2){transform:translateY(-12px)}
 .hero{overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:url(/assets/black-friday/muro-fondo.webp) center top/cover no-repeat;opacity:.42}
 .hero::after{content:"";position:absolute;inset:0;background:
-  radial-gradient(70% 30% at 50% 21%,rgba(9,9,10,.9) 0%,rgba(9,9,10,.55) 70%,transparent 100%),
+  radial-gradient(80% 34% at 50% 16%,rgba(9,9,10,.9) 0%,rgba(9,9,10,.55) 70%,transparent 100%),
   linear-gradient(rgba(58,12,34,.55) 0%,rgba(9,9,10,.35) 30%,rgba(9,9,10,.5) 62%,#09090A 86%)}
 .hero>*{position:relative;z-index:1}
 .hero-pie{position:relative}
-.hero .cta{margin-top:20px}
+.hero .cta{margin-top:14px}
 
 /* Lista "te suena" y renglones con línea */
 .renglones{list-style:none;margin:26px 0}
@@ -248,8 +266,7 @@ footer{padding:28px 0 96px;text-align:center;font-size:12px;color:rgba(255,255,2
 /* "Menos de $12 al día": se destaca con tamaño y color, sin caja */
 .al-dia{font-family:var(--display);font-weight:800;font-size:38px;line-height:1;letter-spacing:-.02em;color:#FFE14D;text-align:center}
 .al-dia small{display:block;font-family:var(--mano);font-weight:700;font-size:26px;letter-spacing:0;color:#fff;margin-bottom:2px}
-.hero .al-dia{transform:rotate(-3deg);margin:22px 0 0;font-size:clamp(28px,8.6vw,38px);white-space:nowrap}
-.hero .al-dia small{white-space:normal}
+.hero .al-dia{transform:rotate(-2deg);margin:6px 0 0;font-size:25px;white-space:nowrap}
 .roja .al-dia{margin:6px 0 4px;font-size:clamp(26px,8.2vw,36px);white-space:nowrap}
 .oferta .anual .off{font-size:44px;margin:4px 0 12px}
 
@@ -273,6 +290,19 @@ footer{padding:28px 0 96px;text-align:center;font-size:12px;color:rgba(255,255,2
 .casa span.solo-casa{display:inline}
 .regalo{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.01em;color:var(--rosa2);text-align:center;margin:18px auto 0;max-width:400px}
 .regalo small{display:block;font-family:var(--mano);font-weight:700;font-size:24px;letter-spacing:0;color:#fff;margin-bottom:4px}
+.hero .regalo{font-size:19px;margin-top:10px}
+.hero .regalo small{font-size:21px;margin-bottom:2px}
+
+/* Resumen de la oferta, justo debajo del hero */
+.resumen{padding:6px 0 58px}
+.resumen h2{font-size:clamp(28px,7.6vw,38px);margin-bottom:0}
+.resumen .incluye{margin-top:20px}
+.resumen .incluye b{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+.resumen .todo-por{margin-top:26px}
+.resumen .cta{margin-top:16px}
+.ver-oferta{display:block;width:max-content;margin:18px auto 0;font-size:15px;font-weight:600;color:var(--rosa2);text-decoration:underline;text-underline-offset:4px}
+.evidencia .muro:first-of-type{margin-top:26px}
+.evidencia .nota{margin-top:16px}
 </style>
 <script>
 /* Canal influencer: se marca antes de pintar para que no parpadee el precio */
@@ -301,11 +331,9 @@ if(c==="regresoacasa")document.documentElement.classList.add("casa")})();
       </g>
     </svg>
     <h1 class="no-casa">Que 2027 sí sea <span class="hl">tu año.</span></h1>
-    <p class="sub no-casa">Da el primer paso en diciembre: acceso total a FTN + 3 retos guiados por Bren, <b>al mejor precio del año.</b></p>
+    <p class="sub no-casa">Empieza en diciembre: 3 meses de FTN + 3 retos con Bren, <b>al mejor precio del año.</b></p>
     <h1 class="solo-casa">Hermana, <span class="hl">regresa a casa.</span></h1>
     <p class="sub solo-casa">Hace tiempo que no hacemos un reto juntas y te extrañamos. Armé 90 días para acompañarte mes a mes: acceso total a FTN + 3 retos, <b>al mejor precio del año.</b></p>
-    <p class="al-dia no-inf"><small>Te sale en</small>menos de $12 al día</p>
-    <p class="regalo solo-casa"><small>Y por haber sido parte de la comunidad</small>+ Kit de 8 recetarios digitales, gratis</p>
   </div>
   <div class="hero-foto">
     <img src="/assets/black-friday/bren-bf.webp" width="1100" height="1101" alt="Bren, coach de FTN" fetchpriority="high">
@@ -313,13 +341,35 @@ if(c==="regresoacasa")document.documentElement.classList.add("casa")})();
   <div class="in hero-pie">
     <p class="off">+40% OFF</p>
     <div class="precio no-inf"><s>$1,797</s><b>$997<small>MXN</small></b></div>
-    <p class="precio-nota no-inf">3 meses completos · <b>menos de $12 al día</b></p>
+    <p class="al-dia no-inf">Menos de $12 al día</p>
+    <p class="precio-nota no-inf">3 meses completos</p>
     <div class="precio dia solo-inf"><i>Menos de</i><b>$12<small>al día</small></b></div>
     <p class="precio-nota solo-inf"><b>$997 MXN</b> por 3 meses completos · antes <s>$1,797</s></p>
+    <p class="regalo solo-casa"><small>Y por haber sido parte de la comunidad</small>+ Kit de 8 recetarios digitales, gratis</p>
     <a class="cta js-checkout" data-plan="trimestral" href="#oferta"><span class="no-inf no-casa">Quiero dar el primer paso</span><span class="solo-inf">Quiero entrar por $12 al día</span><span class="solo-casa">Quiero regresar a casa</span></a>
     <p class="cta-sub">Pago seguro · Suscripción trimestral, cancela cuando quieras</p>
   </div>
 </header>
+
+<!-- 1b · RESUMEN DE LA OFERTA: lo esencial sin tener que bajar hasta los precios -->
+<section class="resumen centro" id="resumen">
+  <div class="in">
+    <h2>Esto es lo que te llevas hoy</h2>
+    <ul class="incluye">
+      <li><b>3 meses de FTN completo</b><span>Todas las clases, plan de comida y +1,000 recetas con lista del súper.</span></li>
+      <li><b>3 retos guiados por Bren</b><span>Reto 4x4 desde el 30 de noviembre, Reset en enero y 2% en febrero.</span></li>
+      <li><b>Entrenos de 30 a 40 minutos</b><span>En tu sala o en el gym, aunque lleves mucho sin entrenar.</span></li>
+      <li><b>Comunidad de hermanas</b><span>Más de 60,000 mujeres ya entrenan con Bren.</span></li>
+      <li class="solo-casa"><b>Kit de 8 recetarios digitales</b><span>Gratis, por haber sido parte de la comunidad.</span></li>
+    </ul>
+    <p class="todo-por no-inf">Todo, por <s>$1,797</s> <b>$997</b></p>
+    <p class="todo-por solo-inf">Todo, por menos de <b>$12</b> al día</p>
+    <p class="precio-nota solo-inf"><b>$997 MXN</b> por los 3 meses · antes <s>$1,797</s></p>
+    <a class="cta js-checkout" data-plan="trimestral" href="#oferta"><span class="no-inf">Quiero entrar · $997</span><span class="solo-inf">Entrar por $12 al día</span></a>
+    <p class="cta-sub">Pago seguro · Suscripción trimestral, cancela cuando quieras</p>
+    <a class="ver-oferta" href="#oferta">Ver la oferta completa</a>
+  </div>
+</section>
 
 <!-- 2 · CARTA: este año -->
 <section class="sec tinta">
@@ -490,6 +540,23 @@ if(c==="regresoacasa")document.documentElement.classList.add("casa")})();
   <div class="in">
     <h2 class="sube">¿Y tendré <span class="hl">resultados?</span></h2>
     <p class="sube" style="color:#E7DEE2">Mira: estos son solo algunos de los resultados que han tenido en la comunidad. Mujeres con la vida igual de llena que la tuya.</p>
+    <div class="muro sube">
+      <img src="/assets/black-friday/cambio-01.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-02.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-03.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-04.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-05.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-06.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-07.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-08.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-09.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
+    </div>
+    <div class="muro tres sube">
+      <img src="/assets/black-friday/cambio-10.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-11.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
+      <img src="/assets/black-friday/cambio-12.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
+    </div>
+    <p class="nota sube">Alumnas de retos de FTN. Cada cuerpo responde distinto: no prometemos kilos, prometemos un sistema que, si lo cumples, da resultados.</p>
     <p class="numerote sube">+60,000</p>
     <p class="sube" style="margin-top:0;color:#fff;font-weight:600">fithatoneras ya entrenan con Bren</p>
     <p class="toca sube">Toca cualquier captura para leerla en grande.</p>
@@ -555,29 +622,12 @@ if(c==="regresoacasa")document.documentElement.classList.add("casa")})();
       <img class="sube ancha" src="/assets/black-friday/evidencia/e09.webp" width="1000" height="879" alt="Testimonio de una alumna de FTN: “Aunque no fue perfecto. me gustan mis resultados”" loading="lazy">
       <img class="sube ancha" src="/assets/black-friday/evidencia/e10.webp" width="1000" height="1114" alt="Testimonio de una alumna de FTN: “No solo fue un cambio físico. mental para soltar todo”" loading="lazy">
     </div>
-    <div class="muro sube">
-      <img src="/assets/black-friday/cambio-01.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-02.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-03.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-04.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-05.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-06.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-07.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-08.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-09.webp" width="522" height="414" alt="Antes y después de una alumna de FTN" loading="lazy">
-    </div>
-    <div class="muro tres sube">
-      <img src="/assets/black-friday/cambio-10.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-11.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
-      <img src="/assets/black-friday/cambio-12.webp" width="366" height="366" alt="Antes y después de una alumna de FTN" loading="lazy">
-    </div>
     <div class="caras sube">
       <figure><img src="/assets/4x4v2/t-Cecy.jpg" width="160" height="160" alt="" loading="lazy"><figcaption>Cecy</figcaption></figure>
       <figure><img src="/assets/4x4v2/t-Yael.jpg" width="160" height="160" alt="" loading="lazy"><figcaption>Yael</figcaption></figure>
       <figure><img src="/assets/4x4v2/t-AnaLu-cuadro.jpg" width="160" height="160" alt="" loading="lazy"><figcaption>Ana Lu</figcaption></figure>
       <figure><img src="/assets/4x4v2/t-Mariale.jpg" width="160" height="160" alt="" loading="lazy"><figcaption>Mariale</figcaption></figure>
     </div>
-    <p class="nota sube">Alumnas de retos de FTN. Cada cuerpo responde distinto: no prometemos kilos, prometemos un sistema que, si lo cumples, da resultados.</p>
     <p class="mano sube" style="font-size:33px;margin:34px 0 4px">La siguiente puedes ser tú.</p>
     <a class="cta js-checkout sube" data-plan="trimestral" href="#oferta">La siguiente soy yo</a>
   </div>
@@ -680,6 +730,9 @@ lupa.addEventListener('click', cierraLupa);
 addEventListener('keydown', e => { if (e.key === 'Escape') cierraLupa(); });
 
 if (window.clarity) clarity('set', 'variante', 'black-friday');
+document.querySelector('.ver-oferta').addEventListener('click', () => {
+  if (window.clarity) clarity('event', 'ver_oferta_completa');
+});
 document.querySelectorAll('.js-checkout').forEach(a => a.addEventListener('click', () => {
   if (window.clarity) clarity('event', 'checkout_black_friday');
 }));
