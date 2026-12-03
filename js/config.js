@@ -369,6 +369,18 @@ window.FTN_CONFIG = {
      Si ya pasó, el countdown y el aviso rojo se ocultan solos. */
   deadlineRegalo: "2026-08-17T05:59:00Z",
 
+  /* --- Reto Posadas (/reto-posadas) · gratis, 14 a 16 dic 2026 -------
+     registroUrl: a donde manda el boton "Quiero mi lugar gratis" (grupo
+     de WhatsApp, formulario, lo que se decida). Mientras este vacio, el
+     boton abre el WhatsApp de abajo con el mensaje ya escrito.
+     inicioISO: lunes 14 dic, 00:00 CDMX. De ahi sale "Faltan N dias".
+     Canales: /reto-posadas/meta o ?src=meta; viaja en el evento Lead. */
+  posadas: {
+    registroUrl: "",
+    inicioISO: "2026-12-14T06:00:00Z",
+    canales: ["meta", "influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok", "facebook"],
+  },
+
   /* --- WhatsApp ----------------------------------------------------- */
   whatsapp: "https://api.whatsapp.com/send?phone=5214491440238",
 

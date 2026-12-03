@@ -66,6 +66,14 @@
       "destination": "/minireto-v2"
     },
     {
+      "source": "/reto-posadas/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok|facebook)",
+      "destination": "/reto-posadas"
+    },
+    {
+      "source": "/retoposadas",
+      "destination": "/reto-posadas"
+    },
+    {
       "source": "/health-squad-:canal(influencer|meta|webinar|mail|whatsapp)",
       "destination": "/health-squad"
     }
