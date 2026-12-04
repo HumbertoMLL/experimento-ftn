@@ -58,6 +58,10 @@ p{text-wrap:pretty}
 @keyframes aplasta{0%{transform:scale(1)}28%{transform:scale(1.24,.7)}52%{transform:scale(.88,1.14)}74%{transform:scale(1.06,.95)}100%{transform:scale(1)}}
 .aplasta{animation:aplasta .52s ease-out !important}
 .obj{position:absolute;z-index:1}
+/* Flores inflables: se mecen desde el tallo */
+.flo{z-index:0;width:auto;max-width:none;transform-origin:50% 100%;animation:mece 4.6s ease-in-out infinite alternate;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-drag:none}
+.flo:nth-of-type(2n){animation-duration:5.4s;animation-delay:-2s}
+@keyframes mece{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
 
 /* Botón de gelatina en rosa FTN */
 .cta{display:block;position:relative;width:100%;text-align:center;font-family:var(--display);font-weight:800;font-size:19px;color:#fff;text-decoration:none;
@@ -79,13 +83,14 @@ p{text-wrap:pretty}
 .marca span{border-left:1px solid var(--linea);padding-left:9px}
 .marca .gratis{width:70px;rotate:-7deg;margin-left:-2px}
 .collage{position:relative;height:236px;max-width:400px;margin:4px auto 0}
-.bren{position:absolute;left:50%;top:0;width:266px;max-width:none;margin-left:-133px;
+.bren{position:absolute;z-index:1;left:50%;top:0;width:266px;max-width:none;margin-left:-133px;
   -webkit-mask-image:linear-gradient(#000 64%,transparent 88%);mask-image:linear-gradient(#000 64%,transparent 88%)}
-.o-pinata{left:-10px;top:8px;width:110px;rotate:-12deg}
-.o-estrella{right:2px;top:12px;width:68px;rotate:14deg}
-.o-ponche{right:-10px;top:114px;width:86px;rotate:8deg}
-.o-osito{left:12px;top:130px;width:44px;rotate:-10deg}
-.tag{display:none}
+.hero .flo{-webkit-mask-image:linear-gradient(#000 72%,transparent 96%);mask-image:linear-gradient(#000 72%,transparent 96%)}
+.f-izq{left:-62px;top:-14px;height:272px}
+.f-der{right:-56px;top:-4px;height:262px}
+.obj.o-pinata,.obj.o-ponche{z-index:2}
+.o-pinata{left:-8px;top:132px;width:86px;rotate:-12deg}
+.o-ponche{right:-8px;top:138px;width:76px;rotate:8deg}
 .hero h1{position:relative;z-index:3;margin-top:-56px}
 .hero h1 span{display:block;font-size:clamp(27px,7.6vw,34px);color:#fff;text-shadow:0 2px 0 var(--negro),0 0 16px var(--negro),0 0 30px var(--negro)}
 .hero h1 img{width:min(86%,320px);margin:6px auto 0}
@@ -99,7 +104,7 @@ p{text-wrap:pretty}
 .pregunta .otro{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.14;letter-spacing:-.01em;margin-top:22px}
 .pregunta .gl{width:min(82%,320px);margin:8px auto 0}
 .p-gel{left:-40px;bottom:-34px;width:118px;rotate:10deg}
-.p-agu{right:-40px;top:-36px;width:104px;rotate:-14deg}
+.p-agu{right:-34px;top:-34px;width:112px;rotate:-14deg;filter:hue-rotate(-42deg)}
 
 /* Lo que vas a lograr: objeto de un lado, frase del otro */
 .logros{list-style:none;margin-top:30px;display:grid;gap:26px}
@@ -119,6 +124,7 @@ p{text-wrap:pretty}
 .dia .num{width:92px;margin:4px auto}
 .dia em{font-style:normal;display:block}
 .dia .cosa{width:92px;margin:12px auto 0}
+.dia .vela{width:54px}
 .pilar{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa)}
 .posadas h3{font-size:24px;margin:4px 0 8px}
 .posadas .que p{font-size:15.5px}
@@ -138,18 +144,18 @@ p{text-wrap:pretty}
 .r-cal{width:176px}
 .sobres{display:grid;grid-template-columns:repeat(4,62px);gap:10px 10px;list-style:none}
 .sobres span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);text-align:center;margin-top:2px}
-.sobres li:nth-child(2) img{filter:hue-rotate(40deg)} .sobres li:nth-child(3) img{filter:hue-rotate(95deg)}
-.sobres li:nth-child(4) img{filter:hue-rotate(160deg)} .sobres li:nth-child(5) img{filter:hue-rotate(210deg)}
-.sobres li:nth-child(6) img{filter:hue-rotate(270deg)} .sobres li:nth-child(7) img{filter:hue-rotate(60deg)}
-.sobres li:nth-child(8) img{filter:hue-rotate(320deg)} .sobres li:nth-child(9) img{filter:hue-rotate(130deg)}
-.sobres li:nth-child(10) img{filter:hue-rotate(20deg)} .sobres li:nth-child(11) img{filter:hue-rotate(240deg)}
-.sobres li:nth-child(12) img{filter:hue-rotate(185deg)}
+.sobres li:nth-child(1) img{filter:hue-rotate(22deg)} .sobres li:nth-child(2) img{filter:hue-rotate(45deg)}
+.sobres li:nth-child(3) img{filter:hue-rotate(-28deg)} .sobres li:nth-child(4) img{filter:hue-rotate(70deg)}
+.sobres li:nth-child(5) img{filter:hue-rotate(-12deg)} .sobres li:nth-child(6) img{filter:hue-rotate(30deg)}
+.sobres li:nth-child(7) img{filter:hue-rotate(60deg)} .sobres li:nth-child(8) img{filter:hue-rotate(10deg)}
+.sobres li:nth-child(9) img{filter:hue-rotate(-36deg)} .sobres li:nth-child(10) img{filter:hue-rotate(50deg)}
+.sobres li:nth-child(11) img{filter:hue-rotate(18deg)} .sobres li:nth-child(12) img{filter:hue-rotate(-20deg)}
 
 /* Voces de alumnas */
 .voces{display:grid;gap:36px;margin-top:32px}
-.voces blockquote img{width:46px;margin:0 auto 10px}
-.voces blockquote:nth-child(2) img{filter:hue-rotate(75deg) saturate(1.3)}
-.voces blockquote:nth-child(3) img{filter:hue-rotate(215deg) saturate(1.2)}
+.voces blockquote img{width:58px;margin:0 auto 12px}
+.voces blockquote:nth-child(2) img{filter:hue-rotate(28deg)}
+.voces blockquote:nth-child(3) img{filter:hue-rotate(-38deg)}
 .voces blockquote p{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.14;letter-spacing:-.01em;color:#fff;text-wrap:balance}
 .voces cite{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2);margin-top:12px}
 
@@ -162,8 +168,9 @@ p{text-wrap:pretty}
 .cierre h2 .fecha{font-size:30px;color:var(--oro);white-space:nowrap}
 .cierre .txt{margin-top:16px;margin-bottom:20px}
 .faltan{font-family:var(--display);font-weight:800;font-size:17px;color:var(--oro);margin-bottom:16px}
-.c-pin{left:-34px;top:8px;width:118px;rotate:-16deg}
-.c-osi{right:6px;top:22px;width:46px;rotate:12deg}
+.cierre .flo{-webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
+.c-fb{left:-64px;top:14px;height:250px}
+.c-fa{right:-78px;top:0;height:262px}
 
 footer{padding:34px 0 110px;text-align:center;font-size:13px;color:rgba(255,255,255,.5);border-top:1px solid var(--linea)}
 footer img{width:86px;margin:0 auto 12px;opacity:.9}
@@ -190,15 +197,10 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   .marca .gratis{width:88px}
   .collage{height:340px;max-width:620px}
   .bren{width:384px;margin-left:-192px}
-  .o-pinata{left:10px;top:14px;width:196px}
-  .o-estrella{right:44px;top:6px;width:112px}
-  .o-ponche{right:6px;top:164px;width:140px}
-  .o-osito{left:66px;top:206px;width:66px}
-  .tag{display:block;position:absolute;z-index:2;font-family:var(--mano);font-weight:700;font-size:24px;line-height:1;color:var(--rosa2);white-space:nowrap}
-  .tag::after{content:"";position:absolute;height:1.5px;width:40px;background:var(--rosa2);top:55%}
-  .t-pos{left:-88px;top:86px} .t-pos::after{left:100%;margin-left:6px;width:32px}
-  .t-des{right:-56px;top:26px} .t-des::after{right:100%;margin-right:6px}
-  .t-cul{right:-82px;top:222px} .t-cul::after{right:100%;margin-right:6px}
+  .f-izq{left:-92px;top:-26px;height:420px}
+  .f-der{right:-84px;top:-14px;height:404px}
+  .o-pinata{left:34px;top:140px;width:124px}
+  .o-ponche{right:26px;top:146px;width:110px}
   .hero h1{margin-top:-82px}
   .hero h1 span{font-size:clamp(36px,4.8vw,46px)}
   .hero h1 img{width:500px;margin-top:8px}
@@ -223,6 +225,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   .dia{font-size:13px;margin-bottom:16px}
   .dia .num{width:124px}
   .dia .cosa{width:132px}
+  .dia .vela{width:76px}
   .posadas h3{font-size:28px}
   .posadas .que p{font-size:16.5px}
   .posadas .deseo{font-size:28px;margin-top:14px}
@@ -230,13 +233,13 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   .regalo h3{font-size:22px}
   .voces{grid-template-columns:repeat(3,1fr);gap:44px;margin-top:40px}
   .voces blockquote p{font-size:27px}
-  .voces blockquote img{width:56px}
+  .voces blockquote img{width:70px}
   .cierre .in{max-width:700px}
   .cierre h2 span{font-size:46px}
   .cierre h2 .gl{width:420px}
   .cierre h2 .fecha{font-size:40px}
-  .c-pin{left:8%;top:40px;width:210px}
-  .c-osi{right:12%;top:70px;width:84px}
+  .c-fb{left:4%;top:auto;bottom:-30px;height:470px}
+  .c-fa{right:3%;top:auto;bottom:-30px;height:500px}
   footer{padding-bottom:40px}
   .sticky{display:none}
 }
@@ -247,11 +250,10 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 @media (min-width:760px) and (max-height:820px){
   .collage{height:272px}
   .bren{width:316px;margin-left:-158px}
-  .o-pinata{width:164px;left:34px}
-  .o-estrella{width:96px;right:70px}
-  .o-ponche{width:118px;top:130px;right:40px}
-  .o-osito{top:164px;left:92px;width:56px}
-  .t-pos{left:-62px;top:74px} .t-des{right:-30px} .t-cul{right:-62px;top:180px}
+  .f-izq{height:340px;left:-50px;top:-22px}
+  .f-der{height:326px;right:-44px;top:-12px}
+  .o-pinata{width:100px;left:74px;top:108px}
+  .o-ponche{width:90px;top:114px;right:62px}
   .hero h1{margin-top:-70px}
   .hero h1 span{font-size:38px}
   .hero h1 img{width:420px}
@@ -259,7 +261,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .sq,.cta{animation:none}
+  .sq,.flo,.cta{animation:none}
 }
 </style>
 <script src="/js/config.js"></script>
@@ -273,14 +275,11 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   <div class="in">
     <p class="marca"><img class="logo" src="/assets/logo-ftn-blanco.webp" alt="FTN" width="1152" height="629"><span>Reto Posadas</span><img class="sq gratis" src="/assets/posadas/sq/gratis.webp" alt="Gratis" width="380" height="150"></p>
     <div class="collage">
+      <img class="obj flo f-izq" src="/assets/posadas/sq/flor-a.webp" alt="" width="460" height="760">
+      <img class="obj flo f-der" src="/assets/posadas/sq/flor-b.webp" alt="" width="419" height="760">
       <img class="bren" src="/assets/black-friday/bren-bf.webp" alt="Bren, coach de FTN" width="1100" height="1101" fetchpriority="high">
-      <img class="obj sq o-pinata" src="/assets/posadas/sq/pinata.webp" alt="" width="600" height="575">
-      <img class="obj sq o-estrella" src="/assets/posadas/sq/estrella.webp" alt="" width="480" height="458">
+      <img class="obj sq o-pinata" src="/assets/posadas/sq/pinata.webp" alt="" width="600" height="556">
       <img class="obj sq o-ponche" src="/assets/posadas/sq/ponche.webp" alt="" width="480" height="461">
-      <img class="obj sq o-osito" src="/assets/posadas/sq/osito.webp" alt="" width="274" height="480">
-      <span class="tag t-pos" aria-hidden="true">3 posadas</span>
-      <span class="tag t-des" aria-hidden="true">3 deseos</span>
-      <span class="tag t-cul" aria-hidden="true">sin culpa</span>
     </div>
     <h1><span>Este año, las posadas te ponen</span><img class="sq" src="/assets/posadas/sq/en-forma.webp" alt="en forma." width="897" height="193"></h1>
     <p class="sub">3 días con Bren para disfrutar diciembre <b>sin culpa ni compensar</b>, cerrar tu año agradeciendo y salir con tu <b>carta de intenciones 2027</b>.</p>
@@ -292,7 +291,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 
 <!-- LA PREGUNTA -->
 <section class="sec rosa pregunta centro">
-  <img class="obj sq p-agu" src="/assets/posadas/sq/aguinaldo.webp" alt="" width="471" height="480" loading="lazy">
+  <img class="obj sq p-agu" src="/assets/posadas/sq/flor.webp" alt="" width="460" height="442" loading="lazy">
   <img class="obj sq p-gel" src="/assets/posadas/sq/gelatina.webp" alt="" width="480" height="376" loading="lazy">
   <div class="in">
     <h2 class="tit">¿Vas a cerrar el año <span class="m">maltratando</span> tu cuerpo?</h2>
@@ -308,7 +307,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
     <h2 class="tit">En 3 días vas a <span class="hl">lograr esto</span></h2>
     <ul class="logros">
       <li>
-        <img class="sq" src="/assets/posadas/sq/mancuerna.webp" alt="" width="480" height="375" loading="lazy">
+        <img class="sq" src="/assets/posadas/sq/mancuerna.webp" alt="" width="480" height="384" loading="lazy">
         <p>Aprovechar las posadas para <span class="m">ponerte en forma</span><span class="nota">En vez de frenarte hasta enero.</span></p>
       </li>
       <li>
@@ -352,7 +351,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
         </div>
       </li>
       <li>
-        <div class="dia">miércoles<img class="sq num" src="/assets/posadas/sq/n16.webp" alt="16" width="139" height="122" loading="lazy"><em>dic</em><img class="sq cosa" src="/assets/posadas/sq/estrella.webp" alt="" width="480" height="458" loading="lazy"></div>
+        <div class="dia">miércoles<img class="sq num" src="/assets/posadas/sq/n16.webp" alt="16" width="139" height="122" loading="lazy"><em>dic</em><img class="sq cosa vela" src="/assets/posadas/sq/velita.webp" alt="" width="267" height="480" loading="lazy"></div>
         <div class="que">
           <p class="pilar">Focus</p>
           <h3>Posada de Agradecimiento</h3>
@@ -383,7 +382,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
         <p>Personalizada. La escribes el último día, con guía.</p>
       </div>
       <div class="regalo">
-        <figure aria-hidden="true"><img class="sq r-cal" src="/assets/posadas/sq/calendario.webp" alt="" width="413" height="480" loading="lazy"></figure>
+        <figure aria-hidden="true"><img class="sq r-cal" src="/assets/posadas/sq/calendario.webp" alt="" width="385" height="480" loading="lazy"></figure>
         <h3>Tu <span class="hl">calendario 2027</span></h3>
         <p>Personalizado con tus intenciones, para tenerlas a la vista todo el año.</p>
       </div>
@@ -417,17 +416,17 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
     <h2 class="tit">Acompañada, todo se vuelve <span class="hl">más ligero</span></h2>
     <p class="txt">Así lo cuentan las alumnas de FTN.</p>
     <div class="voces">
-      <blockquote><img class="sq" src="/assets/posadas/sq/osito.webp" alt="" width="274" height="480" loading="lazy"><p>“Cuidarlo desde un lugar de amor y no de castigo.”</p><cite>Alumna FTN</cite></blockquote>
-      <blockquote><img class="sq" src="/assets/posadas/sq/osito.webp" alt="" width="274" height="480" loading="lazy"><p>“Me demostré que sí puedo.”</p><cite>Alumna FTN</cite></blockquote>
-      <blockquote><img class="sq" src="/assets/posadas/sq/osito.webp" alt="" width="274" height="480" loading="lazy"><p>“Cada vez que las veía tan on fire pensaba: yo también puedo.”</p><cite>Alumna FTN</cite></blockquote>
+      <blockquote><img class="sq" src="/assets/posadas/sq/flor.webp" alt="" width="460" height="442" loading="lazy"><p>“Cuidarlo desde un lugar de amor y no de castigo.”</p><cite>Alumna FTN</cite></blockquote>
+      <blockquote><img class="sq" src="/assets/posadas/sq/flor.webp" alt="" width="460" height="442" loading="lazy"><p>“Me demostré que sí puedo.”</p><cite>Alumna FTN</cite></blockquote>
+      <blockquote><img class="sq" src="/assets/posadas/sq/flor.webp" alt="" width="460" height="442" loading="lazy"><p>“Cada vez que las veía tan on fire pensaba: yo también puedo.”</p><cite>Alumna FTN</cite></blockquote>
     </div>
   </div>
 </section>
 
 <!-- CIERRE -->
 <section class="sec cierre centro">
-  <img class="obj sq c-pin" src="/assets/posadas/sq/pinata.webp" alt="" width="600" height="575" loading="lazy">
-  <img class="obj sq c-osi" src="/assets/posadas/sq/osito.webp" alt="" width="274" height="480" loading="lazy">
+  <img class="obj flo c-fb" src="/assets/posadas/sq/flor-b.webp" alt="" width="419" height="760" loading="lazy">
+  <img class="obj flo c-fa" src="/assets/posadas/sq/flor-a.webp" alt="" width="460" height="760" loading="lazy">
   <div class="in">
     <p class="tachado"><span>El lunes empiezo.</span></p>
     <h2><span>Este</span><img class="sq gl" src="/assets/posadas/sq/lunes-si.webp" alt="lunes sí:" width="759" height="190" loading="lazy"><span class="fecha">14 de diciembre</span></h2>
@@ -487,7 +486,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   if (faltan.textContent) faltan.parentNode.hidden = false;
 
   // Squishy: lo que tocas se aplasta y rebota
-  document.querySelectorAll('.sq').forEach(function (el) {
+  document.querySelectorAll('.sq,.flo').forEach(function (el) {
     el.addEventListener('pointerdown', function () {
       el.classList.remove('aplasta'); void el.offsetWidth; el.classList.add('aplasta');
     });
