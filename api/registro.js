@@ -32,6 +32,16 @@
 const FORM_URL = process.env.MAILVIO_FORM_URL ||
   "https://mptrack.healthyvita.mx/form?am=43289&fid=64051&host=true";
 
+/* Posada Fest (/reto-posadas). Aqui va la URL del formulario de Mailvio
+   del evento, igual que la de arriba (…/form?am=…&fid=…&host=true).
+   MIENTRAS ESTE VACIA los registros del Posada Fest NO llegan a Mailvio:
+   solo quedan escritos en los logs de Vercel, que duran poco. */
+const FORM_POSADAS = process.env.MAILVIO_FORM_URL_POSADAS || "";
+
+/* Un formulario por evento. El navegador manda { evento: "posadas" };
+   si no manda nada, es la masterclass, como siempre. */
+const FORMULARIOS = { masterclass: FORM_URL, posadas: FORM_POSADAS };
+
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
            "(KHTML, like Gecko) Chrome/125.0 Safari/537.36";
 
@@ -61,8 +71,8 @@ function clasificar(c) {
   return "otro";
 }
 
-async function leerFormulario() {
-  const r = await fetch(FORM_URL, { headers: { "User-Agent": UA, Accept: "text/html" } });
+async function leerFormulario(formUrl = FORM_URL) {
+  const r = await fetch(formUrl, { headers: { "User-Agent": UA, Accept: "text/html" } });
   if (!r.ok) throw new Error("El formulario respondio " + r.status);
   const html = await r.text();
   const galleta = r.headers.get("set-cookie") || "";
@@ -84,7 +94,7 @@ async function leerFormulario() {
   }
 
   const attrs = atributos(elegida[1]);
-  const action = new URL(attrs.action || "", FORM_URL).toString();
+  const action = new URL(attrs.action || "", formUrl).toString();
   return { action, metodo: (attrs.method || "POST").toUpperCase(), campos, galleta };
 }
 
@@ -113,8 +123,8 @@ function armarCuerpo(campos, datos) {
   return { cuerpo, puestos };
 }
 
-async function porEspejo(datos) {
-  const form = await leerFormulario();
+async function porEspejo(datos, formUrl = FORM_URL) {
+  const form = await leerFormulario(formUrl);
   const { cuerpo, puestos } = armarCuerpo(form.campos, datos);
 
   /* Sin campo de correo no hay registro que valga: mejor fallar aqui
@@ -126,7 +136,7 @@ async function porEspejo(datos) {
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
       "User-Agent": UA,
-      Referer: FORM_URL,
+      Referer: formUrl,
       ...(form.galleta ? { Cookie: form.galleta.split(";")[0] } : {}),
     },
     body: cuerpo.toString(),
@@ -172,13 +182,17 @@ export default async function handler(req, res) {
       res.setHeader("Allow", "POST");
       return res.status(405).json({ ok: false, error: "Solo POST. Para revisar: /api/registro?probar=1" });
     }
+    const eventoPrueba = String(req.query.evento || "masterclass");
+    const urlPrueba = FORMULARIOS[eventoPrueba];
+    if (urlPrueba === undefined) return res.status(400).json({ ok: false, error: "Evento desconocido" });
+    if (!urlPrueba) return res.status(200).json({ ok: false, evento: eventoPrueba, error: "Falta la URL del formulario de Mailvio de este evento (api/registro.js). Los registros solo quedan en los logs." });
     try {
-      const f = await leerFormulario();
+      const f = await leerFormulario(urlPrueba);
       const vistos = (clase) => f.campos.filter((c) => c.clase === clase).map((c) => c.name);
       return res.status(200).json({
         ok: true,
-        camino: MAILVIO_ENDPOINT && MAILVIO_TOKEN ? "api" : "espejo",
-        formulario: FORM_URL,
+        camino: eventoPrueba === "masterclass" && MAILVIO_ENDPOINT && MAILVIO_TOKEN ? "api" : "espejo",
+        formulario: urlPrueba,
         manda_a: f.action,
         metodo: f.metodo,
         detecte: { nombre: vistos("nombre"), email: vistos("email"), telefono: vistos("telefono") },
@@ -198,6 +212,9 @@ export default async function handler(req, res) {
   }
 
   const { nombre, email, whatsapp } = req.body || {};
+  const evento = String((req.body && req.body.evento) || "masterclass");
+  const formUrl = FORMULARIOS[evento];
+  if (formUrl === undefined) return res.status(400).json({ ok: false, error: "Evento desconocido" });
 
   /* Las mismas validaciones que en el navegador, repetidas aqui: lo del
      cliente se puede saltar, lo del servidor no. */
@@ -210,10 +227,19 @@ export default async function handler(req, res) {
 
   const datos = { nombre: String(nombre).trim(), email: String(email).trim(), whatsapp: tel };
 
+  /* Evento sin formulario de Mailvio todavia: no hay donde guardarlo. Se
+     deja escrito completo en el log (se puede recuperar a mano mientras
+     dure) y la persona sigue a la pagina de gracias, donde entra al grupo
+     de WhatsApp. En cuanto exista la URL del formulario, esto ya no pasa. */
+  if (!formUrl) {
+    console.warn("[registro] " + evento.toUpperCase() + " SIN FORMULARIO DE MAILVIO. Guardar a mano:", JSON.stringify({ ...datos, canal: String((req.body && req.body.canal) || "") }));
+    return res.status(200).json({ ok: true, via: "pendiente" });
+  }
+
   try {
-    const r = MAILVIO_ENDPOINT && MAILVIO_TOKEN
+    const r = evento === "masterclass" && MAILVIO_ENDPOINT && MAILVIO_TOKEN
       ? await porApi(datos, MAILVIO_ENDPOINT, MAILVIO_TOKEN, MAILVIO_LISTA)
-      : await porEspejo(datos);
+      : await porEspejo(datos, formUrl);
 
     /* Si el formulario de Mailvio no tiene campo de telefono, el registro
        si entro pero el WhatsApp se perdio. Queda en el log para no

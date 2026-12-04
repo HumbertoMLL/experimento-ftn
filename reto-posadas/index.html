@@ -78,37 +78,57 @@ p{text-wrap:pretty}
 .cta:focus-visible,.sticky a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @keyframes gel{0%,82%,100%{transform:scale(1)}87%{transform:scale(1.045,.9)}92%{transform:scale(.97,1.06)}96%{transform:scale(1.015,.985)}}
 .cta-sub{font-size:13px;margin-top:18px;color:rgba(255,255,255,.62)}
+button.cta{cursor:pointer;line-height:inherit;-webkit-appearance:none;appearance:none}
+button.cta:disabled{animation:none;opacity:.75;cursor:default}
+
+/* Formulario de inscripción */
+.registro{display:grid;gap:9px;max-width:400px;margin:0 auto;position:relative}
+.registro input{width:100%;font:inherit;font-size:16px;line-height:1.3;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.28);border-radius:999px;padding:12px 20px;outline:0;-webkit-appearance:none;appearance:none}
+.registro input::placeholder{color:rgba(255,255,255,.62)}
+.registro input:focus{border-color:var(--rosa2);background:rgba(255,255,255,.13)}
+.registro input[aria-invalid=true]{border-color:var(--oro)}
+.registro .miel{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.registro .cta{margin-top:3px}
+.registro .error{font-size:14px;line-height:1.4;color:var(--oro)}
+.registro .error a{color:#fff}
+
+/* Cuenta regresiva */
+.timer{margin:26px 0 6px}
+.timer-t{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2);margin-bottom:8px}
+.reloj{display:flex;justify-content:center}
+.reloj span{flex:0 0 78px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);border-left:1px solid var(--linea)}
+.reloj span:first-child{border-left:0}
+.reloj b{display:block;font-family:var(--display);font-weight:800;font-size:52px;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.ya{font-family:var(--display);font-weight:800;font-size:20px;color:var(--oro);margin:22px 0 4px}
 
 /* HERO: Bren en la posada, bajo el cielo estrellado */
-.hero{position:relative;overflow:hidden;padding:16px 0 42px;text-align:center;
+.hero{position:relative;overflow:hidden;padding:12px 0 46px;text-align:center;
   background:radial-gradient(120% 62% at 50% 0,rgba(255,42,107,.26),transparent 70%),var(--negro)}
 .hero .cielo{-webkit-mask-image:linear-gradient(#000 40%,transparent 78%);mask-image:linear-gradient(#000 40%,transparent 78%)}
 .marca{display:flex;justify-content:center;position:relative;z-index:3}
-.marca .logo{width:84px}
-.collage{position:relative;height:206px;max-width:400px;margin:0 auto}
-.bren{position:absolute;z-index:1;left:50%;top:0;width:242px;max-width:none;margin-left:-121px;
+.marca .logo{width:76px}
+.collage{position:relative;height:190px;max-width:400px;margin:0 auto}
+.bren{position:absolute;z-index:1;left:50%;top:0;width:224px;max-width:none;margin-left:-112px;
   -webkit-mask-image:linear-gradient(#000 64%,transparent 88%);mask-image:linear-gradient(#000 64%,transparent 88%)}
 .hero .flo,.o-naci{-webkit-mask-image:linear-gradient(#000 74%,transparent 97%);mask-image:linear-gradient(#000 74%,transparent 97%)}
-.f-arbol{left:-34px;top:14px;height:222px}
-.o-naci{z-index:0;right:-48px;top:96px;width:146px}
+.f-arbol{left:-30px;top:12px;height:204px}
+.o-naci{z-index:0;right:-44px;top:86px;width:136px}
 .o-belen{z-index:0;right:26px;top:-10px;width:66px;rotate:10deg;filter:drop-shadow(0 0 16px rgba(255,225,77,.55))}
 .obj.o-pinata{z-index:2}
 .o-pinata{left:42px;top:-8px;width:62px;rotate:-12deg}
-.hero h1{position:relative;z-index:3;margin-top:-54px}
+.hero h1{position:relative;z-index:3;margin-top:-50px}
 .hero h1 span{display:block;font-size:clamp(28px,7.8vw,34px);color:#fff;text-shadow:0 2px 0 var(--negro),0 0 16px var(--negro),0 0 30px var(--negro)}
 .hero h1 img{width:min(84%,310px);margin:4px auto 6px}
 .hero h1 .resto{font-size:clamp(20px,5.6vw,24px);line-height:1.12;text-shadow:none}
 /* A qué te inscribes: el nombre del evento */
-.evento{margin:10px 0 9px}
+.evento{margin:9px 0 8px}
 .evento .pre{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2)}
 .evento .nombre{position:relative;width:min(80%,290px);margin:4px auto 6px}
 .evento .gratis{position:absolute;right:-30px;top:-22px;width:62px;rotate:12deg}
 .evento .que-es{font-size:14.5px;line-height:1.45;color:#E7DEE2;max-width:335px;margin:0 auto}
-.cuando{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;color:#fff;margin-bottom:14px}
+.cuando{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.01em;color:#fff;margin-bottom:12px}
 .cuando span{color:var(--oro)}
 .cuando small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:0;color:#E7DEE2;margin-top:2px}
-.mini{font-variant-numeric:tabular-nums}
-.mini b{color:#fff;font-weight:600}
 
 /* Lo que vas a lograr: objeto de un lado, frase del otro */
 .logros{list-style:none;margin-top:30px;display:grid;gap:26px}
@@ -164,6 +184,8 @@ p{text-wrap:pretty}
 .voces{display:grid;gap:36px;margin-top:32px}
 .voces blockquote img{width:34px;margin:0 auto 10px;filter:drop-shadow(0 0 12px rgba(255,225,77,.5))}
 .voces blockquote p{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.14;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+/* Último botón, después de las voces */
+.otra{max-width:400px;margin:44px auto 0}
 .voces cite{display:block;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2);margin-top:12px}
 
 /* Cierre: cuenta regresiva, pasos y botón */
@@ -174,13 +196,6 @@ p{text-wrap:pretty}
 .cierre h2 .gl{width:min(80%,310px);margin:4px auto 6px}
 .cierre h2 .fecha{font-size:30px;color:var(--oro);white-space:nowrap}
 .cierre h2 .hora{font-family:Inter,sans-serif;font-weight:600;font-size:15px;letter-spacing:0;line-height:1.4;color:#E7DEE2;margin-top:6px}
-.timer{margin:26px 0 6px}
-.timer-t{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rosa2);margin-bottom:8px}
-.reloj{display:flex;justify-content:center}
-.reloj span{flex:0 0 76px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);border-left:1px solid var(--linea)}
-.reloj span:first-child{border-left:0}
-.reloj b{display:block;font-family:var(--display);font-weight:800;font-size:46px;line-height:1;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
-.ya{font-family:var(--display);font-weight:800;font-size:20px;color:var(--oro);margin:22px 0 4px}
 .pasos-t{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.01em;color:#fff;margin:34px 0 4px}
 .pasos{list-style:none;text-align:left;max-width:400px;margin:0 auto 26px}
 .pasos li{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--linea)}
@@ -207,6 +222,28 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   box-shadow:0 4px 0 var(--vino),inset 0 -6px 8px rgba(122,4,48,.5),inset 0 4px 5px rgba(255,255,255,.45);text-shadow:0 2px 0 rgba(122,4,48,.55)}
 .sticky a:active{transform:translateY(3px) scale(1.04,.9)}
 
+@media (max-width:759px) and (max-height:700px){
+  .hero{padding-top:10px}
+  .marca .logo{width:66px}
+  .collage{height:146px}
+  .bren{width:182px;margin-left:-91px}
+  .f-arbol{height:166px;left:-22px;top:8px}
+  .o-naci{width:112px;top:62px;right:-34px}
+  .o-belen{width:48px;right:34px}
+  .o-pinata{width:46px;left:52px}
+  .hero h1{margin-top:-42px}
+  .hero h1 span{font-size:25px}
+  .hero h1 img{width:min(72%,262px);margin:2px auto 4px}
+  .hero h1 .resto{font-size:18.5px}
+  .evento{margin:7px 0 6px}
+  .evento .nombre{width:min(72%,256px);margin:3px auto 0}
+  .evento .que-es{display:none}
+  .cuando{font-size:18.5px;margin-bottom:10px}
+  .cuando small{font-size:13px;margin-top:0}
+  .registro{gap:7px}
+  .registro input{padding:10px 20px}
+  .registro .cta{padding:14px 20px 16px;margin-top:2px}
+}
 @media (min-width:760px){
   body{font-size:18px}
   .sec{padding:92px 0}
@@ -229,7 +266,12 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   .hero h1 img{width:470px;margin:6px auto 8px}
   .hero h1 .resto{font-size:30px}
   .cuando{font-size:24px}
-  .hero .cta,.cierre .cta{max-width:400px;margin:0 auto}
+  .registro{grid-template-columns:1fr 1fr auto;max-width:720px;gap:10px;align-items:center}
+  .registro .cta{width:auto;margin:0;padding:15px 30px 17px;white-space:nowrap}
+  .registro .error{grid-column:1/-1}
+  .reloj span{flex-basis:118px;font-size:12px}
+  .reloj b{font-size:76px}
+  .hero .timer{margin-top:30px}
   .logros{max-width:660px;margin-left:auto;margin-right:auto;gap:34px;margin-top:40px}
   .logros li{gap:28px}
   .logros img{flex-basis:150px;width:150px}
@@ -261,8 +303,6 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   .cierre h2 .gl{width:420px}
   .cierre h2 .fecha{font-size:40px}
   .cierre h2 .hora{font-size:18px}
-  .reloj span{flex-basis:104px;font-size:12px}
-  .reloj b{font-size:64px}
   .pasos-t{font-size:27px}
   .pasos p{font-size:17px}
   .c-arbol{right:5%;top:auto;bottom:-30px;height:470px}
@@ -316,8 +356,18 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
       <p class="que-es">Festival de 3 días · 3 posadas · 3 deseos</p>
     </div>
     <p class="cuando"><span>14, 15 y 16</span> de diciembre<small>Todas a las 7 p. m., hora Ciudad de México 🇲🇽</small></p>
-    <a class="cta" href="#" data-registro>Inscríbete ahora</a>
-    <p class="cta-sub mini" id="mini">Gratis · lunes, martes y miércoles, 7 p. m.</p>
+    <form class="registro" id="registro" data-form novalidate>
+      <input name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" aria-label="Tu nombre" required>
+      <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" aria-label="Tu correo" required>
+      <input class="miel" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="cta" type="submit">Inscríbete ahora</button>
+      <p class="error" role="alert" hidden></p>
+    </form>
+    <div class="timer" data-reloj hidden>
+      <p class="timer-t">Empieza en</p>
+      <div class="reloj"><span><b data-u="d">00</b>días</span><span><b data-u="h">00</b>horas</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>seg</span></div>
+    </div>
+    <p class="ya" data-ya hidden>Ya empezó: todavía alcanzas lugar</p>
   </div>
 </header>
 
@@ -446,6 +496,35 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   </div>
 </section>
 
+<!-- CIERRE: cuenta regresiva, pasos y formulario -->
+<section class="sec cierre centro">
+  <img class="obj sq c-sueter" src="/assets/posadas/sq/sueter.webp" alt="" width="480" height="378" loading="lazy">
+  <img class="obj flo c-arbol" src="/assets/posadas/sq/arbol-rosa.webp" alt="" width="363" height="700" loading="lazy">
+  <div class="in">
+    <p class="tachado"><span>El lunes empiezo.</span></p>
+    <h2><span>Este</span><img class="sq gl" src="/assets/posadas/sq/lunes-si.webp" alt="lunes sí:" width="759" height="190" loading="lazy"><span class="fecha">14 de diciembre</span><span class="hora">7 p. m. hora Ciudad de México 🇲🇽</span></h2>
+    <div class="timer" data-reloj hidden>
+      <p class="timer-t">Empieza en</p>
+      <div class="reloj"><span><b data-u="d">00</b>días</span><span><b data-u="h">00</b>horas</span><span><b data-u="m">00</b>min</span><span><b data-u="s">00</b>seg</span></div>
+    </div>
+    <p class="ya" data-ya hidden>Ya empezó: todavía alcanzas lugar</p>
+    <p class="pasos-t">Así te inscribes al Posada Fest</p>
+    <ol class="pasos">
+      <li><b>1</b><p><strong>Déjanos tu nombre y tu correo</strong>Aquí mismo, en el formulario.</p></li>
+      <li><b>2</b><p><strong>Entra al grupo de WhatsApp</strong>El botón te sale en cuanto te inscribes. Por ahí te mandamos todos los detalles, para que no te pierdas de nada.</p></li>
+      <li><b>3</b><p><strong>Conéctate el lunes 14, 7 p. m.</strong>Hora Ciudad de México 🇲🇽. Y regresas el martes y el miércoles.</p></li>
+    </ol>
+    <form class="registro" data-form novalidate>
+      <input name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" aria-label="Tu nombre" required>
+      <input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Tu correo" aria-label="Tu correo" required>
+      <input class="miel" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="cta" type="submit">Inscríbete ahora</button>
+      <p class="error" role="alert" hidden></p>
+    </form>
+    <p class="cta-sub">Gratis · 14, 15 y 16 de diciembre · 7 p. m. hora CDMX</p>
+  </div>
+</section>
+
 <!-- VOCES -->
 <section class="sec noche centro">
   <div class="cielo" aria-hidden="true"></div>
@@ -457,29 +536,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
       <blockquote><img class="sq" src="/assets/posadas/sq/belen.webp" alt="" width="375" height="560" loading="lazy"><p>“Me demostré que sí puedo.”</p><cite>Alumna FTN</cite></blockquote>
       <blockquote><img class="sq" src="/assets/posadas/sq/belen.webp" alt="" width="375" height="560" loading="lazy"><p>“Cada vez que las veía tan on fire pensaba: yo también puedo.”</p><cite>Alumna FTN</cite></blockquote>
     </div>
-  </div>
-</section>
-
-<!-- CIERRE -->
-<section class="sec cierre centro">
-  <img class="obj sq c-sueter" src="/assets/posadas/sq/sueter.webp" alt="" width="480" height="378" loading="lazy">
-  <img class="obj flo c-arbol" src="/assets/posadas/sq/arbol-rosa.webp" alt="" width="363" height="700" loading="lazy">
-  <div class="in">
-    <p class="tachado"><span>El lunes empiezo.</span></p>
-    <h2><span>Este</span><img class="sq gl" src="/assets/posadas/sq/lunes-si.webp" alt="lunes sí:" width="759" height="190" loading="lazy"><span class="fecha">14 de diciembre</span><span class="hora">7 p. m. hora Ciudad de México 🇲🇽</span></h2>
-    <div class="timer" id="timer" hidden>
-      <p class="timer-t">Empieza en</p>
-      <div class="reloj"><span><b id="t-d">00</b>días</span><span><b id="t-h">00</b>horas</span><span><b id="t-m">00</b>min</span><span><b id="t-s">00</b>seg</span></div>
-    </div>
-    <p class="ya" id="ya" hidden>Ya empezó: todavía alcanzas lugar</p>
-    <p class="pasos-t">Así te inscribes al Posada Fest</p>
-    <ol class="pasos">
-      <li><b>1</b><p><strong>Da clic en el botón</strong>Se abre un formulario.</p></li>
-      <li><b>2</b><p><strong>Déjanos tu correo</strong>Con eso quedas inscrita.</p></li>
-      <li><b>3</b><p><strong>Entra al grupo de WhatsApp</strong>Por ahí te mandamos todos los detalles, para que no te pierdas de nada.</p></li>
-    </ol>
-    <a class="cta" href="#" data-registro>Inscríbete ahora</a>
-    <p class="cta-sub">Gratis · 14, 15 y 16 de diciembre · 7 p. m. hora CDMX</p>
+    <p class="otra"><a class="cta" href="#registro">Inscríbete ahora</a></p>
   </div>
 </section>
 
@@ -492,56 +549,94 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 
 <div class="sticky" id="sticky">
   <div><b>Posada Fest · Gratis</b>14, 15 y 16 de dic · 7 p. m. 🇲🇽</div>
-  <a href="#" data-registro>Inscríbete</a>
+  <a href="#registro">Inscríbete</a>
 </div>
 
 <script>
 (function () {
-  var cfg = (window.FTN_CONFIG || {}).posadas || {};
+  var C = window.FTN_CONFIG || {}, cfg = C.posadas || {};
 
-  // Canal: /reto-posadas/meta o ?src=meta. Viaja en los eventos.
+  // Canal: /reto-posadas/meta o ?src=meta. Viaja en el registro y en los eventos.
   var canales = cfg.canales || [];
   var trozo = location.pathname.replace(/\/+$/, '').split('/').pop().toLowerCase();
   var canal = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
   if (!canal && canales.indexOf(trozo) > -1) canal = trozo;
   if (canales.indexOf(canal) === -1) canal = '';
+  if (window.clarity) { clarity('set', 'variante', 'reto-posadas'); if (canal) clarity('set', 'canal', canal); }
 
-  // A dónde manda el botón: el link de registro de config.js. Mientras
-  // esté vacío, abre el WhatsApp de FTN con el mensaje ya escrito.
-  var destino = (cfg.registroUrl || '').trim();
-  if (!destino) {
-    var wa = ((window.FTN_CONFIG || {}).whatsapp || '').trim();
-    if (wa) destino = wa + '&text=' + encodeURIComponent('Hola, quiero inscribirme al Posada Fest');
-  }
-  document.querySelectorAll('[data-registro]').forEach(function (a) {
-    if (destino) { a.href = destino; a.target = '_blank'; a.rel = 'noopener'; }
-    a.addEventListener('click', function () {
-      if (window.ftnTrack) window.ftnTrack('Lead', { content_name: 'Posada Fest', canal: canal || 'directo' });
-      if (window.clarity) clarity('event', 'registro_reto_posadas');
+  // Formularios (hero y cierre): guardan en /api/registro y mandan a la
+  // página de gracias, que es donde está el botón al grupo de WhatsApp.
+  var wa = (C.whatsapp || '').trim();
+  var correoOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var caja = form.querySelector('.error'), boton = form.querySelector('button'), texto = boton.textContent;
+    var falla = function (msg, campo) {
+      caja.textContent = msg; caja.hidden = false;
+      if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      caja.hidden = true;
+      form.querySelectorAll('input').forEach(function (i) { i.removeAttribute('aria-invalid'); });
+      var nombre = form.nombre.value.trim(), email = form.email.value.trim();
+      if (nombre.length < 2) return falla('Escribe tu nombre.', form.nombre);
+      if (!correoOk.test(email)) return falla('Revisa tu correo: parece que le falta algo.', form.email);
+      if (form.empresa.value) return; // campo trampa: solo lo llenan los bots
+      boton.disabled = true; boton.textContent = 'Apartando tu lugar…';
+      fetch('/api/registro', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre: nombre, email: email, evento: 'posadas', canal: canal || 'directo' })
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: r.ok }; });
+      }).then(function (d) {
+        if (!d || !d.ok) throw new Error((d && d.error) || 'sin detalle');
+        // El Lead lo dispara la página de gracias: aquí solo se deja la nota.
+        try { sessionStorage.setItem('posadas_registro', JSON.stringify({ nombre: nombre, canal: canal, t: Date.now() })); } catch (err) {}
+        if (window.clarity) clarity('event', 'registro_reto_posadas');
+        location.href = (cfg.gracias || '/reto-posadas/gracias') + (canal ? '?src=' + canal : '');
+      }).catch(function (err) {
+        console.error('[Posada Fest] No se pudo registrar:', err);
+        boton.disabled = false; boton.textContent = texto;
+        caja.textContent = 'No pudimos guardar tu registro. Intenta otra vez';
+        if (wa) {
+          var a = document.createElement('a');
+          a.href = wa + '&text=' + encodeURIComponent('Hola, quiero inscribirme al Posada Fest');
+          a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'escríbenos por WhatsApp';
+          caja.appendChild(document.createTextNode(' o ')); caja.appendChild(a);
+        }
+        caja.appendChild(document.createTextNode('.'));
+        caja.hidden = false;
+      });
     });
   });
-  if (window.clarity) { clarity('set', 'variante', 'reto-posadas'); if (canal) clarity('set', 'canal', canal); }
+
+  // Los demás botones bajan al formulario del hero y dejan el cursor en el nombre
+  var primero = document.getElementById('registro');
+  document.querySelectorAll('a[href="#registro"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { primero.nombre.focus({ preventScroll: true }); }, 450);
+    });
+  });
 
   // Cuenta regresiva al lunes 14, 7 p. m. hora CDMX
   var inicio = new Date(cfg.inicioISO || '2026-12-15T01:00:00Z').getTime();
-  var timer = document.getElementById('timer'), ya = document.getElementById('ya'), mini = document.getElementById('mini');
+  var relojes = document.querySelectorAll('[data-reloj]'), avisos = document.querySelectorAll('[data-ya]');
   var dos = function (n) { return (n < 10 ? '0' : '') + n; };
   var tic = function () {
     var f = inicio - Date.now();
     if (f <= 0) {
-      timer.hidden = true;
-      var abierto = f > -3 * 864e5;
-      ya.hidden = !abierto;
-      if (abierto) mini.textContent = 'Ya empezó: todavía alcanzas lugar';
+      relojes.forEach(function (r) { r.hidden = true; });
+      avisos.forEach(function (y) { y.hidden = f <= -3 * 864e5; });
       return false;
     }
-    var d = Math.floor(f / 864e5), h = Math.floor(f / 36e5) % 24, m = Math.floor(f / 6e4) % 60, x = Math.floor(f / 1e3) % 60;
-    document.getElementById('t-d').textContent = dos(d);
-    document.getElementById('t-h').textContent = dos(h);
-    document.getElementById('t-m').textContent = dos(m);
-    document.getElementById('t-s').textContent = dos(x);
-    mini.innerHTML = 'Empieza en <b>' + d + ' d ' + dos(h) + ' h ' + dos(m) + ' min ' + dos(x) + ' s</b>';
-    timer.hidden = false;
+    var v = { d: Math.floor(f / 864e5), h: Math.floor(f / 36e5) % 24, m: Math.floor(f / 6e4) % 60, s: Math.floor(f / 1e3) % 60 };
+    relojes.forEach(function (r) {
+      r.querySelectorAll('[data-u]').forEach(function (b) { b.textContent = dos(v[b.getAttribute('data-u')]); });
+      r.hidden = false;
+    });
     return true;
   };
   if (tic()) { var reloj = setInterval(function () { if (!tic()) clearInterval(reloj); }, 1000); }
