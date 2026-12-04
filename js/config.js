@@ -373,11 +373,11 @@ window.FTN_CONFIG = {
      registroUrl: a donde manda el boton "Quiero mi lugar gratis" (grupo
      de WhatsApp, formulario, lo que se decida). Mientras este vacio, el
      boton abre el WhatsApp de abajo con el mensaje ya escrito.
-     inicioISO: lunes 14 dic, 00:00 CDMX. De ahi sale "Faltan N dias".
+     inicioISO: lunes 14 dic, 7 p. m. CDMX. De ahi sale la cuenta regresiva.
      Canales: /reto-posadas/meta o ?src=meta; viaja en el evento Lead. */
   posadas: {
     registroUrl: "",
-    inicioISO: "2026-12-14T06:00:00Z",
+    inicioISO: "2026-12-15T01:00:00Z" /* lunes 14 dic, 7 p. m. CDMX */,
     canales: ["meta", "influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok", "facebook"],
   },
 
