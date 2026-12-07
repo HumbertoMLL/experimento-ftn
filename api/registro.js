@@ -97,8 +97,8 @@ async function leerFormulario(formUrl = FORM_URL) {
   /* El formulario de Mailvio no manda a su propia pagina: su boton hace
      un XHR a apiv2.mailvio.com. Esa es la direccion que de verdad
      registra, asi que si aparece en el codigo de la pagina, se usa esa.
-     Mandar el POST a la pagina del formulario devuelve 200 y no guarda
-     nada. */
+     (Antes el POST iba a la pagina del formulario y cualquier respuesta
+     menor a 400 se daba por buena, sin saber si Mailvio habia guardado.) */
   const xhr = html.match(/\.open\(\s*["']POST["']\s*,\s*["']([^"']+)["']/i);
   const action = xhr ? new URL(xhr[1], formUrl).toString() : new URL(attrs.action || "", formUrl).toString();
   return { action, porXhr: Boolean(xhr), metodo: (attrs.method || "POST").toUpperCase(), campos, galleta };
