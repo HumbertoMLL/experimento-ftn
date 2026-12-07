@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>¡Estás dentro! · Posada Fest FTN</title>
-<meta name="description" content="Ya quedaste inscrita al Posada Fest. Te falta un paso: entra al grupo de WhatsApp.">
+<title>¡Estás dentro! · Posadas Fest FTN</title>
+<meta name="description" content="Ya quedaste inscrita al Posadas Fest. Te falta un paso: entra al grupo de WhatsApp.">
 <meta name="theme-color" content="#09090A">
 <link rel="icon" href="/assets/favicon-ftn.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-ftn.png">
@@ -152,9 +152,11 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 </style>
 <script src="/js/config.js"></script>
 <script src="/js/pixel.js"></script>
+<script src="/js/tiktok.js"></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1645815772229731&ev=PageView&noscript=1" alt=""></noscript>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-variante="reto-posadas-gracias">
+<body data-variante="posadas-fest-gracias">
 
 <header class="hero">
   <div class="cielo" aria-hidden="true"></div>
@@ -167,7 +169,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
       <img class="bren" src="/assets/black-friday/bren-bf.webp" alt="Bren, coach de FTN" width="1100" height="1101" fetchpriority="high">
       <img class="obj sq o-pinata" src="/assets/posadas/sq/pinata.webp" alt="" width="600" height="556">
     </div>
-    <h1><span id="hola">¡Listo!</span><img class="sq" src="/assets/posadas/sq/estas-dentro.webp" alt="¡Estás dentro!" width="1343" height="216"><span class="resto">Ya quedaste inscrita al <i class="nombre-fest" style="font-style:normal">Posada Fest</i>.</span></h1>
+    <h1><span id="hola">¡Listo!</span><img class="sq" src="/assets/posadas/sq/estas-dentro.webp" alt="¡Estás dentro!" width="1343" height="216"><span class="resto">Ya quedaste inscrita al <i class="nombre-fest" style="font-style:normal">Posadas Fest</i>.</span></h1>
     <p class="falta">Te falta un paso</p>
     <p class="que"><b>Entra al grupo de WhatsApp.</b> Por ahí te mandamos todos los detalles de las 3 posadas, para que no te pierdas de nada.</p>
     <a class="cta" id="grupo" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.300-.180-3 .790.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.250-.120-1.460-.720-1.690-.800s-.390-.120-.560.120-.640.800-.780.970-.290.180-.540.060a6.700 6.700 0 0 1-3.330-2.910c-.250-.430.250-.400.720-1.330a.450.450 0 0 0 0-.430c-.060-.120-.560-1.340-.760-1.830s-.400-.420-.560-.420h-.470a.900.900 0 0 0-.660.310 2.770 2.770 0 0 0-.860 2.060 4.800 4.800 0 0 0 1 2.550 11 11 0 0 0 4.220 3.730c1.570.680 2.180.740 2.960.620a2.520 2.520 0 0 0 1.660-1.170 2.050 2.050 0 0 0 .140-1.170c-.060-.110-.220-.170-.470-.290z"/></svg><span>Entrar al grupo de WhatsApp</span></a>
@@ -194,7 +196,7 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
 <footer>
   <div class="in">
     <img src="/assets/logo-ftn-blanco.webp" alt="FTN" width="1152" height="629">
-    <p>FTN by HealthyVita · Posada Fest 2026</p>
+    <p>FTN by HealthyVita · Posadas Fest 2026</p>
   </div>
 </footer>
 
@@ -204,20 +206,25 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   var canales = cfg.canales || [];
   var canal = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
   if (canales.indexOf(canal) === -1) canal = '';
-  if (window.clarity) { clarity('set', 'variante', 'reto-posadas-gracias'); if (canal) clarity('set', 'canal', canal); }
+  if (window.clarity) { clarity('set', 'variante', 'posadas-fest-gracias'); if (canal) clarity('set', 'canal', canal); }
 
-  // Viene del formulario: se saluda por su nombre y se cuenta el Lead una sola vez.
+  // Si viene del formulario, se le saluda por su nombre.
   var nota = null;
   try { nota = JSON.parse(sessionStorage.getItem('posadas_registro') || 'null'); } catch (err) {}
   if (nota) {
     if (!canal && nota.canal) canal = nota.canal;
     var nombre = String(nota.nombre || '').trim().split(/\s+/)[0];
     if (nombre) document.getElementById('hola').textContent = '¡Listo, ' + nombre + '!';
-    if (!nota.lead) {
-      if (window.ftnTrack) window.ftnTrack('Lead', { content_name: 'Posada Fest', canal: canal || 'directo' });
-      nota.lead = true;
-      try { sessionStorage.setItem('posadas_registro', JSON.stringify(nota)); } catch (err) {}
-    }
+  }
+
+  // Lead: se cuenta al cargar esta página, una sola vez por visita (si
+  // recarga no se duplica). El PageView ya lo manda pixel.js.
+  var yaLead = false;
+  try { yaLead = sessionStorage.getItem('posadas_lead') === '1'; } catch (err) {}
+  if (!yaLead) {
+    if (window.ftnTrack) window.ftnTrack('Lead', { content_name: 'Posadas Fest', content_category: 'posadas-fest', canal: canal || 'directo' });
+    if (window.clarity) clarity('event', 'lead_posadas_fest');
+    try { sessionStorage.setItem('posadas_lead', '1'); } catch (err) {}
   }
 
   // Botón al grupo. Mientras no haya link del grupo en config.js, abre el
@@ -225,15 +232,15 @@ footer img{width:86px;margin:0 auto 12px;opacity:.9}
   var grupo = (cfg.grupoWhatsapp || '').trim();
   if (!grupo) {
     var wa = (C.whatsapp || '').trim();
-    if (wa) grupo = wa + '&text=' + encodeURIComponent('Hola, ya me inscribí al Posada Fest. ¿Me pasan el grupo de WhatsApp?');
+    if (wa) grupo = wa + '&text=' + encodeURIComponent('Hola, ya me inscribí al Posadas Fest. ¿Me pasan el grupo de WhatsApp?');
   }
   var boton = document.getElementById('grupo');
   if (grupo) boton.href = grupo; else boton.hidden = true;
   var contado = false;
   boton.addEventListener('click', function () {
     if (contado) return; contado = true;
-    if (window.ftnTrack) window.ftnTrack('CompleteRegistration', { content_name: 'Posada Fest', canal: canal || 'directo' });
-    if (window.clarity) clarity('event', 'grupo_posada_fest');
+    if (window.ftnTrack) window.ftnTrack('CompleteRegistration', { content_name: 'Posadas Fest', content_category: 'posadas-fest', canal: canal || 'directo' });
+    if (window.clarity) clarity('event', 'grupo_posadas_fest');
   });
 
   // Cuenta regresiva al lunes 14, 7 p. m. hora CDMX

@@ -32,11 +32,11 @@
 const FORM_URL = process.env.MAILVIO_FORM_URL ||
   "https://mptrack.healthyvita.mx/form?am=43289&fid=64051&host=true";
 
-/* Posada Fest (/reto-posadas). Aqui va la URL del formulario de Mailvio
-   del evento, igual que la de arriba (…/form?am=…&fid=…&host=true).
-   MIENTRAS ESTE VACIA los registros del Posada Fest NO llegan a Mailvio:
-   solo quedan escritos en los logs de Vercel, que duran poco. */
-const FORM_POSADAS = process.env.MAILVIO_FORM_URL_POSADAS || "";
+/* Posadas Fest (/posadas-fest). Formulario de Mailvio del evento
+   ("Registro Posadas Fest", fid 67658). Si algun dia quedara vacio, los
+   registros NO llegarian a Mailvio: solo quedarian en los logs de Vercel. */
+const FORM_POSADAS = process.env.MAILVIO_FORM_URL_POSADAS ||
+  "https://mptrack.healthyvita.mx/form?am=43289&fid=67658&host=true";
 
 /* Un formulario por evento. El navegador manda { evento: "posadas" };
    si no manda nada, es la masterclass, como siempre. */

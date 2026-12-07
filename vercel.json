@@ -26,6 +26,36 @@
       "source": "/hs",
       "destination": "/health-squad",
       "permanent": false
+    },
+    {
+      "source": "/reto-posadas",
+      "destination": "/posadas-fest",
+      "permanent": false
+    },
+    {
+      "source": "/reto-posadas/:resto*",
+      "destination": "/posadas-fest/:resto*",
+      "permanent": false
+    },
+    {
+      "source": "/retoposadas",
+      "destination": "/posadas-fest",
+      "permanent": false
+    },
+    {
+      "source": "/posada-fest",
+      "destination": "/posadas-fest",
+      "permanent": false
+    },
+    {
+      "source": "/posada-fest/:resto*",
+      "destination": "/posadas-fest/:resto*",
+      "permanent": false
+    },
+    {
+      "source": "/posadasfest",
+      "destination": "/posadas-fest",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -66,12 +96,8 @@
       "destination": "/minireto-v2"
     },
     {
-      "source": "/reto-posadas/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok|facebook)",
-      "destination": "/reto-posadas"
-    },
-    {
-      "source": "/retoposadas",
-      "destination": "/reto-posadas"
+      "source": "/posadas-fest/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok|facebook)",
+      "destination": "/posadas-fest"
     },
     {
       "source": "/health-squad-:canal(influencer|meta|webinar|mail|whatsapp)",

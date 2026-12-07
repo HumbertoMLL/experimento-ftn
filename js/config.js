@@ -369,18 +369,20 @@ window.FTN_CONFIG = {
      Si ya pasó, el countdown y el aviso rojo se ocultan solos. */
   deadlineRegalo: "2026-08-17T05:59:00Z",
 
-  /* --- Posada Fest (/reto-posadas) · gratis, 14 a 16 dic 2026, 7 p. m. CDMX
-     El formulario de la landing guarda en /api/registro (evento "posadas")
-     y manda a /reto-posadas/gracias. OJO: la URL del formulario de Mailvio
-     del evento se pega en api/registro.js (FORM_POSADAS); mientras falte,
-     los registros solo quedan en los logs de Vercel.
+  /* --- Posadas Fest (/posadas-fest) · gratis, 14 a 16 dic 2026, 7 p. m. CDMX
+     El formulario de la landing guarda en /api/registro (evento "posadas"),
+     que lo manda al formulario de Mailvio "Registro Posadas Fest" (la URL
+     vive en api/registro.js → FORM_POSADAS), y luego lleva a
+     /posadas-fest/gracias, donde esta el boton al grupo de WhatsApp.
+     Eventos: PageView en las dos paginas, Lead al cargar la de gracias y
+     CompleteRegistration al picar "Entrar al grupo de WhatsApp".
      inicioISO: lunes 14 dic, 7 p. m. CDMX. De ahi sale la cuenta regresiva.
-     Canales: /reto-posadas/meta o ?src=meta; viajan en el registro. */
+     Canales: /posadas-fest/meta o ?src=meta; viajan en el registro. */
   posadas: {
-    /* Link del grupo de WhatsApp. Sale en el boton de /reto-posadas/gracias.
+    /* Link del grupo de WhatsApp. Sale en el boton de /posadas-fest/gracias.
        Vacio = el boton abre el WhatsApp de abajo pidiendo el grupo. */
-    grupoWhatsapp: "",
-    gracias: "/reto-posadas/gracias",
+    grupoWhatsapp: "https://chat.whatsapp.com/JnchlN7hLQE8o88qHoAHij",
+    gracias: "/posadas-fest/gracias",
     inicioISO: "2026-12-15T01:00:00Z" /* lunes 14 dic, 7 p. m. CDMX */,
     canales: ["meta", "influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok", "facebook"],
   },
