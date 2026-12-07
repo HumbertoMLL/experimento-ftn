@@ -94,8 +94,14 @@ async function leerFormulario(formUrl = FORM_URL) {
   }
 
   const attrs = atributos(elegida[1]);
-  const action = new URL(attrs.action || "", formUrl).toString();
-  return { action, metodo: (attrs.method || "POST").toUpperCase(), campos, galleta };
+  /* El formulario de Mailvio no manda a su propia pagina: su boton hace
+     un XHR a apiv2.mailvio.com. Esa es la direccion que de verdad
+     registra, asi que si aparece en el codigo de la pagina, se usa esa.
+     Mandar el POST a la pagina del formulario devuelve 200 y no guarda
+     nada. */
+  const xhr = html.match(/\.open\(\s*["']POST["']\s*,\s*["']([^"']+)["']/i);
+  const action = xhr ? new URL(xhr[1], formUrl).toString() : new URL(attrs.action || "", formUrl).toString();
+  return { action, porXhr: Boolean(xhr), metodo: (attrs.method || "POST").toUpperCase(), campos, galleta };
 }
 
 /* ---------- Armado del envio ---------- */
@@ -131,6 +137,17 @@ async function porEspejo(datos, formUrl = FORM_URL) {
      que mandar un POST a ciegas y creer que se guardo. */
   if (!puestos.email) throw new Error("No encontre el campo de correo en el formulario de Mailvio");
 
+  /* Los mismos datos de rastreo que agrega el formulario original antes
+     de mandarse: de que pagina salio el registro. */
+  if (form.porXhr) {
+    const pagina = new URL(datos.pagina || "https://www.brenvita.shop/");
+    cuerpo.append("mpTrkH", pagina.host);
+    cuerpo.append("mpTrkO", pagina.origin);
+    cuerpo.append("mpTrkP", pagina.pathname);
+    cuerpo.append("mpTrkQ", pagina.search);
+    cuerpo.append("mpTrkUUID", "");
+  }
+
   const r = await fetch(form.action, {
     method: form.metodo === "GET" ? "POST" : form.metodo,
     headers: {
@@ -148,6 +165,17 @@ async function porEspejo(datos, formUrl = FORM_URL) {
   if (r.status >= 400) {
     const detalle = await r.text();
     throw new Error("Mailvio respondio " + r.status + " " + detalle.slice(0, 300));
+  }
+  /* Por XHR, Mailvio contesta 200 con un JSON (mensaje o redireccion)
+     cuando si guardo. Cualquier otra cosa no cuenta como registro. */
+  if (form.porXhr) {
+    const texto = await r.text();
+    let resp = null;
+    try { resp = JSON.parse(texto); } catch (e) {}
+    if (r.status !== 200 || !resp || resp.error) {
+      throw new Error("Mailvio no confirmo el registro: " + r.status + " " + texto.slice(0, 300));
+    }
+    return { via: "espejo", telefonoGuardado: puestos.telefono, respuesta: Object.keys(resp) };
   }
   return { via: "espejo", telefonoGuardado: puestos.telefono };
 }
@@ -194,6 +222,7 @@ export default async function handler(req, res) {
         camino: eventoPrueba === "masterclass" && MAILVIO_ENDPOINT && MAILVIO_TOKEN ? "api" : "espejo",
         formulario: urlPrueba,
         manda_a: f.action,
+        por_xhr: f.porXhr,
         metodo: f.metodo,
         detecte: { nombre: vistos("nombre"), email: vistos("email"), telefono: vistos("telefono") },
         ocultos: f.campos.filter((c) => c.clase === "oculto").map((c) => c.name),
@@ -225,7 +254,8 @@ export default async function handler(req, res) {
   const tel = String(whatsapp || "").replace(/\D/g, "");
   if (tel && tel.length < 10) return res.status(400).json({ ok: false, error: "WhatsApp invalido" });
 
-  const datos = { nombre: String(nombre).trim(), email: String(email).trim(), whatsapp: tel };
+  const PAGINAS = { masterclass: "https://www.brenvita.shop/masterclass", posadas: "https://www.brenvita.shop/posadas-fest" };
+  const datos = { nombre: String(nombre).trim(), email: String(email).trim(), whatsapp: tel, pagina: PAGINAS[evento] };
 
   /* Evento sin formulario de Mailvio todavia: no hay donde guardarlo. Se
      deja escrito completo en el log (se puede recuperar a mano mientras
