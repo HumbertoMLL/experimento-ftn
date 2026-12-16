@@ -443,7 +443,7 @@ window.FTN_CONFIG = {
     canalDefault: "organico",
     checkout: {
       anual:   { url: "https://pay.hotmart.com/N108576331V?off=s6isfwtr&checkoutMode=10&bid=1797034935986", nombre: "Reto Reset 2027 - Anual", precio: 3594, notaPlan: "Menos de $10 al día, en un solo pago al año" },
-      mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, notaPlan: "Menos de $20 al día. Se renueva cada mes" }
+      mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, notaPlan: "Menos de $20 al día" }
     }
   };
   function landing(nombre, prefijo) {

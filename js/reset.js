@@ -90,7 +90,7 @@
       });
       pinta();
     });
-    todos(".cta, #oferta, #planes").forEach(function (el) { io.observe(el); });
+    todos(".cta, #oferta").forEach(function (el) { io.observe(el); });
     window.addEventListener("scroll", pinta, { passive: true });
   }
 })();
