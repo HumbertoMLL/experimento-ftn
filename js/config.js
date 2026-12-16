@@ -456,7 +456,7 @@ window.FTN_CONFIG = {
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
 })(window.FTN_CONFIG.retos);
 
-/* --- ENTRENOS DE EBOOK (/entreno_gluteologia, /entreno_abdominologia, /entreno_upperologia)
+/* --- ENTRENOS DE EBOOK (/entreno-gluteologia, /entreno-abdominologia, /entreno-upperologia)
    Entreno gratis por comprar el ebook + FTN Training: $300 el primer mes, luego $399.
      checkoutTraining  PENDIENTE: oferta de Hotmart de $300 el primer mes y $399 después.
                        Mientras esté vacía, los botones se quedan en la oferta.
@@ -470,7 +470,7 @@ window.FTN_CONFIG = {
     upperologia: ""
   };
   Object.keys(videos).forEach(function (ebook) {
-    retos["entreno_" + ebook] = {
+    retos["entreno-" + ebook] = {
       nombre: "FTN Training · Entreno " + ebook,
       videoUrl: videos[ebook],
       canales: [],

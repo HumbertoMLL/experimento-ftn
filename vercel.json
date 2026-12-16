@@ -3,8 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/entreno-:ebook(gluteologia|abdominologia|upperologia)",
-      "destination": "/entreno_:ebook",
+      "source": "/entreno_:ebook(gluteologia|abdominologia|upperologia)",
+      "destination": "/entreno-:ebook",
       "permanent": false
     },
     {
