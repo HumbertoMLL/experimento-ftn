@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Tus cartas 2027 · FTN</title>
+<meta name="description" content="Cuéntanos tu 2027 y llévate tu carta, una carta para cada mes y tu calendario de intenciones.">
+<meta name="theme-color" content="#F7EFE8">
+<link rel="icon" href="/assets/favicon-ftn.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon-ftn.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Sin Clarity ni pixeles a propósito: aquí la gente escribe cosas íntimas. */
+:root{--papel:#F7EFE8;--tinta:#1B1518;--suave:#6E5F66;--rosa:#E0135A;--linea:#D9CBC2;--display:"Bricolage Grotesque",Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;min-height:100dvh;display:flex;flex-direction:column}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+#barra{position:fixed;inset:0 0 auto;height:5px;z-index:5}
+#barra i{display:block;height:100%;width:0;background:var(--rosa);transition:width .35s}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0;width:100%;max-width:700px;margin:0 auto;min-height:56px}
+header img{height:26px;width:auto}
+#atras[hidden]{display:block;visibility:hidden}
+#atras{font-weight:600;color:var(--suave);padding:8px 0;min-width:70px;text-align:left}
+#cuenta{color:var(--suave);font-size:15px;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+main{flex:1;width:100%;max-width:700px;margin:0 auto;padding:30px 22px 40px;display:flex;flex-direction:column;justify-content:center}
+main>*{animation:entra .35s ease-out both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,10vw,60px)}
+h2{font-size:clamp(26px,6.6vw,38px)}
+.nota{color:var(--suave);margin-top:12px;text-wrap:pretty}
+.centro{text-align:center}
+.centro p{margin-top:16px;max-width:34em;margin-inline:auto;text-wrap:pretty}
+.lista{list-style:none;margin:22px auto 0;font-weight:700;font-size:19px;line-height:1.75}
+.campo{width:100%;margin-top:26px;background:none;border:0;border-bottom:2px solid var(--tinta);padding:10px 0;font-size:22px;border-radius:0;resize:none}
+.campo:focus{outline:0;border-color:var(--rosa)}
+.campo::placeholder{color:#A3949B}
+textarea.campo{font-size:18px;line-height:1.55;min-height:150px;max-height:45dvh}
+.sub{display:block;margin-top:22px;font-weight:700}
+.sub .campo{margin-top:2px;font-size:18px;font-weight:400}
+.ops{margin-top:22px;border-top:1px solid var(--linea)}
+.op{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:13px 2px;border-bottom:1px solid var(--linea);font-weight:500;min-height:50px}
+.op::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--tinta);border-radius:50%}
+.op.varias::before{border-radius:4px}
+.op[aria-checked=true]{color:var(--rosa);font-weight:700}
+.op[aria-checked=true]::before{background:var(--rosa);border-color:var(--rosa);box-shadow:inset 0 0 0 3px var(--papel)}
+.pie{margin-top:26px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta{background:var(--rosa);color:#fff;font-family:var(--display);font-weight:800;font-size:19px;padding:15px 34px 17px;border-radius:999px;min-height:54px}
+.cta:hover{background:#BF0B49}
+.cta[disabled]{opacity:.5;cursor:wait}
+.centro .cta{margin-top:28px}
+.mic{font-weight:700;display:inline-flex;gap:9px;align-items:center;padding:12px 0;min-height:48px}
+.mic svg{width:22px;height:22px}
+.mic.graba{color:var(--rosa)}
+.mic.graba svg{animation:late 1s ease-in-out infinite alternate}
+@keyframes late{to{transform:scale(1.25)}}
+.mal{color:#B00035;font-weight:600;margin-top:14px;min-height:1.5em}
+.carta{white-space:pre-line;text-align:left;max-width:32em;margin:34px auto 0;padding-top:26px;border-top:1px solid var(--linea)}
+.bajar{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:28px}
+.bajar .cta{margin:0;width:100%;max-width:400px}
+.liga{font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--suave);padding:12px;margin-top:14px}
+#avance{height:5px;width:100%;background:var(--linea);max-width:340px;margin:30px auto 0}
+#avance i{display:block;height:100%;width:4%;background:var(--rosa);transition:width 1.2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="barra"><i></i></div>
+<header><button id="atras" type="button" hidden>← Atrás</button><img src="/assets/logo-ftn.webp" alt="FTN"><span id="cuenta"></span></header>
+<main id="m" aria-live="polite"></main>
+
+<script src="/cartas-2027/pdf.js"></script>
+<script>
+(function () {
+  var AREAS = ["Mi salud y mi energía", "Mi cuerpo: sentirme fuerte y a gusto en él", "Mi paz mental", "Mi dinero y mi trabajo", "El amor y mi pareja", "Mi familia y mis amistades", "Mi tiempo para mí"];
+  var P = [
+    { id: "nombre", tipo: "corto", t: "¿Cómo te gusta que te digan?", n: "Como te dicen las personas que te quieren. Así van a empezar tus cartas, entonces escríbelo tal cual te gusta leerlo.", ph: "Pau, Marianita, Fer…", max: 30, auto: "given-name" },
+    { id: "email", tipo: "corto", modo: "email", t: "Tu correo", n: "Pon el que sí revisas.", ph: "tucorreo@gmail.com", max: 120, auto: "email" },
+    { id: "whatsapp", tipo: "corto", modo: "tel", t: "Tu WhatsApp, con lada", n: "Por si necesitamos ayudarte con tus cartas.", ph: "+52 55 1234 5678", max: 24, auto: "tel" },
+    { id: "transformar", tipo: "una", t: "Si en 2027 solo pudieras transformar UNA parte de tu vida, ¿cuál sería?", n: "Sabemos que quieres todas. Elige la que, si se acomoda, acomoda lo demás.", ops: AREAS, otra: 1 },
+    { id: "cuidar", tipo: "varias", min: 2, max: 2, t: "Ahora elige otras DOS que también quieres cuidar este año.", n: "Las que no ganaron en la anterior, pero no quieres dejar a un lado.", ops: AREAS, otra: 1, sin: "transformar" },
+    { id: "sentir", tipo: "varias", min: 1, max: 2, t: "¿Cómo quieres sentirte la mayor parte de 2027?", n: "Piensa en cómo quieres levantarte un martes cualquiera. Elige máximo dos.", ops: ["Fuerte", "En paz", "Con energía", "Segura de mí", "Orgullosa de mí", "Libre", "Acompañada", "Disciplinada"] },
+    { id: "freno", tipo: "una", t: "Siendo muy honesta: ¿qué fue lo que más te frenó este año?", n: "Sin culpa, aquí nadie te juzga. Es para saber de qué cuidarte en tus cartas.", ops: ["Empiezo con todo y a las semanas lo suelto", "No tengo tiempo, siempre va primero alguien más", "No sé por dónde empezar", "Me gana el cansancio", "Lo intento sola y sola no me sale", "Me exijo perfecto y, si fallo un día, lo dejo"], otra: 1 },
+    { id: "porquien", tipo: "varias", min: 1, max: 2, t: "¿Por quién o para quién quieres lograrlo?", n: "La persona que te viene a la mente cuando ya no tienes ganas y aun así sigues. Elige máximo dos.", ops: ["Por mí", "Por mis hijos", "Por mi pareja", "Por mi mamá o mi papá", "Por la niña que fui", "Por la mujer que quiero ser a los 60"], otra: 1 },
+    { id: "brindis", tipo: "largo", min: 60, max: 2500, t: "Es 31 de diciembre de 2027 y estás brindando por el mejor año de tu vida. ¿Qué pasó? ¿Qué lograste?", n: "Escríbelo como si ya hubiera pasado, con detalles: tu cuerpo, tu casa, tu cuenta, tu forma de tratarte. De aquí sale tu carta, cuéntanos mínimo 3 o 4 renglones.", ph: "Este año logré…" },
+    { id: "metas", tipo: "metas", t: "¿Dónde quieres estar en cada momento del año?", n: "Una frase por cada una. Algo que puedas ver o tocar, como “Entrenando 4 días a la semana sin faltar”.", campos: [["marzo", "En marzo"], ["junio", "En junio"], ["septiembre", "En septiembre"], ["diciembre", "En diciembre"]] },
+    { id: "palabra", tipo: "largo", min: 3, max: 1200, t: "¿Cuál es tu palabra para 2027 y por qué esa?", n: "Una sola palabra que resuma tu año, y en 2 o 3 renglones qué significa para ti.", ph: "Mi palabra es…" },
+    { id: "dia_dificil", tipo: "largo", min: 5, max: 600, t: "¿Qué no quieres olvidar cuando llegue un día difícil?", n: "Escríbete la frase que quieres leer ese día, como te hablas cuando te hablas bonito. Esta va directo a tu calendario.", ph: "" }
+  ];
+  var LLAVE = "ftn-cartas-2027", E = { paso: -1, r: {}, otra: {} };
+  try { E = Object.assign(E, JSON.parse(localStorage.getItem(LLAVE) || "{}")); } catch (e) {}
+  function guardar() { try { localStorage.setItem(LLAVE, JSON.stringify(E)); } catch (e) {} }
+  var m = document.getElementById("m"), atras = document.getElementById("atras"), cuenta = document.getElementById("cuenta"), dictado = false;
+  fetch("/api/dictado").then(function (r) { return r.json(); }).then(function (d) {
+    dictado = !!(d.activo && window.MediaRecorder && navigator.mediaDevices);
+    if (dictado && P[E.paso] && !m.querySelector(".mic")) ponerMic(P[E.paso]);
+  }).catch(function () {});
+
+  function el(t, a, h) { var n = document.createElement(t); for (var k in a) if (k === "class") n.className = a[k]; else n.setAttribute(k, a[k]); if (h != null) n.textContent = h; return n; }
+  function cabeza(i) {
+    atras.hidden = i < 0;
+    cuenta.textContent = i >= 0 && i < P.length ? (i + 1) + " de " + P.length : "";
+    document.querySelector("#barra i").style.width = Math.max(0, i) / P.length * 100 + "%";
+  }
+  function ir(i) { soltarMic(true); E.paso = i; guardar(); pintar(); window.scrollTo(0, 0); }
+  atras.onclick = function () { ir(E.paso - 1); };
+
+  function inicio() {
+    cabeza(-1); atras.hidden = true; m.className = "centro";
+    m.innerHTML = '<h1>Cuéntanos tu 2027</h1><p>Con lo que escribas aquí te preparamos tres cosas, hechas para ti y con tus propias palabras:</p><ul class="lista"><li>Tu carta al 2027</li><li>Una carta para cada mes del año</li><li>Tu calendario de intenciones</li></ul><p>Date unos 15 minutos. Prepárate un café, deja el celular en silencio y respóndenos como le escribirías a una amiga.</p><div><button class="cta" type="button">' + (E.r.nombre ? "Seguir donde me quedé" : "Empezar") + '</button></div><p class="nota" style="font-size:14px">Tus respuestas se usan para escribir tus cartas con ayuda de inteligencia artificial.</p>';
+    if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) m.append(el("p", { class: "nota" }, "Para poder descargar tus cartas, abre esta página en Safari o Chrome desde el menú de los tres puntos."));
+    m.querySelector(".cta").onclick = function () { ir(E.r.nombre ? Math.min(E.max || 0, P.length - 1) : 0); };
+  }
+
+  function pintar() {
+    if (E.listo) return entrega();
+    var q = P[E.paso]; if (!q) return inicio();
+    E.max = Math.max(E.max || 0, E.paso); cabeza(E.paso); m.className = ""; m.innerHTML = "";
+    var tit = el("h2", { id: "tit" }, q.t); m.append(tit);
+    if (q.n) m.append(el("p", { class: "nota" }, q.n));
+    if (q.tipo === "corto") {
+      var c = el("input", { class: "campo", type: q.modo || "text", maxlength: q.max, placeholder: q.ph, autocomplete: q.auto, "aria-labelledby": "tit", enterkeyhint: "next" });
+      c.value = E.r[q.id] || ""; c.oninput = function () { E.r[q.id] = c.value; guardar(); }; c.onkeydown = function (e) { if (e.key === "Enter") sigue(); }; m.append(c);
+    } else if (q.tipo === "largo") {
+      var a = el("textarea", { class: "campo", maxlength: q.max, placeholder: q.ph || "", "aria-labelledby": "tit" });
+      a.value = E.r[q.id] || ""; a.oninput = function () { E.r[q.id] = a.value; guardar(); }; m.append(a);
+    } else if (q.tipo === "metas") {
+      q.campos.forEach(function (k) { var l = el("label", { class: "sub" }, k[1]), i = el("input", { class: "campo", maxlength: 200 }); i.value = E.r[k[0]] || ""; i.oninput = function () { E.r[k[0]] = i.value; guardar(); }; l.append(i); m.append(l); });
+    } else opciones(q);
+    var pie = el("div", { class: "pie" }), b = el("button", { class: "cta", type: "button" }, E.paso === P.length - 1 ? "Crear mis cartas" : "Siguiente");
+    b.onclick = sigue; pie.append(b); m.append(pie, el("p", { class: "mal", role: "alert" })); ponerMic(q);
+    if (matchMedia("(hover:hover)").matches) { var f = m.querySelector(".campo"); if (f) f.focus(); }
+  }
+
+  function opciones(q) {
+    var una = q.tipo === "una", v = [].concat(E.r[q.id] || []), caja = el("div", { class: "ops", role: una ? "radiogroup" : "group", "aria-labelledby": "tit" });
+    var ops = q.ops.filter(function (o) { return !q.sin || E.r[q.sin] !== o; }); if (q.otra) ops = ops.concat("Otra");
+    v = v.filter(function (o) { return ops.indexOf(o) >= 0; }); E.r[q.id] = una ? v[0] : v;
+    var otra = q.otra && el("input", { class: "campo", maxlength: 100, placeholder: "Cuéntanos cuál", "aria-label": "Otra, cuál" });
+    function ver() { caja.querySelectorAll(".op").forEach(function (b) { b.setAttribute("aria-checked", v.indexOf(b.textContent) >= 0); }); if (otra) otra.hidden = v.indexOf("Otra") < 0; }
+    ops.forEach(function (o) {
+      var b = el("button", { class: "op" + (una ? "" : " varias"), type: "button", role: una ? "radio" : "checkbox" }, o);
+      b.onclick = function () {
+        var i = v.indexOf(o);
+        if (una) v = [o]; else if (i >= 0) v.splice(i, 1); else { if (v.length >= q.max) v.shift(); v.push(o); }
+        E.r[q.id] = una ? v[0] : v.slice(); guardar(); ver(); if (o === "Otra" && v.indexOf(o) >= 0) otra.focus();
+      }; caja.append(b);
+    });
+    m.append(caja); if (otra) { otra.value = E.otra[q.id] || ""; otra.oninput = function () { E.otra[q.id] = otra.value; guardar(); }; m.append(otra); } ver();
+  }
+
+  function revisa(q) {
+    var v = E.r[q.id], t = String(v || "").trim();
+    if (q.tipo === "metas") return q.campos.every(function (k) { return String(E.r[k[0]] || "").trim().length > 2; }) ? "" : "Escribe una frase para cada momento del año.";
+    if (q.tipo === "una" || q.tipo === "varias") {
+      var n = [].concat(v || []).length;
+      if (n < (q.min || 1)) return q.min === 2 ? "Elige dos." : "Elige una opción.";
+      if ([].concat(v).indexOf("Otra") >= 0 && !String(E.otra[q.id] || "").trim()) return "Cuéntanos cuál es la otra.";
+      return "";
+    }
+    if (!t) return "Esta la necesitamos para tus cartas.";
+    if (q.modo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t)) return "Revisa tu correo, parece que le falta algo.";
+    if (q.modo === "tel" && t.replace(/\D/g, "").length < 10) return "Escribe tu número completo, con lada.";
+    if (q.min && t.length < q.min) return "Cuéntanos un poquito más, de aquí salen las frases de tu carta.";
+    return "";
+  }
+  function sigue() {
+    if (grab) return soltarMic();
+    var q = P[E.paso], e = revisa(q), mal = m.querySelector(".mal");
+    mal.textContent = e; if (e) return mal.scrollIntoView({ block: "nearest" });
+    if (E.paso < P.length - 1) return ir(E.paso + 1);
+    crear();
+  }
+
+  /* ---------- Dictado ---------- */
+  var grab = null, MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span></span>';
+  function ponerMic(q) {
+    if (q.tipo !== "largo") return;
+    var pie = m.querySelector(".pie");
+    if (!dictado) { if (matchMedia("(pointer:coarse)").matches && !m.querySelector(".tecl")) m.insertBefore(el("p", { class: "nota tecl" }, "¿Prefieres hablar? Toca el micrófono de tu teclado."), pie); return; }
+    var t = m.querySelector(".tecl"); if (t) t.remove();
+    var b = el("button", { class: "mic", type: "button" }); b.innerHTML = MIC; b.lastChild.textContent = "Dictar"; pie.append(b);
+    b.onclick = function () { grab ? soltarMic() : grabar(b, q); };
+  }
+  async function grabar(b, q) {
+    var mal = m.querySelector(".mal"), ca = m.querySelector("textarea"); mal.textContent = "";
+    try {
+      var s = await navigator.mediaDevices.getUserMedia({ audio: true });
+      var tipo = MediaRecorder.isTypeSupported("audio/webm") ? "webm" : "mp4", r = new MediaRecorder(s, { mimeType: "audio/" + tipo, audioBitsPerSecond: 32000 }), partes = [];
+      var g = grab = { r: r, tirar: false }; r.ondataavailable = function (e) { partes.push(e.data); };
+      var seg = 0, TOPE = 120, reloj = setInterval(function () { seg++; b.lastChild.textContent = "Terminar · " + Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0"); if (seg >= TOPE) soltarMic(); }, 1000);
+      r.onstop = async function () {
+        clearInterval(reloj); s.getTracks().forEach(function (t) { t.stop(); }); if (grab === g) grab = null; if (g.tirar) return;
+        b.classList.remove("graba"); b.disabled = true; b.lastChild.textContent = "Escribiendo…";
+        try {
+          var x = await fetch("/api/dictado?tipo=" + tipo, { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: new Blob(partes) }), d = await x.json();
+          if (!x.ok) throw new Error(d.error);
+          ca.value = (ca.value.trim() + " " + d.texto).trim().slice(0, q.max); E.r[q.id] = ca.value; guardar();
+        } catch (e) { mal.textContent = e.message || "No te escuchamos bien. Intenta otra vez."; }
+        b.disabled = false; b.lastChild.textContent = "Dictar más";
+      };
+      r.start(); b.classList.add("graba"); b.lastChild.textContent = "Terminar · 0:00";
+    } catch (e) { mal.textContent = "No pudimos usar tu micrófono. Puedes tocar el micrófono de tu teclado."; }
+  }
+  function soltarMic(tirar) { if (!grab) return; grab.tirar = !!tirar; if (grab.r.state !== "inactive") grab.r.stop(); grab = null; }
+
+  /* ---------- Escribir las cartas ---------- */
+  async function crear() {
+    cabeza(P.length); atras.hidden = true; m.className = "centro";
+    m.innerHTML = '<h2>Estamos escribiendo tus cartas</h2><p id="va">Leyendo lo que nos contaste…</p><div id="avance"><i></i></div><p class="nota">Tarda un par de minutos. No cierres esta página.</p>';
+    var r = {}; Object.keys(E.r).forEach(function (k) { r[k] = E.r[k]; });
+    P.forEach(function (q) { if (q.otra) { var c = function (o) { return o === "Otra" ? E.otra[q.id] : o; }; r[q.id] = Array.isArray(r[q.id]) ? r[q.id].map(c) : c(r[q.id]); } });
+    if (!E.contacto) fetch("/api/registro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ evento: "cartas", nombre: r.nombre, email: r.email, whatsapp: r.whatsapp }) }).then(function (x) { if (x.ok) { E.contacto = 1; guardar(); } }).catch(function () {});
+    delete r.email; delete r.whatsapp;
+    try {
+      var x = await fetch("/api/cartas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(r) });
+      if (!x.ok) throw new Error("No pudimos empezar tus cartas. Intenta otra vez.");
+      var lector = x.body.getReader(), de = new TextDecoder(), resto = "", fin = null;
+      for (;;) {
+        var t = await lector.read(); if (t.done) break;
+        resto += de.decode(t.value, { stream: true }); var L = resto.split("\n"); resto = L.pop();
+        L.filter(Boolean).forEach(function (l) {
+          var d = JSON.parse(l); if (d.error) throw new Error(d.error); if (d.listo) fin = d.listo;
+          if (d.avance) { document.getElementById("va").textContent = "Escribiendo tu carta de " + CartasPDF.MESES[d.avance - 1] + "…"; document.querySelector("#avance i").style.width = 8 + d.avance * 7.4 + "%"; }
+        });
+      }
+      if (!fin) throw new Error("Se cortó la conexión. Tus respuestas siguen aquí: intenta otra vez.");
+      E.listo = fin; guardar(); entrega();
+    } catch (e) {
+      m.innerHTML = '<h2>No salió a la primera</h2><p></p><div><button class="cta" type="button">Intentar otra vez</button></div>';
+      m.querySelector("p").textContent = /fetch|network|load/i.test(e.message) ? "Se cortó la conexión. Tus respuestas siguen aquí." : e.message;
+      m.querySelector(".cta").onclick = crear; atras.hidden = false;
+    }
+  }
+
+  /* ---------- Entrega ---------- */
+  var libs = null, hechos = {};
+  function script(s) { return new Promise(function (ok, no) { var n = el("script", { src: s }); n.onload = ok; n.onerror = no; document.head.append(n); }); }
+  function cargar(n) { return fetch("/assets/cartas-2027/" + n).then(function (r) { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }); }
+  async function hacer(cual) {
+    libs = libs || Promise.all([script("/assets/cartas-2027/pdf-lib.min.js"), script("/assets/cartas-2027/fontkit.umd.min.js")]);
+    try { await libs; } catch (e) { libs = null; throw e; }
+    var r = await CartasPDF[cual](PDFLib, fontkit, cargar, E.listo);
+    if (r.avisos.length) console.warn(r.avisos);
+    return new File([r.bytes], cual === "cartas" ? "Mis-cartas-2027.pdf" : "Mi-calendario-2027.pdf", { type: "application/pdf" });
+  }
+  function entrega() {
+    cabeza(P.length); atras.hidden = true; m.className = "centro";
+    m.innerHTML = '<h1></h1><p>Ya lo leímos todo y ya te queremos más. Gracias por confiarnos tus sueños.</p><div class="bajar"><button class="cta" type="button" data-c="cartas">Descargar mis cartas</button><button class="cta" type="button" data-c="calendario">Descargar mi calendario</button></div><p class="mal" role="alert"></p><p>Imprime tus cartas por un solo lado, en tamaño carta. Dóblalas por la línea punteada y abre una cada mes.</p><div class="carta"><h2></h2><p></p></div><div><button class="liga" type="button">Cambiar mis respuestas</button></div>';
+    m.querySelector("h1").textContent = E.listo.nombre + ", tus cartas están listas";
+    m.querySelector(".carta h2").textContent = "Querido 2027:";
+    m.querySelector(".carta p").textContent = E.listo.carta2027.parrafos.join("\n\n") + "\n\nCon cariño,\n" + E.listo.carta2027.firma;
+    m.querySelector(".liga").onclick = function () { if (confirm("Si cambias tus respuestas se escriben cartas nuevas. Descarga antes las que ya tienes. ¿Seguimos?")) { E.listo = null; hechos = {}; ir(0); } };
+    m.querySelectorAll("[data-c]").forEach(function (b) {
+      var c = b.dataset.c, txt = b.textContent;
+      hechos[c] = hechos[c] || hacer(c); hechos[c].catch(function () { hechos[c] = null; });
+      b.onclick = async function () {
+        var mal = m.querySelector(".mal"); mal.textContent = ""; b.disabled = true; b.textContent = "Preparando…";
+        try {
+          var f = await (hechos[c] = hechos[c] || hacer(c));
+          if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [f] })) {
+            try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== "AbortError") bajar(f); }
+          } else bajar(f);
+        } catch (e) { hechos[c] = null; mal.textContent = "No se pudo preparar el archivo. Revisa tu conexión e intenta otra vez."; }
+        b.disabled = false; b.textContent = txt;
+      };
+    });
+  }
+  function bajar(f) { var u = URL.createObjectURL(f), a = el("a", { href: u, download: f.name }); document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 6e4); }
+
+  if (E.listo) entrega(); else inicio();
+})();
+</script>
+</body>
+</html>

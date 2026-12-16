@@ -40,7 +40,11 @@ const FORM_POSADAS = process.env.MAILVIO_FORM_URL_POSADAS ||
 
 /* Un formulario por evento. El navegador manda { evento: "posadas" };
    si no manda nada, es la masterclass, como siempre. */
-const FORMULARIOS = { masterclass: FORM_URL, posadas: FORM_POSADAS };
+/* Cartas 2027 (/cartas-2027). Falta crear su formulario en Mailvio: mientras
+   este vacio, los contactos solo quedan en los logs de Vercel. */
+const FORM_CARTAS = process.env.MAILVIO_FORM_URL_CARTAS || "";
+
+const FORMULARIOS = { masterclass: FORM_URL, posadas: FORM_POSADAS, cartas: FORM_CARTAS };
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 " +
            "(KHTML, like Gecko) Chrome/125.0 Safari/537.36";
@@ -254,7 +258,7 @@ export default async function handler(req, res) {
   const tel = String(whatsapp || "").replace(/\D/g, "");
   if (tel && tel.length < 10) return res.status(400).json({ ok: false, error: "WhatsApp invalido" });
 
-  const PAGINAS = { masterclass: "https://www.brenvita.shop/masterclass", posadas: "https://www.brenvita.shop/posadas-fest" };
+  const PAGINAS = { masterclass: "https://www.brenvita.shop/masterclass", posadas: "https://www.brenvita.shop/posadas-fest", cartas: "https://www.brenvita.shop/cartas-2027" };
   const datos = { nombre: String(nombre).trim(), email: String(email).trim(), whatsapp: tel, pagina: PAGINAS[evento] };
 
   /* Evento sin formulario de Mailvio todavia: no hay donde guardarlo. Se

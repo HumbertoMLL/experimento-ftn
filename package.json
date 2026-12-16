@@ -1,0 +1,7 @@
+{
+  "name": "experimento-ftn",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

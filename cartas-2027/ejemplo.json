@@ -1,0 +1,202 @@
+{
+  "nota": "Persona inventada. Sirve para revisar el diseño y como muestra del tono que debe seguir la IA.",
+  "respuestas": {
+    "nombre": "Pau",
+    "transformar": "Mi cuerpo: sentirme fuerte y a gusto en él",
+    "cuidar": [
+      "Mi dinero y mi trabajo",
+      "Mi tiempo para mí"
+    ],
+    "sentir": [
+      "Fuerte",
+      "Orgullosa de mí"
+    ],
+    "freno": "Empiezo con todo y a las semanas lo suelto",
+    "porquien": [
+      "Por mis hijos",
+      "Por la niña que fui"
+    ],
+    "brindis": "Este año logré entrenar todo el año, algo que nunca había hecho. Cargo a Vale dormida del coche a su cama sin que me duela la espalda. Corrí 5 kilómetros con mi hermana Sofi y lloré en la meta. Terminé de pagar la tarjeta y nos fuimos los cuatro al mar. Ya no me hablo feo cuando me veo en el espejo.",
+    "marzo": "Entrenando 3 días a la semana sin faltar",
+    "junio": "Cargando 40 kilos en peso muerto",
+    "septiembre": "Corriendo mis primeros 5 kilómetros con Sofi",
+    "diciembre": "En el mar con mis hijos y la tarjeta en ceros",
+    "palabra": "Volver",
+    "palabra_porque": "Porque siempre me voy de mis propios planes. Este año quiero ser la que regresa, aunque sea tarde, aunque sea cansada.",
+    "dia_dificil": "Pau, no tienes que empezar de cero. Nada más vuelve."
+  },
+  "palabra": "Volver",
+  "carta2027": {
+    "firma": "Pau",
+    "parrafos": [
+      "Te escribo desde la cocina, con los niños ya dormidos y el café que me prometí tomar caliente. Quiero contarte cómo te imagino.",
+      "Te imagino con mis tenis junto a la puerta, usados. Con tres días a la semana que son míos y que nadie en esta casa discute. Con Vale dormida en mis brazos, del coche a su cama, sin que me duela la espalda.",
+      "Te imagino en septiembre, corriendo 5 kilómetros con Sofi. Seguro lloro en la meta. Seguro ella también, aunque diga que fue el sudor.",
+      "Quiero pagar la tarjeta hasta ver un cero. Y con ese cero, llevar a mis hijos al mar.",
+      "Te confieso algo: siempre empiezo con todo y a las semanas lo suelto. Tú ya me conoces, me has visto hacerlo otros años. Por eso mi palabra es volver. Este año quiero ser la que regresa, aunque sea tarde, aunque sea cansada.",
+      "También quiero hablarme bonito frente al espejo. Se lo debo a la niña que fui, que bailaba en la sala sin preguntarle a nadie cómo se veía.",
+      "El 31 de diciembre voy a brindar contigo. Voy a estar fuerte, voy a estar orgullosa, y voy a tener arena en los zapatos.",
+      "Nos vemos en enero."
+    ]
+  },
+  "meses": [
+    {
+      "mes": "enero",
+      "intencion": "Este mes empiezo poquito. Tres días a la semana son suficientes para mí.",
+      "parrafos": [
+        "Pau:",
+        "Ya es enero y seguro traes ganas de hacerlo todo: levantarte a las cinco, dejar el pan, ordenar el clóset y entrenar diario. Te conocemos, porque tú nos lo contaste: empiezas con todo y a las semanas lo sueltas.",
+        "Así que este mes te vamos a pedir menos de lo que tú te pedirías. Tres días de entreno a la semana. Escoge cuáles y apúntalos junto a la lista del súper, donde los vean todos en tu casa.",
+        "Habrá un día en que tengas energía para un cuarto entreno. Guárdatela. Queremos que llegues a la última semana de enero con ganas, porque ahí es donde otras veces te has ido.",
+        "Deja tus tenis junto a la puerta desde la noche anterior. Parece una tontería, pero a las seis de la mañana se agradece no tener que buscarlos.",
+        "Y cuéntales a tus hijos qué estás haciendo y por qué. Emi va a preguntar cada lunes si ya entrenaste, y no hay entrenadora más estricta que un niño.",
+        "Bienvenida a tu año."
+      ]
+    },
+    {
+      "mes": "febrero",
+      "intencion": "Pau, no tienes que empezar de cero. Nada más vuelve.",
+      "parrafos": [
+        "Pau:",
+        "Febrero es el mes que más nos importa contigo. Es cuando se acaba la emoción de enero, alguien se enferma en la casa, se junta el trabajo y un martes te das cuenta de que llevas cinco días sin entrenar.",
+        "Si estás leyendo esto justo en ese martes, qué bueno. Te estábamos esperando.",
+        "¿Te acuerdas de lo que nos escribiste en diciembre? \"Pau, no tienes que empezar de cero. Nada más vuelve\". Son tus palabras. Las escribiste para hoy.",
+        "Volver puede ser muy chiquito: diez minutos en la sala, con la tele prendida y Vale trepada en tu espalda. Eso cuenta. Lo que hiciste en enero sigue en tus piernas, nadie te lo quitó.",
+        "Haz la prueba este mes: cada vez que faltes, pon una rayita en tu calendario el día que regresaste. Olvídate de contar las faltas. Al terminar febrero, cuenta las rayitas.",
+        "Esas son las que te van a llevar a diciembre."
+      ]
+    },
+    {
+      "mes": "marzo",
+      "intencion": "Ya soy una mujer que entrena tres días a la semana.",
+      "parrafos": [
+        "Pau:",
+        "Abre tu calendario y mira los tres meses juntos. En diciembre nos dijiste que en marzo querías estar \"entrenando 3 días a la semana sin faltar\".",
+        "¿Cómo vas? Contéstate con la verdad. Si lo lograste, date un momento para sentirlo antes de brincar a la siguiente meta, que eso también se te da muy bien.",
+        "Si vas a la mitad, también vas. Una semana de dos entrenos le gana a todas las semanas de otros marzos en que ya lo habías dejado.",
+        "Ahora fíjate en lo que no sale en ninguna lista. ¿Subes las escaleras sin detenerte? ¿Duermes mejor? ¿Cargaste las bolsas del súper en un solo viaje? Escríbelo aquí atrás, en esta misma hoja. En agosto lo vas a querer leer.",
+        "Este mes te toca un premio que no sea comida ni sea para la casa. Una hora para ti, con la puerta cerrada. La pediste cuando nos contaste que querías cuidar tu tiempo.",
+        "Pídela en voz alta. Te la van a dar."
+      ]
+    },
+    {
+      "mes": "abril",
+      "intencion": "Me hablo como le hablaría a la niña que fui.",
+      "parrafos": [
+        "Pau:",
+        "Busca una foto tuya de cuando tenías siete u ocho años. La del uniforme chueco, la del cumpleaños, la que sea. Ponla junto al espejo del baño.",
+        "Nos dijiste que este año lo hacías por tus hijos y también por ella. Y nos contaste que te hablas feo cuando te ves.",
+        "Entonces el trato de abril es este: cada vez que te vayas a decir algo frente al espejo, míralo primero en la foto. Si no se lo dirías a esa niña, no te lo digas a ti.",
+        "Al principio se siente raro. Te vas a quedar callada más de una vez, y ese silencio ya es ganancia.",
+        "Esa niña quería correr, trepar, bailar en la sala. Nunca se preguntó si sus piernas eran bonitas, le servían para llegar al árbol. Las tuyas te llevan a todos lados desde entonces.",
+        "Ponte una canción que le gustara a ella y báilala con Emi y Vale antes de cenar. Ese día, ese es tu entreno."
+      ]
+    },
+    {
+      "mes": "mayo",
+      "intencion": "Pido ayuda antes de cansarme. Mi tiempo también va en la agenda.",
+      "parrafos": [
+        "Pau:",
+        "Mayo viene lleno: festivales, regalos, comidas, el disfraz que te avisan un día antes. Es el mes en que todo mundo celebra a las mamás y las mamás terminan agotadas.",
+        "Este año vamos a hacerlo distinto. Siéntate el domingo con tu agenda y anota primero tus tres entrenos. Después acomoda lo demás. Si algo no cabe, que lo resuelva alguien más.",
+        "Sabemos que te cuesta pedir. Puedes empezar con una frase corta: \"El jueves de siete a ocho no estoy\". Sin explicar ni disculparte.",
+        "Si un día te ganó todo y ya son las diez de la noche, haz cinco sentadillas mientras se calienta el agua del té y vete a dormir. Ese día dormir es lo que más te ayuda.",
+        "Y el 10 de mayo, cuando te pregunten qué quieres, ya tienes la respuesta: una mañana completa para ti.",
+        "Tus hijos van a aprender a descansar viéndote a ti."
+      ]
+    },
+    {
+      "mes": "junio",
+      "intencion": "Soy más fuerte que en enero. Hoy cargo lo que antes me asustaba.",
+      "parrafos": [
+        "Pau:",
+        "Llegaste a la mitad del año. Para este mes nos escribiste un número muy claro: 40 kilos en peso muerto.",
+        "Para que te des una idea, 40 kilos es casi un costal de cemento. Es más que Emi y Vale juntos colgados de tu cuello, con todo y mochilas.",
+        "Si ya los cargas, pide que te graben. Quieres tener ese video guardado para un día malo. Si todavía no llegas, súbele poquito cada semana y cuida la espalda: primero la técnica, luego el peso. La barra te va a esperar.",
+        "Queremos que notes otra cosa. En enero, cuando algo pesaba, buscabas quién te ayudara. ¿Cuándo fue la última vez que lo hiciste? Seguro ya ni te acuerdas.",
+        "Una noche de estas, Vale se va a quedar dormida en el coche. La vas a cargar hasta su cama, la vas a tapar y te vas a dar cuenta de que no te dolió nada.",
+        "Cuando pase, ve por tu calendario y márcalo. Eso era lo que querías."
+      ]
+    },
+    {
+      "mes": "julio",
+      "intencion": "Descansar también es parte de mi plan. Bajo el ritmo y sigo aquí.",
+      "parrafos": [
+        "Pau:",
+        "Vacaciones. Los niños en casa, los horarios de cabeza y tú tratando de trabajar con alguien pidiéndote jugo cada diez minutos.",
+        "Este mes tu plan cambia y está bien que cambie. Con dos entrenos a la semana mantienes lo que construiste en seis meses. Y si uno lo haces en el parque, persiguiendo a Emi en la bici, también se vale.",
+        "Antes, un mes así era el principio del adiós. Se rompía la rutina y con ella se iba todo. Esta vez tú decides bajarle, y eso es muy diferente a soltarlo.",
+        "Ponle fecha a tu regreso desde hoy. Escribe en el calendario el día en que vuelves a tus tres entrenos y cuéntaselo a Sofi para que te lo recuerde.",
+        "Mientras tanto, siéntate en el pasto. Cómete el elote. Métete a la alberca con ellos y quédate hasta que se te arruguen los dedos.",
+        "Ellos van a recordar que su mamá se metió al agua."
+      ]
+    },
+    {
+      "mes": "agosto",
+      "intencion": "Corro a mi paso. Un kilómetro a la vez también me lleva a la meta.",
+      "parrafos": [
+        "Pau:",
+        "Falta un mes para tus primeros 5 kilómetros con Sofi. Si al leer esto sentiste algo en la panza, es buena señal.",
+        "Vamos a dividirlos. El primer kilómetro es para calentar y arrepentirte. El segundo, para agarrar el paso. El tercero siempre es el feo, ahí es donde la cabeza te va a decir que mejor camines. El cuarto es de tus hijos. El quinto es tuyo.",
+        "Esta semana corre y camina: dos minutos de una cosa, uno de la otra. La próxima le subes tantito. No tienes que ir rápido, tienes que poder platicar con tu hermana mientras corres.",
+        "Saca la hoja de marzo y lee lo que escribiste atrás. Lo que entonces te sorprendía, hoy lo haces sin pensarlo.",
+        "Cómprate unos buenos calcetines. Es en serio, te van a cambiar la vida.",
+        "Y háblale hoy a Sofi. Díganse en voz alta que sí lo van a hacer."
+      ]
+    },
+    {
+      "mes": "septiembre",
+      "intencion": "Cruzo mi meta con la frente en alto. Lo que prometí, lo estoy cumpliendo.",
+      "parrafos": [
+        "Pau:",
+        "Este es el mes de tu carrera.",
+        "La noche antes vas a dormir mal. Es normal, le pasa a todo mundo. Deja lista tu ropa, cena algo que ya conozcas y pon dos alarmas.",
+        "Cuando estés en la salida, rodeada de gente que parece que nació corriendo, acuérdate del martes de febrero en que entrenaste diez minutos en la sala. Esa mujer te trajo hasta aquí.",
+        "En el tercer kilómetro vas a querer parar. Voltea a ver a tu hermana. Si necesitan caminar, caminan. La medalla pesa lo mismo.",
+        "Y en la meta, llora todo lo que quieras. Lo escribiste en diciembre: \"lloré en la meta\". Ya lo sabías desde entonces.",
+        "Después de la foto, del abrazo y del plátano que regalan, escribe la fecha y tu tiempo en esta hoja. Guárdala donde Emi y Vale la encuentren algún día.",
+        "Aquí te estamos echando porras desde la primera cuadra."
+      ]
+    },
+    {
+      "mes": "octubre",
+      "intencion": "Cuido mi dinero como cuido mi cuerpo: un poquito cada semana.",
+      "parrafos": [
+        "Pau:",
+        "Pasó la carrera y de pronto no hay nada en el calendario que te emocione. Les pasa a casi todas. Se llama bajón y se quita con un plan.",
+        "Así que hoy hablamos de la tarjeta. Nos dijiste que querías verla en ceros en diciembre y quedan tres meses.",
+        "Ya sabes cómo se hace, porque lo hiciste con tu cuerpo: un día fijo, una cantidad que sí puedas y sin castigarte cuando algo se atraviese. Escoge un día de la semana para revisar tus cuentas, con un café, quince minutos. Anota cuánto debes hoy en la esquina de esta hoja.",
+        "Cada viernes tacha el número y escribe el nuevo.",
+        "Ver bajar esa cifra se va a sentir como la primera vez que le pusiste más peso a la barra.",
+        "Sigue con tus tres entrenos. Son los que te bajan el estrés cuando las cuentas aprietan.",
+        "Y ve apartando la fecha del mar. Pregunta precios, sueña un rato, enséñales el mapa a los niños."
+      ]
+    },
+    {
+      "mes": "noviembre",
+      "intencion": "Este año no me fui. Sigo aquí y eso me hace sentir orgullosa.",
+      "parrafos": [
+        "Pau:",
+        "¿Qué estabas haciendo el noviembre pasado? Haz memoria. Probablemente decías que ya mejor en enero.",
+        "Mírate hoy. Es noviembre, oscurece temprano, hace frío en la mañana, y tus tenis siguen junto a la puerta. Están gastados de las suelas. Ese era el sueño.",
+        "Nos pediste sentirte orgullosa de ti. A lo mejor esperabas que llegara de golpe, con música de fondo. A veces llega así: una noche cualquiera, lavando trastes, cuando te cae el veinte de que cumpliste.",
+        "Este mes te dejamos una tarea. Escríbele una nota a alguien que te ayudó en el camino. A Sofi por la carrera. A quien cuidó a los niños los jueves. A Emi, por preguntarte cada lunes.",
+        "Y la última nota es para ti. Dos renglones bastan. Empieza con \"Pau, gracias por volver cuando\" y termínala tú.",
+        "Guárdala en la maleta. La vas a leer en el mar."
+      ]
+    },
+    {
+      "mes": "diciembre",
+      "intencion": "Brindo por la mujer que volvió todas las veces que hizo falta.",
+      "parrafos": [
+        "Pau:",
+        "Esta es la última carta y queremos que la abras con los pies en la arena. Si el mar tuvo que esperar un poco, ábrela en tu cocina, con un café caliente, donde empezó todo.",
+        "Hace un año nos escribiste cómo querías brindar. Dijiste que habrías entrenado todo el año, que cargarías a Vale sin dolor, que correrías con tu hermana, que pagarías la tarjeta y que dejarías de hablarte feo.",
+        "Lee esa lista despacio. Pon una palomita en lo que sí pasó. Lo que falte se va contigo al año que viene, ya sabes cómo llegar.",
+        "De las veces que faltaste ya ni te acuerdas. De las que volviste está hecho todo lo demás.",
+        "La noche del 31, cuando den las doce, busca a tus hijos y abrázalos con esos brazos. Y guarda un segundo para la niña de la foto. Dile que de grande salió muy fuerte.",
+        "Gracias por dejarnos acompañarte. Salud, Pau."
+      ]
+    }
+  ]
+}

@@ -86,6 +86,11 @@
       "source": "/posadasfest",
       "destination": "/posadas-fest",
       "permanent": false
+    },
+    {
+      "source": "/:vieja(cartas2027|cartas|carta-2027)",
+      "destination": "/cartas-2027",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -156,5 +161,11 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/cartas.js": {
+      "maxDuration": 300,
+      "includeFiles": "cartas-2027/ejemplo.json"
+    }
+  }
 }
