@@ -88,3 +88,7 @@ Las tres llevan una sección corta de enero y procrastinación. `/reset-enero` y
 - **3 semanas de regalo:** vencen el domingo 20 dic 2026, 11:59 p. m. CDMX (`cierreISO`). Después, gancho, reloj y botones vuelven solos a la versión sin regalo.
 - **Meta:** PageView, ViewContent (oferta a la vista), InitiateCheckout (clic a Hotmart) y scroll 25/50/75/100. `Purchase` no sale de este sitio.
 - **Clarity:** variante, `boton_*`, `checkout_*`, `duda_N`, `captura_ampliada`.
+
+## Entrenos de ebook
+
+`/entreno_gluteologia`, `/entreno_abdominologia` y `/entreno_upperologia` (también con guion medio). Entreno gratis por comprar el ebook y oferta de FTN Training: $300 el primer mes, luego $399. El video de cada una y el link de Hotmart van en `js/config.js` → ENTRENOS DE EBOOK. Sin video sale un espacio achurado. El HTML lo genera `FTN/entrenos-ebook/gen.py`.

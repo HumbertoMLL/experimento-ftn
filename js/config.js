@@ -455,3 +455,28 @@ window.FTN_CONFIG = {
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
 })(window.FTN_CONFIG.retos);
+
+/* --- ENTRENOS DE EBOOK (/entreno_gluteologia, /entreno_abdominologia, /entreno_upperologia)
+   Entreno gratis por comprar el ebook + FTN Training: $300 el primer mes, luego $399.
+     checkoutTraining  PENDIENTE: oferta de Hotmart de $300 el primer mes y $399 después.
+                       Mientras esté vacía, los botones se quedan en la oferta.
+     videoUrl          YouTube, Vimeo o .mp4. Vacío = espacio achurado.
+   A Hotmart llega &src=entreno-gluteologia, &src=entreno-abdominologia, etc. */
+(function (retos) {
+  var checkoutTraining = "";
+  var videos = {
+    gluteologia: "",
+    abdominologia: "",
+    upperologia: ""
+  };
+  Object.keys(videos).forEach(function (ebook) {
+    retos["entreno_" + ebook] = {
+      nombre: "FTN Training · Entreno " + ebook,
+      videoUrl: videos[ebook],
+      canales: [],
+      canalDefault: ebook,
+      srcPrefijo: "entreno-",
+      checkout: { training: { url: checkoutTraining, nombre: "FTN Training - Primer mes ebook", precio: 300 } }
+    };
+  });
+})(window.FTN_CONFIG.retos);

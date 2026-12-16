@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/entreno-:ebook(gluteologia|abdominologia|upperologia)",
+      "destination": "/entreno_:ebook",
+      "permanent": false
+    },
+    {
       "source": "/:vieja(reset-enero|reset-casa)/:canal",
       "destination": "/reset/:canal",
       "permanent": false
