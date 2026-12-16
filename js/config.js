@@ -422,3 +422,34 @@ window.FTN_CONFIG = {
     ],
   },
 };
+
+/* --- RESET 2027 (/reset, /reset-hormonas, /reset-casa) ----------------
+   Una sola oferta, tres landings: precio, links y regalo se cambian UNA
+   vez aquí y salen en las tres. Un plan sin precio o sin url no se muestra.
+     notaPlan      lo que va bajo el precio
+     precioPortada texto de la primera pantalla
+     cierreISO     fin del regalo de 3 semanas, en UTC. Domingo 20 dic 2026,
+                   11:59:59 p. m. CDMX = 21 dic 05:59:59Z. Al vencer, el regalo,
+                   el reloj y sus botones se quitan solos; la venta sigue abierta.
+                   Si cambias la fecha, revisa los textos "este domingo".
+   Precios leídos del checkout de Hotmart el 15 dic 2026 ($599 y $3,593.99).
+   Canales: /reset/meta → &src=reset-meta · /reset-hormonas/meta →
+   &src=reset-hormonas-meta · /reset-casa/meta → &src=reset-casa-meta */
+(function (retos) {
+  var oferta = {
+    precioPortada: "$599 al mes o $3,594 al año",
+    cierreISO: "2026-12-21T05:59:59Z",
+    canales: ["meta", "influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok"],
+    canalDefault: "organico",
+    checkout: {
+      anual:   { url: "https://pay.hotmart.com/N108576331V?off=s6isfwtr&checkoutMode=10&bid=1797034935986", nombre: "Reto Reset 2027 - Anual", precio: 3594, notaPlan: "Un pago al año. Te sale en $299.50 al mes, la mitad que pagando mes por mes." },
+      mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, notaPlan: "Se renueva cada mes." }
+    }
+  };
+  function landing(nombre, prefijo) {
+    return Object.assign({}, oferta, { nombre: nombre, srcPrefijo: prefijo });
+  }
+  retos["reset"] = landing("Reto Reset 2027", "reset-");
+  retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
+  retos["reset-casa"] = landing("Reto Reset 2027 · Casa", "reset-casa-");
+})(window.FTN_CONFIG.retos);

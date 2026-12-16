@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/reto-reset",
+      "destination": "/reset",
+      "permanent": false
+    },
+    {
+      "source": "/reset/:angulo(hormonas|casa)",
+      "destination": "/reset-:angulo",
+      "permanent": false
+    },
+    {
       "source": "/musculo-v1",
       "destination": "/reto-mas-musculo",
       "permanent": true
@@ -59,6 +69,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/:landing(reset|reset-hormonas|reset-casa)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "destination": "/:landing"
+    },
     {
       "source": "/reto-mas-musculo/:canal(influencer|email|whatsapp)",
       "destination": "/reto-mas-musculo-dos"

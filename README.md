@@ -70,3 +70,19 @@ Todos los botones de la página llevan a la oferta (`#oferta`). Los dos botones 
 | WhatsApp | `/reto-mas-musculo/whatsapp` |
 
 Lo mismo funciona en `/musculo-v5/<canal>` y `/musculo-v6/<canal>`. Sin canal, el checkout va sin `src`. Las ofertas de Hotmart (mensual `off=6foo9x9h`, trimestral `off=39iewqaz`) viven en `js/config.js` → `musculo.checkout`.
+
+## RESET 2027: `/reset`, `/reset-hormonas`, `/reset-casa`
+
+Tres landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el bloque RESET 2027 de `js/config.js`.
+
+| Página | Ángulo | Anuncios |
+|---|---|---|
+| `/reset` | constancia, no hacerlo sola | H02, H04, H07, H29–H33, H37 y genéricos |
+| `/reset-hormonas` | "mi cuerpo ya no responde igual" | H01, H05, H09, H11, H12, H15, H16 |
+| `/reset-casa` | casa, mancuernas, músculo | H17–H22 |
+
+- **Canales:** agregar `/meta`, `/influencer`, `/instagram`, `/email`, `/mail`, `/whatsapp`, `/customersuccess` o `/tiktok`. A Hotmart llega `src=reset-meta`, `src=reset-hormonas-meta`, etc.
+- **Precio y links:** mensual y anual, una sola vez en `js/config.js`. Un plan sin precio o sin url no se muestra.
+- **3 semanas de regalo:** vencen el domingo 20 dic 2026, 11:59 p. m. CDMX (`cierreISO`). Después, gancho, reloj y botones vuelven solos a la versión sin regalo.
+- **Meta:** PageView, ViewContent (oferta a la vista), InitiateCheckout (clic a Hotmart), scroll 25/50/75/100 y VideoReset. `Purchase` no sale de este sitio.
+- **Clarity:** variante, `boton_*`, `checkout_*`, `duda_N`, `video_reset`, `captura_ampliada`.
