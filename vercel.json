@@ -73,6 +73,11 @@
       "permanent": false
     },
     {
+      "source": "/reset/posadasfest",
+      "destination": "/reset/posadas-fest",
+      "permanent": false
+    },
+    {
       "source": "/posadasfest",
       "destination": "/posadas-fest",
       "permanent": false
@@ -80,7 +85,7 @@
   ],
   "rewrites": [
     {
-      "source": "/reset/:canal(customerservice|ftnsocialmedia)",
+      "source": "/reset/:canal(customerservice|ftnsocialmedia|posadas-fest)",
       "destination": "/reset"
     },
     {

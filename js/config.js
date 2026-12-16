@@ -450,8 +450,8 @@ window.FTN_CONFIG = {
     return Object.assign({}, oferta, { nombre: nombre, srcPrefijo: prefijo });
   }
   retos["reset"] = landing("Reto Reset 2027", "reset-");
-  /* Solo /reset: también /customerservice y /ftnsocialmedia */
-  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia");
+  /* Solo /reset: también /customerservice, /ftnsocialmedia y /posadas-fest */
+  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest");
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
 })(window.FTN_CONFIG.retos);
