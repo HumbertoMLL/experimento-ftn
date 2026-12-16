@@ -73,18 +73,18 @@ Lo mismo funciona en `/musculo-v5/<canal>` y `/musculo-v6/<canal>`. Sin canal, e
 
 ## RESET 2027: una landing por dolor
 
-Cinco landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el bloque RESET 2027 de `js/config.js`.
+Tres landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el bloque RESET 2027 de `js/config.js`.
 
 | Página | Dolor | Anuncios |
 |---|---|---|
-| `/reset` | cansada, inflamada, empezando otra vez | H08–H11, H13, H14, H16, H34 y genéricos |
+| `/reset` | cansada, inflamada, empezando otra vez | H02–H04, H07–H11, H13, H14, H16–H34, H36 y genéricos |
 | `/reset-hormonas` | antojos, mal humor, agotamiento | H01, H05, H12, H15 |
 | `/reset-35` | "hago de todo y mi cuerpo ya no responde igual" | H35, H37 |
-| `/reset-enero` | procrastinar, otra dieta de enero, hacerlo sola | H02–H04, H07, H23–H33, H36 |
-| `/reset-casa` (también `/reset-musculo`) | más músculo, menos grasa, desde casa | H17–H22 |
+
+Las tres llevan una sección corta de enero y procrastinación. `/reset-enero` y `/reset-casa` ya no existen: mandan a `/reset`.
 
 - **Canales:** agregar `/meta`, `/influencer`, `/instagram`, `/email`, `/mail`, `/whatsapp`, `/customersuccess` o `/tiktok`. A Hotmart llega `src=reset-meta`, `src=reset-hormonas-meta`, etc.
 - **Precio y links:** mensual y anual, una sola vez en `js/config.js`. Un plan sin precio o sin url no se muestra.
 - **3 semanas de regalo:** vencen el domingo 20 dic 2026, 11:59 p. m. CDMX (`cierreISO`). Después, gancho, reloj y botones vuelven solos a la versión sin regalo.
-- **Meta:** PageView, ViewContent (oferta a la vista), InitiateCheckout (clic a Hotmart), scroll 25/50/75/100 y VideoReset. `Purchase` no sale de este sitio.
-- **Clarity:** variante, `boton_*`, `checkout_*`, `duda_N`, `video_reset`, `captura_ampliada`.
+- **Meta:** PageView, ViewContent (oferta a la vista), InitiateCheckout (clic a Hotmart) y scroll 25/50/75/100. `Purchase` no sale de este sitio.
+- **Clarity:** variante, `boton_*`, `checkout_*`, `duda_N`, `captura_ampliada`.

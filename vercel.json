@@ -3,8 +3,13 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/reset-musculo",
-      "destination": "/reset-casa",
+      "source": "/:vieja(reset-enero|reset-casa)/:canal",
+      "destination": "/reset/:canal",
+      "permanent": false
+    },
+    {
+      "source": "/:vieja(reset-enero|reset-casa|reset-musculo)",
+      "destination": "/reset",
       "permanent": false
     },
     {
@@ -13,7 +18,7 @@
       "permanent": false
     },
     {
-      "source": "/reset/:angulo(hormonas|35|enero|casa)",
+      "source": "/reset/:angulo(hormonas|35)",
       "destination": "/reset-:angulo",
       "permanent": false
     },
@@ -75,7 +80,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35|reset-enero|reset-casa)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "source": "/:landing(reset|reset-hormonas|reset-35)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
     {

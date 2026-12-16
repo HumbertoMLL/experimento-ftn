@@ -423,7 +423,7 @@ window.FTN_CONFIG = {
   },
 };
 
-/* --- RESET 2027 (/reset, /reset-hormonas, /reset-35, /reset-enero, /reset-casa) ----------------
+/* --- RESET 2027 (/reset, /reset-hormonas, /reset-35) ----------------
    Una sola oferta, una landing por dolor: precio, links y regalo se cambian
    UNA vez aquí y salen en todas. Un plan sin precio o sin url no se muestra.
      notaPlan      lo que va bajo el precio
@@ -434,7 +434,7 @@ window.FTN_CONFIG = {
                    Si cambias la fecha, revisa los textos "este domingo".
    Precios leídos del checkout de Hotmart el 15 dic 2026 ($599 y $3,593.99).
    Canales: /reset/meta → &src=reset-meta · /reset-hormonas/meta →
-   &src=reset-hormonas-meta · /reset-casa/meta → &src=reset-casa-meta */
+   &src=reset-hormonas-meta · /reset-35/meta → &src=reset-35-meta */
 (function (retos) {
   var oferta = {
     precioPortada: "$599 al mes o $3,594 al año",
@@ -452,6 +452,4 @@ window.FTN_CONFIG = {
   retos["reset"] = landing("Reto Reset 2027", "reset-");
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
-  retos["reset-enero"] = landing("Reto Reset 2027 · Enero", "reset-enero-");
-  retos["reset-casa"] = landing("Reto Reset 2027 · Músculo en casa", "reset-casa-");
 })(window.FTN_CONFIG.retos);

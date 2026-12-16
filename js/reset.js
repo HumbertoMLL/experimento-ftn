@@ -1,7 +1,7 @@
 /* ============================================================
-   RESET 2027 — /reset, /reset-hormonas y /reset-casa
+   RESET 2027 — landings por dolor
    Pinta precio, planes y regalo desde config.js (RESET 2027) y
-   maneja video, capturas, barra fija y eventos de Clarity.
+   maneja capturas, barra fija y eventos de Clarity.
    Va ANTES de js/retos.js, que pone el link de Hotmart, el canal
    y dispara ViewContent e InitiateCheckout.
    ============================================================ */
@@ -38,20 +38,11 @@
     document.documentElement.classList.remove("con-regalo");
   }, falta);
 
-  /* ---------- Video de Bren: no baja nada hasta que lo tocan ---------- */
-  var caja = $(".video");
-  if (caja) {
-    var v = caja.querySelector("video"), b = caja.querySelector("button");
-    b.addEventListener("click", function () {
-      b.hidden = true;
-      v.controls = true;
-      if (v.textTracks[0]) v.textTracks[0].mode = "showing";
-      v.play();
-      clar("video_reset");
-      if (typeof window.fbq === "function" && cfg.metaPixelId) {
-        window.fbq("trackSingleCustom", cfg.metaPixelId, "VideoReset", { variante: variante });
-      }
-    });
+  /* ---------- Días que faltan para el lunes 11 de enero (CDMX) ---------- */
+  var dias = Math.ceil((Date.parse("2027-01-11T06:00:00Z") - Date.now()) / 864e5);
+  if (dias > 1) {
+    $(".faltan b").textContent = dias;
+    $(".faltan").hidden = false;
   }
 
   /* ---------- Capturas en grande ---------- */
