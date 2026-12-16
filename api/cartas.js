@@ -101,7 +101,7 @@ export default async function handler(req, res) {
     if (!r2.ok) throw new Error("OpenRouter respondió " + r2.status + (r2.status === 402 ? " (sin crédito)" : ""));
 
     /* Respuesta en vivo (SSE): se junta el texto y se cuenta en qué mes va. */
-    let escrito = "", van = 0, fin = "", resto = "";
+    let escrito = "", van = 0, fin = "", resto = "", uso = {};
     const de = new TextDecoder();
     for await (const trozo of r2.body) {
       resto += de.decode(trozo, { stream: true });
@@ -111,6 +111,7 @@ export default async function handler(req, res) {
         if (!l.startsWith("data: ") || l.includes("[DONE]")) continue;
         const ev = JSON.parse(l.slice(6));
         if (ev.error) throw new Error("OpenRouter se detuvo: " + ev.error.code);
+        if (ev.usage) uso = ev.usage;
         const c = ev.choices && ev.choices[0];
         if (!c) continue;
         escrito += (c.delta && c.delta.content) || "";
@@ -121,6 +122,7 @@ export default async function handler(req, res) {
     }
     if (fin !== "stop") throw new Error("La IA se detuvo: " + (fin || "conexión cortada"));
     const d = JSON.parse(escrito);
+    console.log("[cartas] listas. Costo USD:", uso.cost, "tokens:", uso.prompt_tokens, uso.completion_tokens);
     di({ listo: {
       nombre: r.nombre, palabra: corto(d.palabra, 40),
       carta2027: { firma: r.nombre, parrafos: d.carta2027 },
