@@ -83,7 +83,7 @@ Tres landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el
 
 Las tres llevan una sección corta de enero y procrastinación. `/reset-enero` y `/reset-casa` ya no existen: mandan a `/reset`.
 
-- **Canales:** agregar `/meta`, `/influencer`, `/instagram`, `/email`, `/mail`, `/whatsapp`, `/customersuccess` o `/tiktok`. A Hotmart llega `src=reset-meta`, `src=reset-hormonas-meta`, etc.
+- **Canales:** agregar `/meta`, `/influencer`, `/instagram`, `/email`, `/mail`, `/whatsapp`, `/customersuccess` o `/tiktok`. A Hotmart llega `src=reset-meta`, `src=reset-hormonas-meta`, etc. Solo `/reset` tiene además `/customerservice` y `/ftnsocialmedia`.
 - **Precio y links:** mensual y anual, una sola vez en `js/config.js`. Un plan sin precio o sin url no se muestra.
 - **3 semanas de regalo:** vencen el domingo 20 dic 2026, 11:59 p. m. CDMX (`cierreISO`). Después, gancho, reloj y botones vuelven solos a la versión sin regalo.
 - **Meta:** PageView, ViewContent (oferta a la vista), InitiateCheckout (clic a Hotmart) y scroll 25/50/75/100. `Purchase` no sale de este sitio.

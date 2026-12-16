@@ -80,6 +80,10 @@
   ],
   "rewrites": [
     {
+      "source": "/reset/:canal(customerservice|ftnsocialmedia)",
+      "destination": "/reset"
+    },
+    {
       "source": "/:landing(reset|reset-hormonas|reset-35)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
