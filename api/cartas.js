@@ -4,12 +4,11 @@
    las 12 intenciones del calendario. Los PDF se arman en el navegador.
 
    Variables en Vercel:
-     ANTHROPIC_API_KEY  obligatoria. Ponle tope de gasto en la consola.
-     CARTAS_MODELO      opcional. Por defecto claude-opus-5-5.
+     OPENROUTER_API_KEY  obligatoria, con tope de gasto en OpenRouter.
+     CARTAS_MODELO       opcional. Por defecto openai/gpt-6.1-terra.
 
    Contesta en renglones JSON: {"avance":n} mientras escribe y al final
    {"listo":{...}} o {"error":"..."}. No guarda ni registra las respuestas. */
-import Anthropic from "@anthropic-ai/sdk";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -81,25 +80,47 @@ export default async function handler(req, res) {
   di({ avance: 0 });
 
   try {
-    const cliente = new Anthropic();
-    const flujo = cliente.beta.messages.stream({
-      model: process.env.CARTAS_MODELO || "claude-opus-5-5",
-      max_tokens: 24000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "medium", format: { type: "json_schema", schema: ESQUEMA } },
-      system: [{ type: "text", text: SISTEMA, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: "Estas son sus respuestas:\n" + JSON.stringify(r, null, 1) }],
+    const llave = process.env.OPENROUTER_API_KEY;
+    if (!llave) throw new Error("Falta OPENROUTER_API_KEY");
+    const r2 = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + llave, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: process.env.CARTAS_MODELO || "openai/gpt-6.1-terra",
+        stream: true,
+        max_tokens: 16000,
+        reasoning: { effort: "low" },
+        provider: { require_parameters: true },
+        response_format: { type: "json_schema", json_schema: { name: "cartas_2027", strict: true, schema: ESQUEMA } },
+        messages: [
+          { role: "system", content: SISTEMA },
+          { role: "user", content: "Estas son sus respuestas:\n" + JSON.stringify(r, null, 1) },
+        ],
+      }),
     });
-    let escrito = "", van = 0;
-    flujo.on("text", (t) => {
-      escrito += t;
+    if (!r2.ok) throw new Error("OpenRouter respondió " + r2.status + (r2.status === 402 ? " (sin crédito)" : ""));
+
+    /* Respuesta en vivo (SSE): se junta el texto y se cuenta en qué mes va. */
+    let escrito = "", van = 0, fin = "", resto = "";
+    const de = new TextDecoder();
+    for await (const trozo of r2.body) {
+      resto += de.decode(trozo, { stream: true });
+      const lineas = resto.split("\n");
+      resto = lineas.pop();
+      for (const l of lineas) {
+        if (!l.startsWith("data: ") || l.includes("[DONE]")) continue;
+        const ev = JSON.parse(l.slice(6));
+        if (ev.error) throw new Error("OpenRouter se detuvo: " + ev.error.code);
+        const c = ev.choices && ev.choices[0];
+        if (!c) continue;
+        escrito += (c.delta && c.delta.content) || "";
+        fin = c.finish_reason || fin;
+      }
       const n = (escrito.match(/"intencion"/g) || []).length;
       if (n > van) { van = n; di({ avance: n }); }
-    });
-    const m = await flujo.finalMessage();
-    if (m.stop_reason !== "end_turn") throw new Error("La IA se detuvo: " + m.stop_reason);
-    const d = JSON.parse(m.content.filter((b) => b.type === "text").map((b) => b.text).join(""));
+    }
+    if (fin !== "stop") throw new Error("La IA se detuvo: " + (fin || "conexión cortada"));
+    const d = JSON.parse(escrito);
     di({ listo: {
       nombre: r.nombre, palabra: corto(d.palabra, 40),
       carta2027: { firma: r.nombre, parrafos: d.carta2027 },
@@ -107,7 +128,7 @@ export default async function handler(req, res) {
     } });
   } catch (err) {
     /* Solo el motivo: nunca las respuestas de la persona. */
-    console.error("[cartas]", err instanceof Anthropic.APIError ? `${err.status} ${err.name}` : String(err.message || err).slice(0, 200));
+    console.error("[cartas]", err instanceof SyntaxError ? "JSON incompleto" : String(err.message || err).slice(0, 200));
     di({ error: "No pudimos escribir tus cartas. Tus respuestas siguen guardadas en tu teléfono: intenta otra vez." });
   }
   res.end();
