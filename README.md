@@ -71,15 +71,17 @@ Todos los botones de la página llevan a la oferta (`#oferta`). Los dos botones 
 
 Lo mismo funciona en `/musculo-v5/<canal>` y `/musculo-v6/<canal>`. Sin canal, el checkout va sin `src`. Las ofertas de Hotmart (mensual `off=6foo9x9h`, trimestral `off=39iewqaz`) viven en `js/config.js` → `musculo.checkout`.
 
-## RESET 2027: `/reset`, `/reset-hormonas`, `/reset-casa`
+## RESET 2027: una landing por dolor
 
-Tres landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el bloque RESET 2027 de `js/config.js`.
+Cinco landings con la misma oferta. Comparten `css/reset.css`, `js/reset.js` y el bloque RESET 2027 de `js/config.js`.
 
-| Página | Ángulo | Anuncios |
+| Página | Dolor | Anuncios |
 |---|---|---|
-| `/reset` | constancia, no hacerlo sola | H02, H04, H07, H29–H33, H37 y genéricos |
-| `/reset-hormonas` | "mi cuerpo ya no responde igual" | H01, H05, H09, H11, H12, H15, H16 |
-| `/reset-casa` | casa, mancuernas, músculo | H17–H22 |
+| `/reset` | cansada, inflamada, empezando otra vez | H08–H11, H13, H14, H16, H34 y genéricos |
+| `/reset-hormonas` | antojos, mal humor, agotamiento | H01, H05, H12, H15 |
+| `/reset-35` | "hago de todo y mi cuerpo ya no responde igual" | H35, H37 |
+| `/reset-enero` | procrastinar, otra dieta de enero, hacerlo sola | H02–H04, H07, H23–H33, H36 |
+| `/reset-casa` (también `/reset-musculo`) | más músculo, menos grasa, desde casa | H17–H22 |
 
 - **Canales:** agregar `/meta`, `/influencer`, `/instagram`, `/email`, `/mail`, `/whatsapp`, `/customersuccess` o `/tiktok`. A Hotmart llega `src=reset-meta`, `src=reset-hormonas-meta`, etc.
 - **Precio y links:** mensual y anual, una sola vez en `js/config.js`. Un plan sin precio o sin url no se muestra.

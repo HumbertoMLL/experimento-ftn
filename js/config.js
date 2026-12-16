@@ -423,9 +423,9 @@ window.FTN_CONFIG = {
   },
 };
 
-/* --- RESET 2027 (/reset, /reset-hormonas, /reset-casa) ----------------
-   Una sola oferta, tres landings: precio, links y regalo se cambian UNA
-   vez aquí y salen en las tres. Un plan sin precio o sin url no se muestra.
+/* --- RESET 2027 (/reset, /reset-hormonas, /reset-35, /reset-enero, /reset-casa) ----------------
+   Una sola oferta, una landing por dolor: precio, links y regalo se cambian
+   UNA vez aquí y salen en todas. Un plan sin precio o sin url no se muestra.
      notaPlan      lo que va bajo el precio
      precioPortada texto de la primera pantalla
      cierreISO     fin del regalo de 3 semanas, en UTC. Domingo 20 dic 2026,
@@ -451,5 +451,7 @@ window.FTN_CONFIG = {
   }
   retos["reset"] = landing("Reto Reset 2027", "reset-");
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
-  retos["reset-casa"] = landing("Reto Reset 2027 · Casa", "reset-casa-");
+  retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
+  retos["reset-enero"] = landing("Reto Reset 2027 · Enero", "reset-enero-");
+  retos["reset-casa"] = landing("Reto Reset 2027 · Músculo en casa", "reset-casa-");
 })(window.FTN_CONFIG.retos);

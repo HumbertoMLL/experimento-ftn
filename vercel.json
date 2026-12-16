@@ -3,12 +3,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/reset-musculo",
+      "destination": "/reset-casa",
+      "permanent": false
+    },
+    {
       "source": "/reto-reset",
       "destination": "/reset",
       "permanent": false
     },
     {
-      "source": "/reset/:angulo(hormonas|casa)",
+      "source": "/reset/:angulo(hormonas|35|enero|casa)",
       "destination": "/reset-:angulo",
       "permanent": false
     },
@@ -70,7 +75,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:landing(reset|reset-hormonas|reset-casa)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "source": "/:landing(reset|reset-hormonas|reset-35|reset-enero|reset-casa)/:canal(meta|influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
     {
