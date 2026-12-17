@@ -61,6 +61,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .suma{font-size:17px;margin-top:24px;text-wrap:balance}
 .suma s{font-weight:800}
 .suma strong{display:block;font-size:29px;line-height:1.08;letter-spacing:-.04em;margin-top:8px}
+.suma strong span{display:block;font-size:clamp(58px,17vw,96px);line-height:1;letter-spacing:-.06em;color:var(--rosa-txt);white-space:nowrap}
+.suma small{display:block;font-size:16px;margin-top:6px}
 .regalo strong{display:block;font-size:clamp(54px,17.6vw,132px);white-space:nowrap;font-weight:800;line-height:.88;letter-spacing:-.065em}
 .regalo b{display:block;font-size:24px;line-height:1.12;letter-spacing:-.03em;margin-top:8px;text-wrap:balance}
 .regalo p{font-size:16px;margin-top:8px;text-wrap:balance}
@@ -71,13 +73,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .plan{background:#fff;color:var(--tinta);border-radius:22px;overflow:hidden;padding:0 22px 26px;box-shadow:0 16px 40px rgba(6,22,27,.2)}
 .plan.p-anual{outline:4px solid var(--tinta)}
 .plan .tope{margin:0 -22px 20px;padding:11px 10px;font-weight:800;font-size:17px;letter-spacing:-.02em;background:#E3FBFF}
-.plan.p-anual .tope{background:var(--tinta);color:var(--azul)}
+.plan.p-anual .tope{background:var(--tinta);color:var(--azul);font-size:clamp(19px,5.6vw,22px);letter-spacing:-.035em}
 .plan h3{font-size:30px}
 .plan .antes{font-size:16px;margin-top:5px}
 .plan .antes b{display:block;font-size:18px;margin-top:8px}
-.plan .monto{font-size:clamp(60px,17.5vw,84px);font-weight:800;line-height:1;letter-spacing:-.06em;margin-top:4px;white-space:nowrap}
-.plan .monto small{font-size:16px;letter-spacing:-.01em;margin-left:5px}
-.plan .js-nota{font-size:17px;font-weight:800;color:var(--rosa-txt);margin-top:4px;text-wrap:balance}
+.plan .monto{font-size:clamp(84px,25vw,112px);font-weight:800;line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.plan .monto{color:var(--rosa-txt);margin-top:14px}
+.plan .monto small{display:block;font-size:21px;line-height:1.1;letter-spacing:-.02em;color:var(--tinta)}
+.plan .cobro{font-size:16px;margin-top:8px}
+.plan .js-nota{display:block;font-size:15px;text-wrap:balance}
 .plan .cta{margin-top:16px;font-size:22px;padding:15px 14px}
 .plan .cta small{display:block;font-size:15px;font-weight:700;margin-top:3px}
 .plan .incluye{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-top:24px;text-align:left}
@@ -150,7 +154,9 @@ footer img{height:26px;width:auto;margin:0 auto 10px}
 .golpe .gancho em{font-style:normal;color:var(--azul)}
 .golpe .cta{margin-top:16px;padding:18px}
 .golpe .cuando{font-size:17px;line-height:1.45;margin-top:18px}
-.golpe .js-hero-precio{display:block}
+.js-hero-precio{margin-top:12px}
+.js-hero-precio b{display:block;font-size:clamp(28px,8.4vw,44px);line-height:1.05;letter-spacing:-.045em;color:var(--azul);white-space:nowrap}
+.js-hero-precio small{display:block;font-size:15px;margin-top:3px}
 
 /* Los monitos: dos trazos que se alternan para que se sientan vivos */
 .cuento{padding:44px 0 0;text-align:center}
@@ -183,14 +189,12 @@ footer img{height:26px;width:auto;margin:0 auto 10px}
 
 .globo{width:150px;height:auto;margin:0 auto 10px;transform:rotate(-8deg)}
 
-/* De esto a esto */
+/* Fotos reales */
 .pasas{display:grid;grid-template-columns:1fr 1fr}
 .pasas .foto{position:relative;min-height:360px;background-size:cover;background-position:center 20%;color:#fff;display:flex;align-items:flex-end}
 .pasas .foto::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(6,22,27,.92))}
-.pasas .foto:first-child{filter:saturate(.55)}
 .pasas p{position:relative;width:100%;padding:0 10px 20px;text-align:center;font-family:"Gochi Hand",cursive;font-size:27px;line-height:1.1}
 .pasas b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;line-height:1.15;letter-spacing:-.02em;margin-top:5px;text-wrap:balance}
-.pasas .foto:last-child p{color:var(--azul)}.pasas .foto:last-child b{color:#fff}
 .hola{margin-top:60px}
 
 /* Este lunes sí */
@@ -227,7 +231,7 @@ footer img{height:26px;width:auto;margin:0 auto 10px}
   .pasas .foto{min-height:560px}.pasas p{font-size:40px;padding-bottom:34px}.pasas b{font-size:28px}
   .pila{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
   .planes{grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-  .plan .monto{font-size:66px}
+  .plan .monto{font-size:104px}
   .capturas{grid-template-columns:repeat(3,1fr);align-items:start;gap:26px;width:min(1080px,94vw);margin-left:50%;transform:translateX(-50%)}
   .frase{font-size:22px;min-height:4.6em;display:flex;align-items:flex-end;justify-content:center}
   .habitos td:first-child{font-size:22px}.habitos td:last-child{font-size:18px}

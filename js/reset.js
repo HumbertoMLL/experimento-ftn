@@ -23,13 +23,16 @@
     hay++;
     el.hidden = false;
     el.querySelector(".js-monto").textContent = pesos(p.precio);
+    el.querySelector(".js-dia").textContent = pesos(p.porDia);
     el.querySelector(".js-nota").textContent = p.notaPlan || "";
   });
   $(".sin-precio").hidden = hay > 0;
 
   todos(".js-hero-precio").forEach(function (el) {
-    el.textContent = reto.precioPortada || "";
-    el.hidden = !reto.precioPortada || !hay;
+    var m = (reto.checkout || {}).mensual || {};
+    el.querySelector("b").textContent = "Menos de " + pesos(m.porDia) + " al día";
+    el.querySelector("small").textContent = pesos(m.precio) + " al mes";
+    el.hidden = !m.precio || !m.url;
   });
   /* ---------- Regalo: si vence con la página abierta, se quita solo.
      La clase la pone el script del <head>, para que no parpadee. ---------- */

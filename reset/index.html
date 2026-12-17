@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <link rel="preload" as="image" href="/assets/reset/bren-reset.webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/reset.css?v=8">
-<script src="/js/config.js"></script>
+<link rel="stylesheet" href="/css/reset.css?v=9">
+<script src="/js/config.js?v=2"></script>
 <script>if(Date.now()<Date.parse(FTN_CONFIG.retos["reset"].cierreISO))document.documentElement.classList.add("con-regalo")</script>
 <script src="/js/pixel.js"></script>
 <script src="/js/tiktok.js"></script>
@@ -39,7 +39,8 @@
     <p class="gancho si-regalo">Hermana, entra hoy y te regalo <em>3&nbsp;semanas de acceso a la app de&nbsp;FTN</em></p>
     <p class="gancho no-regalo">Hermana, este enero lo empezamos <em>juntas</em></p>
     <a class="cta" data-boton="portada" href="#oferta"><span class="si-regalo">Quiero mis 3 semanas de regalo</span><span class="no-regalo">Quiero mi Reset</span></a>
-    <p class="cuando"><b>Arrancamos el lunes 11 de enero</b><br>En casa o en el gym<span class="js-hero-precio" hidden></span></p>
+    <p class="cuando"><b>Arrancamos el lunes 11 de enero</b><br>En casa o en el gym</p>
+    <p class="js-hero-precio" hidden><b></b><small></small></p>
   </div></div>
 </header>
 <div class="cinta" aria-hidden="true"><div>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i>En casa o en el gym<i>💪</i>Lunes 11 de enero<i>⏰</i>Entrenos de 30 minutos<i>🔥</i></div></div>
@@ -86,7 +87,7 @@
       <li><div><b>Comunidad exclusiva</b><span>Mujeres que van en la misma semana que tú.</span></div><em>$499</em></li>
       <li><div><b>Todo FTN dentro de la app</b><span>Los retos pasados y los que siguen, mientras seas parte.</span></div><em>Incluido</em></li>
     </ul>
-    <p class="suma">Solo el entrenamiento, los menús y la comunidad valen <s>$2,396</s><strong>Tú entras a todo por $599 al mes</strong></p>
+    <p class="suma">Solo el entrenamiento, los menús y la comunidad valen <s>$2,396</s><strong>Tú entras a todo por menos de <span>$20 al día</span></strong><small>$599 al mes</small></p>
   </div>
 </section>
 <section class="sec negro corte patron">
@@ -102,19 +103,19 @@
     <p class="sin-precio">Muy pronto abrimos inscripciones.</p>
     <div class="planes">
       <div class="plan p-anual" data-plan-bloque="anual" hidden>
-        <p class="tope">Pagas la mitad: ahorras $3,594</p>
+        <p class="tope">Paga 6 meses y te regalamos 6</p>
         <h3>Plan anual</h3><p class="antes">12 meses de acceso a FTN <s>$7,188</s><b>Si te inscribes hoy</b></p>
-        <p class="monto"><span class="js-monto"></span><small>MXN al año</small></p>
-        <p class="js-nota"></p>
+        <p class="monto"><small>Menos de</small><span class="js-dia"></span><small>al día</small></p>
+        <p class="cobro"><b class="js-monto"></b> MXN al año<span class="js-nota"></span></p>
         <a class="cta js-checkout" data-plan="anual" href="#oferta">Quiero el plan anual<small class="si-regalo">Con 3 semanas de regalo</small></a>
         <p class="incluye">Todo lo que incluye</p>
-        <ul><li>12 meses, con todos los retos que salgan</li><li>Toda la app de FTN</li><li>Reto Reset completo, 4 semanas</li><li>1,000 entrenos, en casa o en el gym</li><li>Más de 1,000 recetas con lista del súper</li><li>Seguimiento EN VIVO cada fin de semana del reto</li><li>Micro podcasts y comunidad</li></ul>
+        <ul><li>12 meses de acceso: pagas 6 y te regalamos 6</li><li>Todos los retos que salgan en el año</li><li>Toda la app de FTN</li><li>Reto Reset completo, 4 semanas</li><li>1,000 entrenos, en casa o en el gym</li><li>Más de 1,000 recetas con lista del súper</li><li>Seguimiento EN VIVO cada fin de semana del reto</li><li>Micro podcasts y comunidad</li></ul>
       </div>
       <div class="plan p-mensual" data-plan-bloque="mensual" hidden>
         <p class="tope">Se renueva cada mes</p>
         <h3>Plan mensual</h3><p class="antes">Sin compromiso largo</p>
-        <p class="monto"><span class="js-monto"></span><small>MXN al mes</small></p>
-        <p class="js-nota"></p>
+        <p class="monto"><small>Menos de</small><span class="js-dia"></span><small>al día</small></p>
+        <p class="cobro"><b class="js-monto"></b> MXN al mes<span class="js-nota"></span></p>
         <a class="cta js-checkout" data-plan="mensual" href="#oferta">Quiero el plan mensual<small class="si-regalo">Con 3 semanas de regalo</small></a>
         <p class="incluye">Todo lo que incluye</p>
         <ul><li>Todos los retos, mientras sigas activa</li><li>Toda la app de FTN</li><li>Reto Reset completo, 4 semanas</li><li>1,000 entrenos, en casa o en el gym</li><li>Más de 1,000 recetas con lista del súper</li><li>Seguimiento EN VIVO cada fin de semana del reto</li><li>Micro podcasts y comunidad</li></ul>
@@ -135,7 +136,7 @@
 <section class="sec">
   <div class="in">
     <h2>Así se siente del otro lado</h2>
-    <img class="grupo" src="/assets/transformaciones.webp" width="1600" height="1264" alt="Alumnas de FTN el día 1 y el día 21 de un reto anterior" loading="lazy">
+    <img class="grupo" src="/assets/reset/cambios-21-dias.webp" width="1516" height="802" alt="Alumnas de FTN el día 1 y el día 21 de un reto anterior" loading="lazy">
     <p class="chiquito">Día 1 y día 21 de retos anteriores de FTN. Cada cuerpo responde distinto.</p>
     <div class="capturas"><div><p class="frase">“No había podido desinflamar y menos en un corto tiempo.”</p><button type="button" aria-label="Leer el mensaje en grande"><img src="/assets/black-friday/evidencia/e06.webp" width="596" height="1216" alt="Mensaje de una alumna del Reto Reset" loading="lazy"></button><p class="chiquito">Alumna del Reto Reset</p></div><div><p class="frase">“Fue un reset mental y emocional enorme para mí.”</p><button type="button" aria-label="Leer el mensaje en grande"><img src="/assets/black-friday/evidencia/e05.webp" width="748" height="1180" alt="Mensaje de una alumna del Reto Reset" loading="lazy"></button><p class="chiquito">Alumna del Reto Reset</p></div><div><p class="frase">“Mi digestión cambió por completo y empecé a dormir increíblemente bien.”</p><button type="button" aria-label="Leer el mensaje en grande"><img src="/assets/black-friday/evidencia/e16.webp" width="830" height="1594" alt="Mensaje de una alumna de FTN" loading="lazy"></button><p class="chiquito">Alumna de FTN</p></div></div>
     <p class="chiquito">Mensajes reales. Toca uno para leerlo en grande.</p>
@@ -143,10 +144,10 @@
   </div>
 </section>
 
-<!-- 6 · DE ESTO A ESTO, Y BREN -->
+<!-- 6 · FOTOS REALES DE BREN CON SU COMUNIDAD, Y BREN -->
 <section class="pasas">
-  <div class="foto" style="background-image:url(/assets/reset/reset-1.webp)"><p>De esto<b>Querer desabrocharte el pantalón</b></p></div>
-  <div class="foto" style="background-image:url(/assets/reset/reset-2.webp)"><p>A esto<b>Salir a caminar con ganas</b></p></div>
+  <div class="foto" role="img" aria-label="Bren abrazando a una mujer" style="background-image:url(/assets/reset/real-abrazo.webp)"><p>Aquí no<b>empiezas sola</b></p></div>
+  <div class="foto" role="img" aria-label="Bren con un grupo grande de mujeres en un evento" style="background-image:url(/assets/reset/real-comunidad.webp)"><p>Aquí<b>entrenamos juntas</b></p></div>
 </section>
 <section class="sec negro patron">
   <div class="in">
@@ -165,7 +166,7 @@
     <div class="dudas">
       <details><summary>No tengo tiempo.</summary><p>Por eso los menús son sencillos y los entrenos son de 30 minutos, en casa o en el gym, a la hora que puedas. Está pensado para tu vida como está hoy, no para cuando tengas menos pendientes.</p></details>
       <details><summary>¿Voy a pasar hambre?</summary><p>No es la idea. Primero te enseñamos a comer suficiente y el déficit llega hasta la semana 3, con proteína en cada comida.</p></details>
-      <details><summary>¿Cómo se cobra?</summary><p>Pagas hoy con tarjeta o PayPal en Hotmart. El mensual cuesta $599 y se renueva cada mes. El anual cuesta $3,594 y se renueva cada año. Cancelas cuando quieras desde la app, sin llamadas.</p></details>
+      <details><summary>¿Cómo se cobra?</summary><p>Pagas hoy con tarjeta o PayPal en Hotmart. El mensual cuesta $599 y se renueva cada mes. El anual cuesta $3,594: pagas 6 meses y te regalamos 6. Se renueva cada año. Cancelas cuando quieras desde la app, sin llamadas.</p></details>
       <details><summary>¿Necesito ir al gym?</summary><p>No. Tienes rutinas para casa y para gym, y cambias cuando quieras.</p></details>
       <details><summary>Nunca he entrenado, ¿puedo?</summary><p>Sí. Las primeras dos semanas son simples y poco demandantes. Si tienes una lesión o una condición médica, consúltalo antes con tu médico.</p></details>
       <details><summary>Siempre empiezo y lo dejo.</summary><p>Son 4 semanas, una etapa a la vez, y cada fin de semana nos vemos en vivo. Si fallas un día, sigues al otro.</p></details>
@@ -192,7 +193,7 @@
 <div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Mensaje en grande" hidden><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
 <div class="sticky"><div><div class="si-regalo"><b>3 semanas de regalo</b>Hasta este domingo</div><div class="no-regalo"><b>Reto Reset</b>Lunes 11 de enero</div><a data-boton="barra" href="#oferta"><span class="si-regalo">Las quiero</span><span class="no-regalo">Me apunto</span></a></div></div>
 
-<script src="/js/reset.js?v=4"></script>
+<script src="/js/reset.js?v=5"></script>
 <script src="/js/retos.js"></script>
 <script src="/js/scroll-eventos.js"></script>
 </body>
