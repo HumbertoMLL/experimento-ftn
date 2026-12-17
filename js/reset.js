@@ -82,6 +82,18 @@
     a.addEventListener("click", function () { clar("checkout_" + a.getAttribute("data-plan")); });
   });
 
+  /* ---------- Premio: el cheque brinca la primera vez que se ve ---------- */
+  var premio = $(".premio");
+  if (premio && "IntersectionObserver" in window) {
+    var ioPremio = new IntersectionObserver(function (ents) {
+      if (!ents[0].isIntersecting) return;
+      ioPremio.disconnect();
+      premio.classList.add("va");
+      clar("vio_premio");
+    }, { threshold: 0.6 });
+    ioPremio.observe(premio.querySelector(".fiesta"));
+  }
+
   /* ---------- Barra fija: nunca junto a otro botón ni sobre la oferta ---------- */
   var sticky = $(".sticky"), vistos = [];
   function pinta() { sticky.classList.toggle("on", !vistos.length && window.scrollY > 300); }
