@@ -433,13 +433,15 @@ window.FTN_CONFIG = {
                    el reloj y sus botones se quitan solos; la venta sigue abierta.
                    Si cambias la fecha, revisa los textos "este domingo".
    Precios leídos del checkout de Hotmart el 15 dic 2026 ($599 y $3,593.99).
-   Canales: /reset/meta → &src=reset-meta · /reset-hormonas/meta →
-   &src=reset-hormonas-meta · /reset-35/meta → &src=reset-35-meta */
+   Meta va a la URL limpia (desde el 17 dic 2026): /reset → &src=reset-meta ·
+   /reset-hormonas → &src=reset-hormonas-meta · /reset-35 → &src=reset-35-meta.
+   Ya no hay /meta: vercel.json las manda a la URL limpia. Los otros canales
+   (/reset/influencer, /reset/posadas-fest…) siguen con su propio src. */
 (function (retos) {
   var oferta = {
     cierreISO: "2026-12-21T05:59:59Z",
-    canales: ["meta", "influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok"],
-    canalDefault: "organico",
+    canales: ["influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok"],
+    canalDefault: "meta",
     checkout: {
       anual:   { url: "https://pay.hotmart.com/N108576331V?off=s6isfwtr&checkoutMode=10&bid=1797034935986", nombre: "Reto Reset 2027 - Anual", precio: 3594, porDia: 10, notaPlan: "Un solo pago: 6 meses pagados y 6 de regalo" },
       mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, porDia: 20, notaPlan: "" }
