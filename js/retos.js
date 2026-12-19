@@ -37,7 +37,9 @@
     if (url) btn.href = url;
     btn.addEventListener("click", function () {
       if (!url) { console.warn("[" + variante + "] Falta checkout." + plan + ".url en js/config.js"); return; }
-      if (window.ftnTrack) window.ftnTrack("InitiateCheckout", {
+      /* eventoClic: las landings cuyo checkout (Hotmart) ya manda su propio
+         InitiateCheckout marcan el clic como AddToCart para no duplicarlo. */
+      if (window.ftnTrack) window.ftnTrack(reto.eventoClic || "InitiateCheckout", {
         content_name: datos.nombre, value: datos.precio || 0, currency: "MXN",
         variante: variante, canal: canal || "directo"
       });

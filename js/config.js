@@ -442,6 +442,9 @@ window.FTN_CONFIG = {
     cierreISO: "2026-12-21T05:59:59Z",
     canales: ["influencer", "instagram", "email", "mail", "whatsapp", "customersuccess", "tiktok"],
     canalDefault: "meta",
+    /* El clic al botón de compra sale como AddToCart: el InitiateCheckout
+       lo manda Hotmart al cargar el pago (antes salía dos veces). */
+    eventoClic: "AddToCart",
     checkout: {
       anual:   { url: "https://pay.hotmart.com/N108576331V?off=s6isfwtr&checkoutMode=10&bid=1797034935986", nombre: "Reto Reset 2027 - Anual", precio: 3594, porDia: 10, notaPlan: "Un solo pago: 6 meses pagados y 6 de regalo" },
       mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, porDia: 20, notaPlan: "" }
