@@ -23,7 +23,7 @@
       "permanent": false
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35)/meta",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/meta",
       "destination": "/:landing",
       "permanent": false
     },
@@ -104,7 +104,7 @@
       "destination": "/reset"
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
     {

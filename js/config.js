@@ -458,6 +458,8 @@ window.FTN_CONFIG = {
   retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest");
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
+  /* Landing 4 (22 dic 2026): mismo dolor hormonal, versión corta con titulares de curiosidad. src: hormonas-meta, hormonas-influencer… */
+  retos["hormonas"] = landing("Reto Reset 2027 · Hormonas corta", "hormonas-");
 })(window.FTN_CONFIG.retos);
 
 /* --- ENTRENOS DE EBOOK (/entreno-gluteologia, /entreno-abdominologia, /entreno-upperologia)
