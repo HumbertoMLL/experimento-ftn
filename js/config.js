@@ -460,6 +460,9 @@ window.FTN_CONFIG = {
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
   /* Landing 4 (22 dic 2026): mismo dolor hormonal, versión corta con titulares de curiosidad. src: hormonas-meta, hormonas-influencer… */
   retos["hormonas"] = landing("Reto Reset 2027 · Hormonas corta", "hormonas-");
+  /* Pruebas de diseño de la landing 4: test que se palomea y carta de Bren. src: hormonas-test-meta, hormonas-carta-meta… */
+  retos["hormonas-test"] = landing("Reto Reset 2027 · Hormonas test", "hormonas-test-");
+  retos["hormonas-carta"] = landing("Reto Reset 2027 · Hormonas carta", "hormonas-carta-");
 })(window.FTN_CONFIG.retos);
 
 /* --- ENTRENOS DE EBOOK (/entreno-gluteologia, /entreno-abdominologia, /entreno-upperologia)

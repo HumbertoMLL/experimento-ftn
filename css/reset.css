@@ -321,3 +321,42 @@ body[data-variante="hormonas"] .promesa h1 span{font-size:.56em;margin-top:8px;l
 .plan .monto.full small{margin-top:4px}
 .plan .monto.full+.cobro{font-size:18px;margin-top:10px}
 @media (min-width:700px){.plan .monto.full{font-size:84px}}
+/* ---------- /hormonas-test: lista para palomear en la primera pantalla ---------- */
+.tope-test{padding:16px 0 18px}
+.tope-test .logo,.tope-carta .logo{width:150px;height:auto;margin:0 auto 12px}
+.tope-test h1{font-size:clamp(36px,10.5vw,54px);line-height:.95;letter-spacing:-.045em}
+.tope-test h1 span{display:block;font-size:.54em;margin-top:8px;letter-spacing:-.03em;color:var(--rosa-txt)}
+.test{position:relative;padding-top:6px}
+.palomea{list-style:none}
+.palomea li+li{border-top:2px solid rgba(6,22,27,.22)}
+.palomea button{display:flex;gap:14px;align-items:flex-start;width:100%;padding:15px 0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;font-size:16.5px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.palomea button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.palomea i{flex:none;width:30px;height:30px;margin-top:1px;border:3px solid var(--tinta);border-radius:7px;background:#fff;position:relative;transition:background .15s,transform .15s}
+.palomea [aria-pressed="true"] i{background:var(--rosa);border-color:var(--rosa);transform:scale(1.08)}
+.palomea [aria-pressed="true"] i::after{content:"";position:absolute;left:8px;top:2px;width:8px;height:15px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(42deg)}
+.palomea b{display:block;font-size:20.5px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:2px}
+.cuenta{position:sticky;bottom:0;z-index:5;margin:0 -22px;padding:12px 22px calc(14px + env(safe-area-inset-bottom));background:var(--tinta);color:#fff}
+.cuenta p{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.cuenta p b{color:var(--azul);font-size:1.5em;letter-spacing:-.04em}
+.cuenta .cta{margin-top:8px}
+.v-test #resultado .lead{font-weight:700}
+@media (min-width:700px){.tope-test{padding:34px 0 30px}.tope-test .logo,.tope-carta .logo{width:210px}.tope-test h1{font-size:64px}.palomea button{font-size:19px;padding:20px 0}.palomea b{font-size:27px}.cuenta{margin:0}}
+/* ---------- /hormonas-carta: una columna de texto, fondo blanco, firmada por Bren ---------- */
+.v-carta .azul,.v-carta .negro,.v-carta .patron,.v-carta .final{background:#fff;color:var(--tinta)}
+.v-carta .sec{padding:34px 0}
+.tope-carta{padding:22px 0 0}
+.tope-carta h1{font-size:clamp(40px,11.5vw,60px);line-height:.95;letter-spacing:-.045em}
+.carta{padding:26px 0 6px}
+.carta .in{max-width:580px;text-align:left}
+.carta p{font-size:19px;line-height:1.5;margin-top:17px;text-wrap:pretty}
+.carta .t{font-size:clamp(31px,8.8vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin-top:46px;text-wrap:balance}
+.carta .t2{display:block;font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1.1;margin:26px 0 3px;color:var(--rosa-txt)}
+.carta .cta{margin-top:26px}
+.carta .js-hero-precio{text-align:center;margin-top:12px}
+.carta .js-hero-precio b{color:var(--tinta);font-size:24px}
+.carta .chiquito{font-size:14px;margin-top:8px}
+.carta.firma .t{margin-top:6px;font-family:"Gochi Hand",cursive;font-weight:400;font-size:54px;letter-spacing:0;color:var(--rosa-txt)}
+.v-carta .plan.p-mensual{box-shadow:0 0 0 2px var(--linea)}
+@media (min-width:700px){.carta p{font-size:21px}.carta .t{font-size:48px;margin-top:60px}.carta .t2{font-size:28px}.tope-carta{padding-top:44px}.tope-carta h1{font-size:72px}}
+.carta .cta{text-align:center}
+.v-carta #oferta,.v-carta .premio .sigue,.v-carta .final{background:#fff;background-image:none}
