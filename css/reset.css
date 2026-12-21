@@ -292,3 +292,13 @@ body[data-variante="hormonas"] .promesa h1 span{font-size:.56em;margin-top:8px;l
 .vivo b{display:block;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.045em;color:var(--azul);margin-bottom:6px}
 .azul .parati li{border-color:rgba(6,22,27,.22)}
 @media (min-width:700px){.metodo p{display:block;font-size:18px;margin-right:0}.vivo p{font-size:19px}}
+/* /hormonas: sí soy, sí fui, sí quiero ser. Frases grandes separadas por líneas, sin cajas */
+.suena{list-style:none;margin-top:22px;border-bottom:2px solid rgba(6,22,27,.22)}
+.suena li{padding:17px 0;border-top:2px solid rgba(6,22,27,.22);font-size:18px;line-height:1.3;text-wrap:balance}
+.suena b{display:block;font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:3px}
+.suena+.lead{font-weight:700}
+.antes-eras{list-style:none;margin-top:20px}
+.antes-eras li{font-size:clamp(23px,6.6vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.15;padding:9px 0;text-wrap:balance}
+.negro .antes-eras li{color:var(--azul)}
+.antes-eras+.remate{margin-top:20px}
+@media (min-width:700px){.suena b{font-size:29px}.suena li{font-size:20px}.antes-eras li{font-size:34px}}
