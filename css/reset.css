@@ -583,3 +583,7 @@ body.v-carta .final .digo{font-family:inherit;font-size:19px;font-weight:700;opa
 body.v-carta .final h2{display:block;font-size:clamp(40px,12vw,76px);line-height:1;margin-top:10px}
 body.v-carta .final h2 em{font-style:normal;color:var(--azul)}
 body.v-carta .final .once{font-size:clamp(40px,12vw,76px);margin-top:0}
+.carta .foto-about{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+/* /hormonas: fondos con el patrón de S que mandó Beto (claro en secciones blancas, oscuro en las negras) */
+body.v-carta .carta:not(.negro):not(.azul),body.v-carta .sec:not(.negro):not(#oferta),body.v-carta .premio .sigue,body.v-carta .premio .sigue::before,body.v-carta .premio .sigue::after{background:#eef6f6 url(/assets/reset/fondo-claro.webp) center/cover no-repeat}
+body.v-carta .carta.negro,body.v-carta .sec.negro{background:#0a1418 url(/assets/reset/fondo-oscuro.webp) center/cover no-repeat}
