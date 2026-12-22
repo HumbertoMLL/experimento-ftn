@@ -360,3 +360,28 @@ body[data-variante="hormonas"] .promesa h1 span{font-size:.56em;margin-top:8px;l
 @media (min-width:700px){.carta p{font-size:21px}.carta .t{font-size:48px;margin-top:60px}.carta .t2{font-size:28px}.tope-carta{padding-top:44px}.tope-carta h1{font-size:72px}}
 .carta .cta{text-align:center}
 .v-carta #oferta,.v-carta .premio .sigue,.v-carta .final{background:#fff;background-image:none}
+/* ---------- /hormonas con la estructura "es el orden" ---------- */
+.promesa .social{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--rosa-txt);margin-bottom:8px}
+.agita p{font-size:20px;line-height:1.35;margin-top:14px;text-wrap:balance}
+.agita p:first-child{margin-top:0}
+.agita .igual{font-weight:800;font-size:23px;letter-spacing:-.025em;line-height:1.2;margin-top:24px}
+.agita .igual b{color:var(--rosa-txt);text-transform:uppercase}
+.versus{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;text-align:left}
+.versus>div{padding:0 0 0 14px}
+.versus .hoy{padding:0 14px 0 0;border-right:2px solid rgba(255,255,255,.28)}
+.versus h3{font-size:19px;margin-bottom:6px;letter-spacing:-.03em}
+.versus .luego h3{color:var(--azul)}
+.versus ul{list-style:none}
+.versus li{font-size:15.5px;line-height:1.25;padding:12px 0 12px 24px;border-top:1px solid rgba(255,255,255,.18);position:relative;min-height:64px;display:flex;align-items:center}
+.versus li::before{position:absolute;left:0;top:50%;transform:translateY(-50%);font-weight:800;font-size:17px}
+.versus .hoy li{color:#B9C7CB}.versus .hoy li::before{content:"✕";color:#B9C7CB}
+.versus .luego li{font-weight:800}.versus .luego li::before{content:"✓";color:var(--azul)}
+.negro .chiquito{color:#B9C7CB}
+.sec:not(.negro) .cal thead th{color:var(--tinta)}
+.sec:not(.negro) .vivo b{color:var(--rosa-txt)}
+.sec:not(.negro) .vivo p+p{border-color:var(--linea)}
+.cuando-b{font-weight:800;margin-top:14px}
+.firma-bren{font-family:"Gochi Hand",cursive;font-size:58px;line-height:1;color:var(--azul);margin-top:18px}
+@media (min-width:700px){.promesa .social{font-size:16px}.agita p{font-size:24px}.agita .igual{font-size:30px}.versus{max-width:640px;margin-left:auto;margin-right:auto}.versus h3{font-size:24px}.versus li{font-size:19px;min-height:70px}.versus>div{padding-left:28px}.versus .hoy{padding-right:28px}}
+.sec:not(.negro) .cal tbody{border-top:2px solid var(--tinta)}
+@media (max-width:699px) and (max-height:760px){body[data-variante="hormonas"] .hero{--bh:min(16.5vh,112px)}body[data-variante="hormonas"] .promesa{padding-top:10px}body[data-variante="hormonas"] .promesa .social{margin-bottom:5px;font-size:12.5px}body[data-variante="hormonas"] .promesa h1{font-size:clamp(34px,9.8vw,50px)}}
