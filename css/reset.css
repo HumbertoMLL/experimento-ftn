@@ -587,3 +587,29 @@ body.v-carta .final .once{font-size:clamp(40px,12vw,76px);margin-top:0}
 /* /hormonas: fondos con el patrón de S que mandó Beto (claro en secciones blancas, oscuro en las negras) */
 body.v-carta .carta:not(.negro):not(.azul),body.v-carta .sec:not(.negro):not(#oferta),body.v-carta .premio .sigue,body.v-carta .premio .sigue::before,body.v-carta .premio .sigue::after{background:#eef6f6 url(/assets/reset/fondo-claro.webp) center/cover no-repeat}
 body.v-carta .carta.negro,body.v-carta .sec.negro{background:#0a1418 url(/assets/reset/fondo-oscuro.webp) center/cover no-repeat}
+/* /hormonas (22 dic 2026): bloque de compra con jerarquía, espacios parejos y prueba repartida */
+body.v-carta .hero-f .golpe .micro{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:15px;font-weight:700;opacity:1;color:#fff;text-align:center}
+body.v-carta .hero-f .golpe .micro span::before{content:"✓ ";color:var(--azul);font-weight:800}
+@media (min-width:700px){body.v-carta .hero-f .golpe .micro{font-size:17px}}
+body.v-carta .carta{padding:48px 0 56px}
+body.v-carta .sec{padding:48px 0 56px}
+body.v-carta .carta .in>.t:first-child,body.v-carta .carta .in>p:first-child{margin-top:0}
+body.v-carta .carta .t{margin-top:40px}
+body.v-carta .carta .remate{margin-top:26px;font-size:22px}
+body.v-carta .carta.firma{padding-top:40px}
+body.v-carta .carta .cta{margin-top:30px}
+.carta .dos-c{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.carta .dos-c img{width:100%;height:auto;border-radius:10px;display:block}
+.carta.prueba .chiquito{text-align:center;margin-top:10px}
+.carta.prueba .capturas{margin-top:8px;width:auto;margin-left:0;transform:none;text-align:center}
+.carta.prueba .capturas.una{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
+.carta.prueba .capturas img{width:100%;height:auto}
+.carta.prueba .frase{min-height:0;display:block}
+.carta.prueba .solo-algunos{text-align:center;font-weight:800;font-size:21px;margin-top:26px}
+.carta.prueba .grupo{margin-top:22px}
+.carta.parati .siono li{border-bottom-color:rgba(255,255,255,.16)}
+.carta.parati .siono.si li::before{color:var(--azul)}
+.carta.parati .siono.no li::before{color:#ff8fb0}
+@media (min-width:700px){.carta .dos-c{grid-template-columns:1fr 1fr;gap:18px}.carta.prueba .capturas.dos{grid-template-columns:1fr 1fr;max-width:700px;margin-left:auto;margin-right:auto;gap:26px}.carta.prueba .solo-algunos{font-size:24px}}
+@media (max-width:699px){body.v-carta .hero-f .foto-h{height:min(39vh,128vw)}body.v-carta .hero-f .golpe{padding-bottom:12px}body.v-carta .hero-f .golpe .in{row-gap:9px}body.v-carta .hero-f .golpe .micro{font-size:14px;gap:2px 14px}}
+@media (min-width:700px) and (max-height:820px){body.v-carta .hero-f .golpe{padding-bottom:8px}body.v-carta .hero-f .golpe .in{row-gap:10px}}
