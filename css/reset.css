@@ -474,3 +474,9 @@ body[data-variante^="hormonas"] .foto-bren{background:#fff}
 .carta.negro .t2{color:var(--azul)}
 .carta.negro+.sec,.carta.azul+.sec{padding-top:54px}
 .v-carta .carta:not(.negro):not(.azul)+.carta:not(.negro):not(.azul){padding-top:0}
+/* /hormonas: los fondos de color van en azul petróleo de Reset (#0B4D5B), no en el azul vibrante (Beto, 21 dic 2026) */
+body.v-carta{--petroleo:#0B4D5B}
+body.v-carta :is(.carta.azul,#oferta,.final){background-color:var(--petroleo);background-image:url(/assets/reset/patron.svg);background-size:900px;background-position:center top;color:#fff}
+body.v-carta :is(#oferta,.final) .chiquito{color:rgba(255,255,255,.82)}
+body.v-carta .premio{background:#fff}
+body.v-carta .premio .sigue,body.v-carta .premio .sigue::before,body.v-carta .premio .sigue::after{background:#fff;background-image:none}
