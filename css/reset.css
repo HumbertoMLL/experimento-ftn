@@ -640,3 +640,33 @@ body.v-carta .hero-f .golpe .js-hero-precio{order:1}body.v-carta .hero-f .golpe 
 @media (max-width:699px){body.v-carta .mock.todo{width:116%;max-width:none;margin-left:-8%}}
 body.v-carta .carta.azul,body.v-carta .carta.negro,body.v-carta .carta.prueba,body.v-carta .carta.sobre{margin-top:0}
 @media (max-width:699px){body.v-carta .mock.todo{width:108%;margin-left:-4%}}
+/* /hormonas (22 dic 2026, ronda 4): pleca del premio, foto integrada, 1 dólar al día y los 3 resets en gráfico */
+.pleca{background:var(--azul);color:#06161b;text-align:center;font-weight:800;font-size:14px;letter-spacing:-.01em;line-height:1.2;padding:8px 12px;margin:0}
+@media (min-width:700px){.pleca{font-size:16px;padding:9px 12px}}
+body.v-carta .hero-f .foto-h picture{display:block;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 70px);mask-image:linear-gradient(to bottom,transparent 0,#000 70px)}
+body.v-carta .hero-f .foto-h{background:transparent}
+body.v-carta .hero-f .golpe .js-hero-precio{text-align:right}
+body.v-carta .hero-f .golpe .js-hero-precio::before{content:"Aprox. 1 dólar al día";display:block;font-size:clamp(20px,5.7vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--azul);white-space:nowrap}
+body.v-carta .hero-f .golpe .js-hero-precio small{font-size:14.5px;font-weight:700;letter-spacing:0;color:#fff;margin-top:4px}
+body.v-carta .hero-f .golpe .js-hero-precio small::after{content:" MXN"}
+@media (min-width:700px){body.v-carta .hero-f .golpe .js-hero-precio::before{font-size:34px}body.v-carta .hero-f .golpe .js-hero-precio small{font-size:17px}}
+.carta .tres{list-style:none;margin:28px 0 0;padding:0;text-align:left}
+.carta .tres li{position:relative;display:grid;grid-template-columns:46px 1fr 44px;gap:0 14px;align-items:start;padding-bottom:30px}
+.carta .tres li:last-child{padding-bottom:0}
+.carta .tres .n{width:46px;height:46px;border:3px solid var(--azul);border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;line-height:1}
+.carta .tres li:not(:last-child)::before{content:"";position:absolute;left:22px;top:52px;bottom:12px;border-left:2px dashed rgba(255,255,255,.45)}
+.carta .tres li:not(:last-child)::after{content:"";position:absolute;left:16px;bottom:5px;border:7px solid transparent;border-top:9px solid rgba(255,255,255,.7);border-bottom:0}
+.carta .tres small{display:block;font-size:13.5px;font-weight:700;opacity:.75;line-height:1.2}
+.carta .tres .t2{display:block;font-size:25px;letter-spacing:-.04em;line-height:1.05;margin-top:2px}
+.carta .tres li:nth-child(1) .t2{color:#e7b3f5}.carta .tres li:nth-child(2) .t2{color:#9af0c3}.carta .tres li:nth-child(3) .t2{color:#ffd978}
+.carta .tres p{font-size:17px;line-height:1.4;margin-top:6px}
+.carta .tres i{font-style:normal;font-size:36px;line-height:1;text-align:center;padding-top:6px}
+.carta .vivo2{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;padding-top:22px;border-top:2px solid rgba(255,255,255,.25);text-align:center}
+.carta .vivo2 p{margin:0;padding:0 10px;font-size:15.5px;line-height:1.3}
+.carta .vivo2 p+p{border-left:2px solid rgba(255,255,255,.25)}
+.carta .vivo2 i{display:block;font-style:normal;font-size:30px;line-height:1;margin-bottom:8px}
+.carta .vivo2 b{color:var(--azul)}
+@media (min-width:700px){.carta .tres,.carta .vivo2{max-width:600px;margin-left:auto;margin-right:auto}.carta .tres .t2{font-size:30px}.carta .tres p{font-size:19px}.carta .vivo2 p{font-size:18px}}
+body.v-carta .hero-f,body.v-carta .hero-f .promesa{background:#06161b}
+body.v-carta .hero-f .promesa{background:transparent}
+@media (min-width:700px) and (max-height:820px){body.v-carta .hero-f .golpe{padding-bottom:10px}}
