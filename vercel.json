@@ -18,12 +18,22 @@
       "permanent": false
     },
     {
+      "source": "/:vieja(hormonas-test|hormonas-carta)/:canal",
+      "destination": "/hormonas/:canal",
+      "permanent": false
+    },
+    {
+      "source": "/:vieja(hormonas-test|hormonas-carta)",
+      "destination": "/hormonas",
+      "permanent": false
+    },
+    {
       "source": "/reto-reset",
       "destination": "/reset",
       "permanent": false
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas|hormonas-test|hormonas-carta)/meta",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/meta",
       "destination": "/:landing",
       "permanent": false
     },
@@ -104,7 +114,7 @@
       "destination": "/reset"
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas|hormonas-test|hormonas-carta)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
     {
