@@ -352,7 +352,6 @@ body[data-variante="hormonas"] .promesa h1 span{font-size:.56em;margin-top:8px;l
 .v-test #resultado .lead{font-weight:700}
 @media (min-width:700px){.tope-test{padding:34px 0 30px}.tope-test .logo,.tope-carta .logo{width:210px}.tope-test h1{font-size:64px}.palomea button{font-size:19px;padding:20px 0}.palomea b{font-size:27px}.cuenta{margin:0}}
 /* ---------- /hormonas-carta: una columna de texto, fondo blanco, firmada por Bren ---------- */
-.v-carta .azul,.v-carta .negro,.v-carta .patron,.v-carta .final{background:#fff;color:var(--tinta)}
 .v-carta .sec{padding:34px 0}
 .tope-carta{padding:22px 0 0}
 .tope-carta h1{font-size:clamp(40px,11.5vw,60px);line-height:.95;letter-spacing:-.045em}
@@ -369,7 +368,6 @@ body[data-variante="hormonas"] .promesa h1 span{font-size:.56em;margin-top:8px;l
 .v-carta .plan.p-mensual{box-shadow:0 0 0 2px var(--linea)}
 @media (min-width:700px){.carta p{font-size:21px}.carta .t{font-size:48px;margin-top:60px}.carta .t2{font-size:28px}.tope-carta{padding-top:44px}.tope-carta h1{font-size:72px}}
 .carta .cta{text-align:center}
-.v-carta #oferta,.v-carta .premio .sigue,.v-carta .final{background:#fff;background-image:none}
 /* ---------- /hormonas con la estructura "es el orden" ---------- */
 .promesa .social{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--rosa-txt);margin-bottom:8px}
 .agita p{font-size:20px;line-height:1.35;margin-top:14px;text-wrap:balance}
@@ -430,4 +428,49 @@ body[data-variante^="hormonas"] .foto-bren{background:#fff}
 .res-hero b{display:block;font-size:17px;line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
 .res-hero small{display:block;font-size:13px;color:var(--gris);margin-top:4px}
 @media (min-width:700px){.res-hero{padding:34px 0 30px}.res-hero .in{max-width:1080px}.res-hero h2{font-size:28px}.res-hero .capturas{grid-template-columns:repeat(3,1fr);gap:30px;margin-top:14px}.res-hero button{border-top:0}.res-hero b{font-size:19px}}
-body.v-carta .final{background:var(--azul)}
+/* /hormonas: emoji a la izquierda de cada reset, y en escritorio la carta deja de ser columna de celular */
+.carta .paso{display:flex;gap:14px;align-items:flex-start;margin-top:28px}
+.carta .paso i{flex:none;font-size:40px;margin:0;line-height:1.05}
+.carta .paso p{margin-top:0}
+@media (min-width:700px){
+  .carta .in{max-width:860px;text-align:center}
+  .carta p{font-size:22px}
+  .carta .paso{max-width:680px;margin-left:auto;margin-right:auto;text-align:left;gap:20px}
+  .carta .paso i{font-size:54px}
+  .carta .foto-com{max-width:680px;margin-left:auto;margin-right:auto}
+  .carta.firma .in{text-align:center}
+}
+@media (min-width:1100px){
+  .carta .pasos3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;width:min(1140px,94vw);margin-left:50%;transform:translateX(-50%)}
+  .carta .pasos3 .paso{display:block;text-align:center;max-width:none}
+  .carta .pasos3 .paso i{display:block;margin-bottom:10px}
+}
+/* /hormonas: emoji a la izquierda de cada reset, y en escritorio la carta deja de ser columna de celular */
+.carta .paso{display:flex;gap:14px;align-items:flex-start;margin-top:28px}
+.carta .paso i{flex:none;font-size:40px;margin:0;line-height:1.05}
+.carta .paso p{margin-top:0}
+.v-carta .pila em{text-align:right;font-size:15px;color:var(--rosa-txt)}
+.v-carta .pila em s{display:block;color:var(--gris);font-weight:500}
+@media (min-width:700px){
+  .carta .in{max-width:860px;text-align:center}
+  .carta p{font-size:22px}
+  .carta .paso{max-width:680px;margin-left:auto;margin-right:auto;text-align:left;gap:20px}
+  .carta .paso i{font-size:54px}
+  .carta .foto-com{max-width:680px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:1100px){
+  .carta .pasos3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;width:min(1140px,94vw);margin-left:50%;transform:translateX(-50%);align-items:start}
+  .carta .pasos3 .paso{display:block;text-align:center;max-width:none}
+  .carta .pasos3 .paso i{display:block;margin-bottom:10px}
+}
+.v-carta .pila li{padding-top:13px;padding-bottom:13px;align-items:center}
+.promesa .ftn{height:26px;width:auto;margin:0 auto 8px}
+.v-carta footer img{height:44px;margin-bottom:14px}
+@media (max-width:699px) and (max-height:760px){body.v-carta .promesa{padding-top:8px}body.v-carta .promesa .ftn{height:22px;margin-bottom:5px}body.v-carta[data-variante="hormonas"] .hero{--bh:min(11vh,74px)}}
+@media (min-width:700px){.promesa .ftn{height:34px;margin-bottom:10px}}
+/* /hormonas: fondos alternados con la paleta de Reset (blanco, casi negro y azul) */
+.carta.negro,.carta.azul{padding:44px 0 56px}
+.carta.negro .t:first-child,.carta.azul .t:first-child{margin-top:0}
+.carta.negro .t2{color:var(--azul)}
+.carta.negro+.sec,.carta.azul+.sec{padding-top:54px}
+.v-carta .carta:not(.negro):not(.azul)+.carta:not(.negro):not(.azul){padding-top:0}
