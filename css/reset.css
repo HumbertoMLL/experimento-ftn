@@ -613,3 +613,30 @@ body.v-carta .carta .cta{margin-top:30px}
 @media (min-width:700px){.carta .dos-c{grid-template-columns:1fr 1fr;gap:18px}.carta.prueba .capturas.dos{grid-template-columns:1fr 1fr;max-width:700px;margin-left:auto;margin-right:auto;gap:26px}.carta.prueba .solo-algunos{font-size:24px}}
 @media (max-width:699px){body.v-carta .hero-f .foto-h{height:min(39vh,128vw)}body.v-carta .hero-f .golpe{padding-bottom:12px}body.v-carta .hero-f .golpe .in{row-gap:9px}body.v-carta .hero-f .golpe .micro{font-size:14px;gap:2px 14px}}
 @media (min-width:700px) and (max-height:820px){body.v-carta .hero-f .golpe{padding-bottom:8px}body.v-carta .hero-f .golpe .in{row-gap:10px}}
+/* /hormonas (22 dic 2026, ronda 3): precio y fecha centrados como un solo bloque, diagrama de las 4 semanas, mockup y premio bajo la oferta */
+body.v-carta .hero-f .golpe .in{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 0}
+body.v-carta .hero-f .golpe .js-hero-precio{flex:0 0 auto;padding-right:14px}
+body.v-carta .hero-f .golpe .js-hero-precio small{font-size:clamp(23px,6.6vw,34px)}
+body.v-carta .hero-f .golpe .cuando{flex:0 0 auto;white-space:nowrap}
+body.v-carta .hero-f .golpe .cta,body.v-carta .hero-f .golpe .micro{flex:0 0 100%}
+body.v-carta .hero-f .golpe{padding-bottom:22px}
+@media (max-width:699px){body.v-carta .hero-f .golpe{padding-bottom:20px}body.v-carta .hero-f .foto-h{height:min(38vh,128vw)}}
+@media (min-width:700px){body.v-carta .hero-f .golpe .js-hero-precio small{font-size:40px}}
+@media (min-width:700px) and (max-height:820px){body.v-carta .hero-f .golpe{padding-bottom:16px}}
+.carta .ruta{display:grid;grid-template-columns:1fr 1fr 2fr;gap:6px;margin-top:26px;text-align:center}
+.carta .ruta div{position:relative;padding:14px 4px 12px;color:#06161b;font-weight:800;line-height:1.1}
+.carta .ruta div:nth-child(1){background:#7fe9f5}.carta .ruta div:nth-child(2){background:#3fd9ec}.carta .ruta div:nth-child(3){background:var(--azul)}
+.carta .ruta div:not(:last-child)::after{content:"";position:absolute;right:-15px;top:50%;margin-top:-10px;border:10px solid transparent;border-left-width:10px;z-index:1}
+.carta .ruta div:nth-child(1)::after{border-left-color:#7fe9f5}.carta .ruta div:nth-child(2)::after{border-left-color:#3fd9ec}
+.carta .ruta small{display:block;font-size:12.5px;font-weight:700;opacity:.8}
+.carta .ruta b{display:block;font-size:16px;letter-spacing:-.03em;margin-top:2px}
+.carta .ruta-pie{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-top:8px;opacity:.8}
+@media (min-width:700px){.carta .ruta{max-width:640px;margin-left:auto;margin-right:auto}.carta .ruta b{font-size:21px}.carta .ruta small{font-size:15px}.carta .ruta-pie{max-width:640px;margin-left:auto;margin-right:auto;font-size:15px}}
+body.v-carta .mock.todo{width:min(100%,560px)}
+.v-carta .pila li.oro b{color:var(--rosa-txt)}
+body.v-carta .carta.prueba{padding-bottom:44px}
+body.v-carta .carta.sobre{border-top:1px solid var(--linea)}
+body.v-carta .hero-f .golpe .js-hero-precio{order:1}body.v-carta .hero-f .golpe .cuando{order:2}body.v-carta .hero-f .golpe .cta{order:3}body.v-carta .hero-f .golpe .micro{order:4}
+@media (max-width:699px){body.v-carta .mock.todo{width:116%;max-width:none;margin-left:-8%}}
+body.v-carta .carta.azul,body.v-carta .carta.negro,body.v-carta .carta.prueba,body.v-carta .carta.sobre{margin-top:0}
+@media (max-width:699px){body.v-carta .mock.todo{width:108%;margin-left:-4%}}
