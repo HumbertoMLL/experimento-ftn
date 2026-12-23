@@ -670,3 +670,13 @@ body.v-carta .hero-f .golpe .js-hero-precio small::after{content:" MXN"}
 body.v-carta .hero-f,body.v-carta .hero-f .promesa{background:#06161b}
 body.v-carta .hero-f .promesa{background:transparent}
 @media (min-width:700px) and (max-height:820px){body.v-carta .hero-f .golpe{padding-bottom:10px}}
+/* /hormonas: VSL bajo la portada (23 dic 2026) */
+body.v-carta .carta.vsl{padding:36px 0 44px}
+.carta.vsl .t{text-align:center;font-size:clamp(26px,7.4vw,40px)}
+.carta.vsl .vsl-v{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:20px;background:#000}
+@media (min-width:700px){.carta.vsl .in{max-width:900px}}
+/* /hormonas: VSL bajo la portada (23 dic 2026) */
+body.v-carta .carta.vsl{padding:36px 0 44px}
+.carta.vsl .t{text-align:center;font-size:clamp(26px,7.4vw,40px)}
+.carta.vsl .vsl-v{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:20px;background:#000}
+@media (min-width:700px){.carta.vsl .in{max-width:900px}}
