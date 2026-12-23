@@ -114,6 +114,10 @@
       "destination": "/reset"
     },
     {
+      "source": "/hormonas/regresoacasa",
+      "destination": "/hormonas"
+    },
+    {
       "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },

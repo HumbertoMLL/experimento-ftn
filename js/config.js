@@ -460,6 +460,9 @@ window.FTN_CONFIG = {
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
   /* Landing 4 (22 dic 2026): mismo dolor hormonal, versión corta con titulares de curiosidad. src: hormonas-meta, hormonas-influencer… */
   retos["hormonas"] = landing("Reto Reset 2027 · Hormonas corta", "hormonas-");
+  /* Solo /hormonas: /hormonas/regresoacasa (exalumnas). A Hotmart llega &src=comeback */
+  retos["hormonas"].canales = oferta.canales.concat("regresoacasa");
+  retos["hormonas"].srcPorCanal = { regresoacasa: "comeback" };
   /* Pruebas de diseño de la landing 4: test que se palomea y carta de Bren. src: hormonas-test-meta, hormonas-carta-meta… */
   retos["hormonas-test"] = landing("Reto Reset 2027 · Hormonas test", "hormonas-test-");
   retos["hormonas-carta"] = landing("Reto Reset 2027 · Hormonas carta", "hormonas-carta-");
