@@ -447,7 +447,7 @@ window.FTN_CONFIG = {
     eventoClic: "AddToCart",
     checkout: {
       anual:   { url: "https://pay.hotmart.com/N108576331V?off=s6isfwtr&checkoutMode=10&bid=1797034935986", nombre: "Reto Reset 2027 - Anual", precio: 3594, porDia: 10, notaPlan: "Un solo pago: 6 meses pagados y 6 de regalo" },
-      mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, porDia: 20, notaPlan: "" }
+      mensual: { url: "https://pay.hotmart.com/U108131451I?off=s7gy163u&checkoutMode=10&bid=1797034680816", nombre: "Reto Reset 2027 - Mensual", precio: 599, porDia: 20, notaPlan: "Tu primera mensualidad empieza a correr el 11 de enero" }
     }
   };
   function landing(nombre, prefijo) {

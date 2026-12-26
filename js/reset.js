@@ -23,7 +23,7 @@
     hay++;
     el.hidden = false;
     el.querySelector(".js-monto").textContent = pesos(p.precio);
-    el.querySelector(".js-dia").textContent = pesos(p.porDia);
+    var dia = el.querySelector(".js-dia"); if (dia) dia.textContent = pesos(p.porDia);
     el.querySelector(".js-nota").textContent = p.notaPlan || "";
   });
   $(".sin-precio").hidden = hay > 0;
@@ -81,6 +81,62 @@
   todos(".js-checkout").forEach(function (a) {
     a.addEventListener("click", function () { clar("checkout_" + a.getAttribute("data-plan")); });
   });
+
+  /* ---------- Video: arranca solo y sin sonido al verse; con un toque suena desde el inicio.
+     Eventos (Clarity y pixel): vsl_auto, vsl_mudo_10s, vsl_play (con sonido), vsl_25, vsl_50, vsl_75, vsl_fin ---------- */
+  function ev(n) {
+    clar(n);
+    if (typeof window.fbq === "function") window.fbq("trackCustom", n, { variante: variante });
+  }
+  var vsl = $(".vsl-v"), son = $(".vsl-son");
+  if (vsl) {
+    var conSonido = false, auto = false, hitos = {};
+    var suena = function (desdeCero) {
+      if (conSonido) return;
+      conSonido = true;
+      vsl.muted = false;
+      if (son) son.hidden = true;
+      if (desdeCero) { try { vsl.currentTime = 0; } catch (e) {} }
+      var p = vsl.play(); if (p && p.catch) p.catch(function () {});
+      ev("vsl_play");
+    };
+    if (son) son.addEventListener("click", function () { suena(true); });
+    vsl.addEventListener("volumechange", function () { if (!vsl.muted && vsl.volume > 0) suena(false); });
+    vsl.addEventListener("play", function () { if (!auto) suena(false); });
+    vsl.addEventListener("timeupdate", function () {
+      if (!vsl.duration) return;
+      if (!conSonido) {
+        if (vsl.currentTime >= 10 && !hitos.m) { hitos.m = 1; ev("vsl_mudo_10s"); }
+        return;
+      }
+      var pct = vsl.currentTime / vsl.duration * 100;
+      [25, 50, 75].forEach(function (h) { if (pct >= h && !hitos[h]) { hitos[h] = 1; ev("vsl_" + h); } });
+    });
+    vsl.addEventListener("ended", function () { if (conSonido && !hitos.f) { hitos.f = 1; ev("vsl_fin"); } });
+    var ahorro = (navigator.connection || {}).saveData;
+    if ("IntersectionObserver" in window && !ahorro) {
+      new IntersectionObserver(function (ents) {
+        if (conSonido) return;
+        if (ents[0].isIntersecting) {
+          if (!vsl.paused) return;
+          auto = true; vsl.muted = true;
+          var p = vsl.play();
+          if (p && p.then) p.then(function () {
+            if (son && !conSonido) son.hidden = false;
+            if (!hitos.a) { hitos.a = 1; ev("vsl_auto"); }
+          }).catch(function () { auto = false; });
+        } else if (!vsl.paused) { vsl.pause(); }
+      }, { threshold: 0.5 }).observe(vsl);
+    }
+  }
+  var oferta = $("#oferta");
+  if (oferta && "IntersectionObserver" in window) {
+    var ioOf = new IntersectionObserver(function (ents) {
+      if (!ents[0].isIntersecting) return;
+      ioOf.disconnect(); ev("vio_planes");
+    }, { threshold: 0.2 });
+    ioOf.observe(oferta);
+  }
 
   /* ---------- Premio: el cheque brinca la primera vez que se ve ---------- */
   var premio = $(".premio");

@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <link rel="preload" as="image" href="/assets/reset/bren-reset.webp" fetchpriority="high">
-<link rel="stylesheet" href="/css/reset.css?v=46">
-<script src="/js/config.js?v=5"></script>
+<link rel="stylesheet" href="/css/reset.css?v=47">
+<script src="/js/config.js?v=6"></script>
 <script>if(Date.now()<Date.parse(FTN_CONFIG.retos["reset"].cierreISO))document.documentElement.classList.add("con-regalo")</script>
 <script src="/js/pixel.js"></script>
 <script src="/js/tiktok.js"></script>
@@ -49,7 +49,7 @@
 <section class="sec vsl">
   <div class="in">
     <h2>Bren te lo explica en 3&nbsp;minutos.</h2>
-    <video class="vsl-v" controls playsinline preload="none" poster="/assets/reset/vsl-inflamacion-poster.jpg" width="1280" height="720"><source src="/assets/reset/vsl-inflamacion.mp4" type="video/mp4"></video>
+    <div class="vsl-w"><video class="vsl-v" controls playsinline preload="none" poster="/assets/reset/vsl-inflamacion-poster.jpg" width="1280" height="720"><source src="/assets/reset/vsl-inflamacion.mp4" type="video/mp4"></video><button type="button" class="vsl-son" hidden>🔊 Toca para escuchar</button></div>
     <a class="cta" data-boton="vsl" href="#oferta"><span class="si-regalo">Quiero mis 3 semanas de regalo</span><span class="no-regalo">Quiero mi Reset</span></a>
   </div>
 </section>
@@ -129,7 +129,7 @@
     <div class="planes">
       <div class="plan p-anual" data-plan-bloque="anual" hidden>
         <p class="tope">Paga 6 meses y te regalamos 6</p>
-        <h3>Plan anual</h3><p class="antes">12 meses de acceso a FTN <s>$7,188</s><b>Si te inscribes hoy</b></p>
+        <h3>Plan anual</h3><p class="antes">12 meses de acceso a FTN <s>$7,188</s><b>Con 6 meses de regalo</b></p>
         <p class="monto"><small>Menos de</small><span class="js-dia"></span><small>al día</small></p>
         <p class="cobro"><b class="js-monto"></b> MXN al año<span class="js-nota"></span></p>
         <a class="cta js-checkout" data-plan="anual" href="#oferta">Quiero el plan anual<small class="si-regalo">Con 3 semanas de regalo</small></a>
@@ -191,7 +191,7 @@
     <div class="dudas">
       <details><summary>No tengo tiempo.</summary><p>Por eso los menús son sencillos y los entrenos son de 30 minutos, en casa o en el gym, a la hora que puedas. Está pensado para tu vida como está hoy, no para cuando tengas menos pendientes.</p></details>
       <details><summary>¿Voy a pasar hambre?</summary><p>No es la idea. Primero te enseñamos a comer suficiente y el déficit llega hasta la semana 3, con proteína en cada comida.</p></details>
-      <details><summary>¿Cómo se cobra?</summary><p>Pagas hoy con tarjeta o PayPal en Hotmart. El mensual cuesta $599 y se renueva cada mes. El anual cuesta $3,594: pagas 6 meses y te regalamos 6. Se renueva cada año. Cancelas cuando quieras desde la app, sin llamadas.</p></details>
+      <details><summary>¿Cómo se cobra?</summary><p>Te inscribes hoy con tarjeta o PayPal en Hotmart. El mensual cuesta $599 y tu primera mensualidad empieza a correr el lunes 11 de enero, el primer día de Reset: tu siguiente cobro llega cuando ya terminaste el reto. El anual cuesta $3,594: pagas 6 meses y te regalamos 6. Se renueva cada año. Cancelas cuando quieras desde la app, sin llamadas.</p></details>
       <details><summary>¿Necesito ir al gym?</summary><p>No. Tienes rutinas para casa y para gym, y cambias cuando quieras.</p></details>
       <details><summary>Nunca he entrenado, ¿puedo?</summary><p>Sí. Las primeras dos semanas son simples y poco demandantes. Si tienes una lesión o una condición médica, consúltalo antes con tu médico.</p></details>
       <details><summary>Siempre empiezo y lo dejo.</summary><p>Son 4 semanas, una etapa a la vez, y cada fin de semana nos vemos en vivo. Si fallas un día, sigues al otro.</p></details>
@@ -218,7 +218,7 @@
 <div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Mensaje en grande" hidden><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
 <div class="sticky"><div><div class="si-regalo"><b>3 semanas de regalo</b>Hasta este domingo</div><div class="no-regalo"><b>Reto Reset</b>Lunes 11 de enero</div><a data-boton="barra" href="#oferta"><span class="si-regalo">Las quiero</span><span class="no-regalo">Me apunto</span></a></div></div>
 
-<script src="/js/reset.js?v=6"></script>
+<script src="/js/reset.js?v=7"></script>
 <script src="/js/retos.js?v=2"></script>
 <script src="/js/scroll-eventos.js"></script>
 </body>

@@ -686,3 +686,56 @@ body.v-carta .carta.vsl{padding:36px 0 44px}
 .sec.vsl .vsl-v{display:block;width:100%;height:auto;aspect-ratio:16/9;margin:20px auto 22px;background:#000}
 .sec.vsl .cta{display:flex;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
 @media (min-width:700px){.sec.vsl .in{max-width:900px}}
+
+/* 26 dic 2026 · /hormonas: portada nueva (titular que continúa el anuncio, Bren grande, cambios derechos y grandes) */
+.hn{background:radial-gradient(120% 60% at 50% 46%,#0b4a57 0,#06161b 72%);color:#fff;text-align:center;padding:12px 0 18px}
+.hn .in{max-width:560px;padding:0 16px}
+.hn-logo{display:block;width:132px;height:auto;margin:0 auto}
+.hn h1{font-size:clamp(26px,7.5vw,34px);font-weight:800;line-height:1.04;letter-spacing:-.045em;color:#fff;margin:8px 0 0}
+.hn h1 span{display:block;color:var(--azul)}
+.hn-sub{font-size:15.5px;line-height:1.28;margin:7px auto 0;max-width:23em}
+.hn-vis{display:grid;grid-template-columns:36fr 64fr;gap:10px;align-items:end;margin-top:12px}
+.hn-vis figure{margin:0;min-width:0}
+.hn-bren{grid-column:1;grid-row:1}
+.hn-bren img{display:block;width:100%;height:auto;border-radius:10px}
+.hn-bren figcaption{font-size:12px;font-weight:700;line-height:1.15;margin-top:5px}
+.hn .hn-par{display:block;gap:0;margin:0;grid-column:2;grid-row:1}
+.hn-par figcaption{font-size:12px;font-weight:800;line-height:1.15;color:var(--azul);margin-bottom:5px}
+.hn .hn-par img{display:block;border-radius:10px;box-shadow:0 0 0 2px #fff,0 10px 26px rgba(0,0,0,.5)}
+.hn-par p{display:grid;grid-template-columns:1fr 1fr;font-size:12px;font-weight:800;line-height:1.15;margin:5px 0 0}
+.hn .hn-par.p2{display:none}
+.hn .js-hero-precio{margin:12px 0 0}
+.hn .js-hero-precio b{display:none}
+.hn .js-hero-precio small{display:block;font-size:clamp(30px,8.6vw,40px);font-weight:800;letter-spacing:-.045em;line-height:1;color:#fff;margin:0}
+.hn .js-hero-precio small::after{content:" MXN";font-size:.5em;letter-spacing:0}
+.hn-dolar{font-size:16px;font-weight:800;color:var(--azul);margin:3px 0 0}
+.hn .cta{margin-top:11px}
+.hn-cuando{font-size:15px;font-weight:800;margin:11px 0 0}
+.hn-micro{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:14px;font-weight:700;margin:5px 0 0}
+.hn-micro span::before{content:"✓ ";color:var(--azul);font-weight:800}
+@media (max-width:699px) and (max-height:700px){.hn{padding-top:9px}.hn-logo{width:112px}.hn h1{font-size:clamp(24px,6.9vw,29px);margin-top:6px}.hn-sub{font-size:14.5px;margin-top:5px}.hn-vis{margin-top:9px;grid-template-columns:33fr 67fr}.hn .js-hero-precio{margin-top:9px}.hn .cta{margin-top:9px;padding:17px 18px}.hn-cuando{margin-top:9px}}
+@media (min-width:700px){
+  .hn{padding:22px 0 30px}
+  .hn .in{max-width:1000px}
+  .hn-logo{width:190px}
+  .hn h1{font-size:52px;margin-top:14px}
+  .hn h1 span{display:inline}
+  .hn-sub{font-size:19px;margin-top:12px}
+  .hn-vis{grid-template-columns:1fr .78fr 1fr;gap:22px;margin-top:20px;align-items:center}
+  .hn .hn-par.p1{grid-column:1}.hn-bren{grid-column:2}.hn .hn-par.p2{display:block;grid-column:3}
+  .hn-par figcaption,.hn-bren figcaption,.hn-par p{font-size:15px}
+  .hn .js-hero-precio{margin-top:18px}.hn .js-hero-precio small{font-size:48px}
+  .hn-dolar{font-size:19px}.hn .cta{margin-top:16px}.hn-cuando{font-size:18px;margin-top:14px}.hn-micro{font-size:16px}
+}
+@media (min-width:700px) and (max-height:860px){.hn{padding:14px 0 18px}.hn-logo{width:150px}.hn h1{font-size:42px;margin-top:8px}.hn-sub{font-size:17px;margin-top:8px}.hn-vis{margin-top:12px;grid-template-columns:1fr .6fr 1fr}.hn .js-hero-precio{margin-top:10px}.hn .js-hero-precio small{font-size:40px}.hn .cta{margin-top:10px}.hn-cuando{margin-top:9px}}
+/* Video: contenedor con botón para activar el sonido */
+.vsl-w{position:relative;margin:20px auto 22px}
+.vsl-w .vsl-v{margin:0 !important}
+.carta.vsl .vsl-w{margin-bottom:0}
+.vsl-son{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:999px;background:var(--rosa);color:#fff;font:inherit;font-weight:800;font-size:17px;line-height:1.1;padding:14px 22px;white-space:nowrap;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+.vsl-son[hidden]{display:none}
+.carta.vsl .vsl-b{text-align:center;margin-top:6px}
+.hn .hn-par{width:auto;margin-left:0;transform:none;grid-template-columns:none}
+@media (min-width:700px){.hn-vis{max-width:880px;margin-left:auto;margin-right:auto}}
+@media (min-width:700px) and (max-height:860px){.hn-vis{max-width:700px;gap:16px}.hn-par figcaption,.hn-bren figcaption,.hn-par p{font-size:13px}.hn .js-hero-precio small{font-size:36px}.hn-dolar{font-size:17px;margin-top:2px}.hn .cta{padding:16px 18px}.hn-cuando{font-size:16px}.hn-micro{font-size:15px;margin-top:3px}}
+.vsl-son{top:auto;bottom:54px;transform:translateX(-50%)}
