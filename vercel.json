@@ -110,8 +110,8 @@
   ],
   "rewrites": [
     {
-      "source": "/reset/:canal(customerservice|ftnsocialmedia|posadas-fest)",
-      "destination": "/reset"
+      "source": "/reset/:canal(influencer|instagram|customersuccess|tiktok|customerservice|ftnsocialmedia|posadas-fest)",
+      "destination": "/reset-clasica"
     },
     {
       "source": "/hormonas/regresoacasa",
