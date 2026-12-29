@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/css/reset.css?v=48">
-<link rel="stylesheet" href="/css/quiz.css?v=3">
+<link rel="stylesheet" href="/css/quiz.css?v=4">
 <script src="/js/config.js?v=7"></script>
 <script src="/js/pixel.js"></script>
 <script src="/js/tiktok.js"></script>
@@ -50,30 +50,73 @@
 
 <!-- ========== 2 · RESULTADO Y RESET ========== -->
 <div id="resultado" hidden>
-  <!-- 1 · De un vistazo: su resultado, su cuerpo hoy y con Reset -->
+  <!-- 1 · Diagnóstico claro, su cuerpo hoy y con Reset -->
   <section class="sec r-tope">
     <div class="in">
       <img class="q-logo" src="/assets/reset/reset-negro.svg" width="1100" height="200" alt="Reto Reset 2027">
       <p class="r-kicker">Tu resultado</p>
       <h1 class="r-titulo"></h1>
+      <p class="r-dx"></p>
       <div class="r-cuerpos">
         <figure class="r-cuerpo hoy"><figcaption>Tu cuerpo hoy</figcaption><div class="r-mono"></div></figure>
         <figure class="r-cuerpo con"><figcaption>Imagínate con Reset</figcaption><div class="r-mono"></div></figure>
       </div>
       <ul class="r-cambia"></ul>
       <h2 class="r-pregunta">¿Quieres dejar atrás <span class="hl">esta inflamación?</span></h2>
-      <p class="r-espara">Reset es para ti.</p>
+      <p class="r-conoce">Conoce Reset: el plan de 4 semanas de Bren. Más de 100,000 personas ya han entrenado con ella.</p>
+      <p class="r-conoce"><b>Hoy puedes inscribirte y participar por $100,000.</b></p>
       <a class="cta" data-boton="resultado" href="#oferta">Quiero mi Reset</a>
-      <p class="r-desde"><b>🏆 Al inscribirte participas por $100,000</b></p>
-      <p class="r-desde"><a class="r-baja" data-boton="ver_plan7" href="#plan7">👇 Más abajo te dejo tu plan de 7 días</a></p>
-      <p class="chiquito">Dibujo simbólico, armado con lo que contestaste. No es un diagnóstico médico.</p>
+      <p class="r-desde"><a class="r-baja" data-boton="ver_plan7" href="#plan7">👇 Primero, tu plan de 7 días</a></p>
+      <p class="chiquito">Test orientativo, armado con lo que contestaste. No es un diagnóstico médico.</p>
     </div>
   </section>
 
-  <!-- 2 · Los planes, a la mano -->
+  <!-- 2 · De dónde sale el diagnóstico -->
+  <section class="sec r-contaste">
+    <div class="in">
+      <h2>Por qué te salió <span class="hl">este resultado</span></h2>
+      <p class="lead r-bajada"></p>
+      <div class="r-barras"></div>
+      <ul class="r-lista"></ul>
+      <p class="remate r-remate"></p>
+    </div>
+  </section>
+
+  <!-- 3 · Algo que se lleva hoy -->
+  <section class="sec r-plan7" id="plan7">
+    <div class="in">
+      <h2>Tu plan de los <span class="hl">próximos 7 días</span></h2>
+      <p class="lead">Lo armé con lo que me contaste. Puedes empezar hoy, sin comprar nada.</p>
+      <p class="r-ciencia">🔬 Aquí todo está basado en ciencia. Cada paso trae su estudio.</p>
+      <ol class="r-tips"></ol>
+      <p class="remate">Suena simple. Lo que cambia las cosas es hacerlo 7 días seguidos.</p>
+      <p class="r-captura">📸 Tómale screenshot, hermana.</p>
+    </div>
+  </section>
+
+  <!-- 4 · De esto a esto -->
+  <section class="sec r-prueba">
+    <div class="in">
+      <h2>7 días son el inicio. <span class="hl">Mira lo que pasa en 21.</span></h2>
+      <img class="r-foto" src="/assets/reset/cambios-dia-21.webp" width="1516" height="802" alt="Día 1 y día 21 de alumnas de retos anteriores de FTN">
+      <p class="chiquito">Día 1 y día 21 de retos anteriores de FTN. Cada cuerpo responde distinto.</p>
+      <blockquote class="r-cita"></blockquote>
+      <p class="r-social">Más de <b>100,000 personas</b> ya han entrenado con Bren.</p>
+    </div>
+  </section>
+
+  <section class="sec azul r-razones">
+    <div class="in">
+      <h2>3 razones por las que Reset es para ti</h2>
+      <ol class="r-raz"></ol>
+      <a class="cta" data-boton="razones" href="#oferta">Quiero empezar mi Reset</a>
+    </div>
+  </section>
+
+  <!-- 5 · La oferta, compacta -->
   <section class="sec negro r-entra" id="oferta">
     <div class="in">
-      <h2>Empezamos el <span class="hl">lunes 11 de enero</span></h2>
+      <h2>Entra a Reset. <span class="hl">Empezamos el lunes 11 de enero.</span></h2>
       <p class="lead r-oferta-p"></p>
       <div class="r-mini">
         <div class="r-mini-p" data-plan-bloque="mensual" hidden>
@@ -83,36 +126,35 @@
           <a class="cta js-checkout" data-plan="mensual" href="#oferta">Quiero el mensual</a>
         </div>
         <div class="r-mini-p dest" data-plan-bloque="anual" hidden>
-          <h3>Plan anual <em>6 meses de regalo</em></h3>
+          <h3>Plan anual <em>Pagas 6 meses, te regalamos 6</em></h3>
           <p class="r-mini-m"><span class="js-monto"></span><small>MXN al año</small></p>
           <p class="r-mini-d">Menos de <b class="js-dia"></b> al día</p><span class="js-nota" hidden></span>
           <a class="cta js-checkout" data-plan="anual" href="#oferta">Quiero el anual</a>
         </div>
       </div>
-      <ul class="r-chips"><li>11 ene – 7 feb</li><li>Casa o gym</li><li>Seguimiento en vivo</li><li>Cancelas cuando quieras</li></ul>
-      <p class="chiquito">Suscripción con renovación automática: el mensual cada mes y el anual cada año. Pago seguro en Hotmart.</p>
+      <ul class="r-chips"><li>4 semanas: 11 ene – 7 feb</li><li>Entrenos de 30 minutos</li><li>1 menú semanal</li><li>Seguimiento en vivo</li><li>Participas por $100,000</li></ul>
+      <details class="r-incluye"><summary>Ver todo lo que incluye</summary>
+        <ul><li>Reto Reset completo, 4 semanas</li><li>Toda la app de FTN</li><li>1,000 entrenos de 30 minutos, en casa o en el gym</li><li>1 menú semanal con lista del súper</li><li>Guía “Qué evitar cuando estás inflamada”</li><li>Guía de regulación hormonal</li><li>Seguimiento EN VIVO cada fin de semana del reto</li><li>Micro podcasts y comunidad</li><li>Participas por los $100,000</li></ul>
+      </details>
+      <p class="chiquito">El mensual se renueva cada mes y el anual cada año. Cancelas cuando quieras desde la app. 🔒 Pago seguro en Hotmart.</p>
       <p class="r-ya" hidden>Si hoy estás activa en FTN, Reset ya viene en tu app: no necesitas pagar otro plan.</p>
     </div>
   </section>
 
-  <!-- 3 · Algo que se lleva hoy: su plan de 7 días -->
-  <section class="sec r-plan7" id="plan7">
+  <!-- 6 · Cómo saber que funcionó + premio -->
+  <section class="sec r-funciono">
     <div class="in">
-      <h2>Tu plan de los <span class="hl">próximos 7 días</span></h2>
-      <p class="lead">Lo armé con lo que me contaste. Puedes empezar hoy, sin comprar nada.</p>
-      <ol class="r-tips"></ol>
-      <p class="remate">Suena simple. Lo que hace la diferencia es sostenerlo 7 días.</p>
-      <p class="lead">Esto es una probadita. En Reset lo haces 4 semanas, con menús, entrenos de 30 minutos y seguimiento en vivo.</p>
-      <a class="cta" data-boton="plan7" href="#oferta">Quiero hacerlo con Reset</a>
-      <p class="chiquito">Información general de bienestar. No sustituye una consulta. Si tu inflamación es intensa, no se quita o viene con otros síntomas, consulta a tu médico.</p>
-    </div>
-  </section>
-
-  <section class="sec azul r-razones">
-    <div class="in">
-      <h2>3 razones por las que Reset es para ti</h2>
-      <ol class="r-raz"></ol>
-      <a class="cta" data-boton="razones" href="#oferta">Quiero empezar mi Reset</a>
+      <h2>¿Cómo saber que <span class="hl">tu plan está funcionando?</span></h2>
+      <p class="lead">Al día 7, fíjate en estas señales:</p>
+      <ul class="r-senales">
+        <li><i>👖</i>El pantalón te aprieta menos en la tarde.</li>
+        <li><i>😴</i>Te duermes más rápido o te despiertas menos.</li>
+        <li><i>🚽</i>Vas al baño más seguido y sin batallar.</li>
+        <li><i>🍫</i>Los antojos de la tarde te pegan menos.</li>
+      </ul>
+      <p class="remate">Si notas una o dos, vas bien.</p>
+      <p class="lead r-futuro"></p>
+      <p class="chiquito">Cada cuerpo responde distinto. Si tu inflamación es intensa, no se quita o viene con otros síntomas, consulta a tu médico.</p>
     </div>
   </section>
 
@@ -127,66 +169,6 @@
     </div>
   </section>
 
-  <section class="sec r-contaste">
-    <div class="in">
-      <h2>Lo que <span class="hl">me contaste</span></h2>
-      <p class="lead r-bajada"></p>
-      <div class="r-barras"></div>
-      <ul class="r-lista"></ul>
-      <p class="remate r-remate"></p>
-    </div>
-  </section>
-
-  <section class="sec r-plan">
-    <div class="in">
-      <h2>Tu Reset, <span class="hl">semana por semana</span></h2>
-      <p class="lead">4 semanas, 3 etapas, 1 plan. Arrancamos el lunes 11 de enero.</p>
-      <ol class="r-etapas"></ol>
-      <p class="remate r-futuro"></p>
-      <a class="cta" data-boton="plan" href="#oferta2">Quiero empezar mi Reset</a>
-      <p class="chiquito r-donde"></p>
-    </div>
-  </section>
-
-  <section class="sec r-prueba">
-    <div class="in">
-      <h2>Así se siente <span class="hl">del otro lado</span></h2>
-      <img class="r-foto" src="/assets/reset/cambios-dia-21.webp" width="1516" height="802" alt="Día 1 y día 21 de alumnas de retos anteriores de FTN" loading="lazy">
-      <p class="chiquito">Día 1 y día 21 de retos anteriores de FTN. Cada cuerpo responde distinto.</p>
-      <blockquote class="r-cita"></blockquote>
-      <p class="r-social">Más de <b>100,000 personas</b> ya han entrenado con Bren.</p>
-    </div>
-  </section>
-
-  <!-- Otra vez la venta, ahora con todo lo que incluye -->
-  <section class="sec azul patron" id="oferta2">
-    <div class="in">
-      <h2>Elige cómo entras</h2>
-      <p class="lead">Arrancamos el lunes 11 de enero.</p>
-      <div class="planes dos">
-        <div class="plan p-anual" data-plan-bloque="anual" hidden>
-          <p class="tope">Paga 6 meses y te regalamos 6</p>
-          <h3>Plan anual</h3><p class="antes">12 meses de acceso a FTN <s>$7,188</s></p>
-          <p class="monto full"><span class="js-monto"></span><small>MXN al año</small></p>
-          <p class="cobro">Menos de <b class="js-dia"></b> al día<span class="js-nota"></span></p>
-          <a class="cta js-checkout" data-plan="anual" href="#oferta">Quiero el plan anual</a>
-          <p class="cancela">Se renueva cada año. Cancelas cuando quieras.</p>
-        </div>
-        <div class="plan p-mensual" data-plan-bloque="mensual" hidden>
-          <p class="tope">Se renueva cada mes</p>
-          <h3>Plan mensual</h3><p class="antes">Sin compromiso largo</p>
-          <p class="monto full"><span class="js-monto"></span><small>MXN al mes</small></p>
-          <p class="cobro">Menos de <b class="js-dia"></b> al día<span class="js-nota"></span></p>
-          <a class="cta js-checkout" data-plan="mensual" href="#oferta">Quiero el plan mensual</a>
-          <p class="cancela">Cancelas cuando quieras desde la app.</p>
-        </div>
-      </div>
-      <div class="todo"><p>Los dos planes incluyen</p>
-        <ul><li>Reto Reset completo, 4 semanas</li><li>Toda la app de FTN</li><li>1,000 entrenos de 30 minutos, en casa o en el gym</li><li>1 menú semanal con lista del súper</li><li>Guía “Qué evitar cuando estás inflamada”</li><li>Guía de regulación hormonal</li><li>Seguimiento EN VIVO cada fin de semana del reto</li><li>Micro podcasts y comunidad</li><li>Participas por los $100,000</li></ul></div>
-      <p class="chiquito">🔒 Pago seguro con tarjeta o PayPal en Hotmart.</p>
-    </div>
-  </section>
-
   <section class="sec r-dudas">
     <div class="in">
       <h2>Lo que siempre me preguntan</h2>
@@ -195,16 +177,16 @@
       <details><summary>¿Necesito ir al gym?</summary><p>No. Tienes rutinas para casa y para gym, y cambias cuando quieras.</p></details>
       <details><summary>Nunca he entrenado, ¿puedo?</summary><p>Sí. Las primeras dos semanas son simples y poco demandantes. Si tienes una lesión o una condición médica, consúltalo antes con tu médico.</p></details>
       <p class="remate">Tu cuerpo no necesita otro castigo. Necesita un reset.</p>
-      <a class="cta" data-boton="cierre" href="#oferta2">Quiero mi Reset</a>
+      <a class="cta" data-boton="cierre" href="#oferta">Quiero mi Reset</a>
       <p class="chiquito"><button type="button" class="q-repetir">Volver a hacer el test</button></p>
     </div>
   </section>
 
   <footer><img src="/assets/logo-ftn-blanco.webp" width="1152" height="629" alt="FTN" loading="lazy">FTN by HealthyVita · brenvita.shop</footer>
-  <div class="sticky"><div><div><b>Reto Reset</b>Lunes 11 de enero</div><a data-boton="barra" href="#oferta2">Me apunto</a></div></div>
+  <div class="sticky"><div><div><b>Reto Reset</b>Lunes 11 de enero</div><a data-boton="barra" href="#oferta">Me apunto</a></div></div>
 </div>
 
-<script src="/js/quiz.js?v=3"></script>
+<script src="/js/quiz.js?v=4"></script>
 <script src="/js/retos.js?v=2"></script>
 </body>
 </html>

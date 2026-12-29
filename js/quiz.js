@@ -176,14 +176,17 @@
   }
 
   var PERFIL = {
-    descanso: { t: "Lo tuyo apunta a <span>cómo descansas</span>",
-      p: "Lo que marcaste tiene que ver con tu sueño, tu estrés y tus antojos. Tu semana clave en Reset es la 1: Hormonas.", clave: [1],
+    descanso: { t: "Tu inflamación apunta a tu <span>estrés y tu descanso</span>",
+      dx: "Marcaste {h} de {hMax} señales de estrés y mal descanso. Cuando duermes mal o andas a mil, tu panza lo resiente.",
+      p: "Esto fue lo que más pesó: tu sueño, tu estrés y tus antojos.", clave: [1],
       cita: ["Fue un reset mental y emocional enorme para mí.", "Alumna del Reto Reset"] },
-    digestion: { t: "Lo tuyo apunta a <span>cómo comes</span>",
-      p: "Lo que marcaste tiene que ver con tu digestión: cómo comes, cuánta agua tomas y un par de hábitos que meten aire. Tu semana clave en Reset es la 2: Digestión.", clave: [2],
+    digestion: { t: "Tu inflamación apunta a <span>tu digestión</span>",
+      dx: "Marcaste {d} de {dMax} señales de digestión: cómo comes, cuánta agua tomas y hábitos que te meten aire.",
+      p: "Esto fue lo que más pesó: cómo comes, cuánta agua tomas y un par de hábitos que te meten aire.", clave: [2],
       cita: ["No había podido desinflamar y menos en un corto tiempo.", "Alumna del Reto Reset"] },
-    ambas: { t: "A ti se te <span>juntan las dos cosas</span>",
-      p: "Marcaste señales de descanso y de digestión casi por igual. Por eso Reset va en orden: primero la semana 1 y luego la 2.", clave: [1, 2],
+    ambas: { t: "Tu inflamación viene de dos lados: <span>estrés y digestión</span>",
+      dx: "Marcaste {h} de {hMax} señales de estrés y mal descanso, y {d} de {dMax} de digestión. Van casi parejas.",
+      p: "Marcaste señales de los dos lados casi por igual. Esto fue lo que más pesó:", clave: [1, 2],
       cita: ["Mi digestión cambió por completo y empecé a dormir increíblemente bien.", "Alumna de FTN"] }
   };
   var PROBADO = [
@@ -349,15 +352,15 @@
      [zona, emoji hoy, texto hoy, emoji con Reset, texto con Reset] */
   function zonas() {
     var z = [];
-    z.push(R.estres === "casi" || R.estres === "siempre" ? ["cabeza", "🌪️", "Cabeza a mil", "🌤️", "Menos estrés"]
-      : R.estres === "algunos" ? ["cabeza", "☁️", "Estrés a ratos", "🌤️", "Menos estrés"]
-      : ["cabeza", "🌤️", "Cabeza tranquila", "🌤️", "Así se queda"]);
-    var su = { madrugada: ["🕒", "Sueño cortado"], cansada: ["🥱", "Despiertas cansada"], poco: ["⏰", "Duermes poco"] }[R.sueno];
-    z.push(su ? ["sueno", su[0], su[1], "😴", "Dormir mejor"] : ["sueno", "😴", "Duermes bien", "😴", "Así se queda"]);
-    z.push(R.antojos === "diario" ? ["pecho", "🍫", "Antojos casi diario", "⚖️", "Glucosa estable"]
-      : R.antojos === "aveces" ? ["pecho", "🍪", "Antojos a ratos", "⚖️", "Glucosa estable"]
-      : ["pecho", "⚖️", "Sin antojos", "⚖️", "Así se queda"]);
-    z.push(["panza", "🎈", "Panza inflamada", "🍃", "Menos inflamación"]);
+    z.push(R.estres === "casi" || R.estres === "siempre" ? ["cabeza", "🌪️", "Cabeza a mil", "🌤️", "Mente en calma"]
+      : R.estres === "algunos" ? ["cabeza", "☁️", "Estrés a ratos", "🌤️", "Más días tranquila"]
+      : ["cabeza", "🌤️", "Cabeza tranquila", "⭐", "Ya lo haces bien"]);
+    var su = { madrugada: ["🕒", "Te despiertas en la madrugada", "Dormir de corrido"], cansada: ["🥱", "Despiertas cansada", "Despertar con energía"], poco: ["⏰", "Duermes menos de 6 horas", "Dormir tus horas"] }[R.sueno];
+    z.push(su ? ["sueno", su[0], su[1], "😴", su[2]] : ["sueno", "😴", "Duermes bien", "⭐", "Ya lo haces bien"]);
+    z.push(R.antojos === "diario" ? ["pecho", "🍫", "Antojos de dulce casi diario", "⚖️", "Antojos bajo control"]
+      : R.antojos === "aveces" ? ["pecho", "🍪", "Antojos de dulce a ratos", "⚖️", "Antojos bajo control"]
+      : ["pecho", "⚖️", "Casi sin antojos", "⭐", "Ya lo haces bien"]);
+    z.push(["panza", "🎈", "Panza inflamada", "🍃", "Panza ligera"]);
     return z;
   }
   var MONO = '<svg viewBox="0 0 200 330" aria-hidden="true"><path d="M58 122C36 142 30 166 34 192M142 122c22 20 28 44 24 70M82 236l-6 84M118 236l6 84"/>' +
@@ -365,11 +368,11 @@
 
   /* Tips del plan de 7 días. zona → lista de candidatos; `si` decide cuál le toca. */
   var TIPS = /*TIPS*/{
-    papel:   { e: "📝", t: "Vacía tu cabeza en papel", como: "Antes de dormir, 5 minutos: escribe todo lo que traes pendiente para mañana. Con pluma, sin orden.", porque: "En un estudio pequeño, escribir 5 minutos los pendientes ayudó a dormirse más rápido que escribir lo ya hecho.", fuente: "Scullin, 2018", url: "https://pubmed.ncbi.nlm.nih.gov/29058942/" },
+    papel:   { e: "📝", t: "Vacía tu cabeza en papel", como: "Antes de dormir, 5 minutos: escribe todo lo que traes pendiente para mañana. Con pluma, sin orden.", porque: "En un estudio, escribir 5 minutos los pendientes ayudó a dormirse más rápido que escribir lo ya hecho.", fuente: "Scullin, 2018", url: "https://pubmed.ncbi.nlm.nih.gov/29058942/" },
     respira: { e: "🌬️", t: "5 minutos de respiración lenta", como: "Una vez al día: inhala 4 segundos por la nariz y exhala 6 por la boca. Pon un cronómetro y ya.", porque: "Los ejercicios de respiración se asocian con menos estrés, según un análisis de 12 estudios con 785 adultos.", fuente: "Fincham, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/36624160/" },
-    cafe:    { e: "☕", t: "Tu último café, antes de las 2", como: "Café, té negro o refresco de cola: el último antes de las 2 de la tarde. Después, agua o té sin cafeína.", porque: "En un estudio pequeño, una dosis alta de cafeína 6 horas antes de acostarse redujo el tiempo de sueño.", fuente: "Drake, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/24235903/" },
+    cafe:    { e: "☕", t: "Tu último café, antes de las 2", como: "Café, té negro o refresco de cola: el último antes de las 2 de la tarde. Después, agua o té sin cafeína.", porque: "En un estudio, una dosis alta de cafeína 6 horas antes de acostarse redujo el tiempo de sueño.", fuente: "Drake, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/24235903/" },
     horario: { e: "🌙", t: "Acuéstate 30 minutos antes", como: "Esta semana, a la cama 30 minutos antes y a la misma hora los 7 días. El celular se queda lejos.", porque: "Los expertos en sueño coinciden: dormir y despertar a horas parecidas es importante para tu salud.", fuente: "National Sleep Foundation, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37684151/" },
-    orden:   { e: "🥗", t: "Primero la verdura y la proteína", como: "En cada comida, empieza por la verdura y la proteína. El arroz, la tortilla o el pan, al final.", porque: "En estudios pequeños, comer primero verduras y proteína y al final los carbohidratos moderó la subida de azúcar.", fuente: "Shaheen, 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39559800/" },
+    orden:   { e: "🥗", t: "Primero la verdura y la proteína", como: "En cada comida, empieza por la verdura y la proteína. El arroz, la tortilla o el pan, al final.", porque: "En estudios, comer primero verduras y proteína y al final los carbohidratos moderó la subida de azúcar.", fuente: "Shaheen, 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39559800/" },
     aire:    { e: "💨", t: "7 días sin tragar aire", como: "Una semana sin chicle, sin popote y sin bebidas con gas. Es de lo más fácil de probar.", porque: "Mascar chicle, usar popote o comer con prisa puede hacerte tragar más aire, y las bebidas con gas suman.", fuente: "Colegio Americano de Gastroenterología", url: "https://gi.org/topics/belching-bloating-and-flatulence/" },
     despacio:{ e: "🍽️", t: "Come sentada y sin prisa", como: "Una comida al día, sentada y sin pantalla. Suelta el cubierto entre bocados y que te dure 20 minutos.", porque: "Comer con prisa puede hacerte tragar más aire. Y comer más despacio se asocia con comer un poco menos.", fuente: "Robinson, 2014", url: "https://pubmed.ncbi.nlm.nih.gov/24847856/" },
     fibra:   { e: "🥝", t: "Fibra y agua, poquito a poquito", como: "Suma una porción de fruta o verdura al día (2 kiwis funcionan muy bien) y un vaso de agua con cada comida.", porque: "En un estudio con 79 personas con estreñimiento, comer 2 kiwis verdes al día ayudó a mejorarlo. Súbele poco a poco: al inicio la fibra puede dar más gas.", fuente: "Chey, 2021", url: "https://pubmed.ncbi.nlm.nih.gov/34074830/" },
@@ -395,8 +398,8 @@
   function hitos() {
     if (hitosListos || !("IntersectionObserver" in window)) return;
     hitosListos = true;
-    [["#oferta", "res_planes"], ["#plan7", "res_plan7"], [".r-razones", "res_razones"], [".r-premio", "res_premio"],
-     [".r-plan", "res_semanas"], ["#oferta2", "res_planes_final"]].forEach(function (x) {
+    [[".r-contaste", "res_contaste"], ["#plan7", "res_plan7"], [".r-captura", "res_plan7_fin"], [".r-prueba", "res_fotos"],
+     [".r-razones", "res_razones"], ["#oferta", "res_planes"], [".r-funciono", "res_funciono"], [".r-premio", "res_premio"], [".r-dudas", "res_dudas"]].forEach(function (x) {
       var el = $(x[0]); if (!el) return;
       var io = new IntersectionObserver(function (ents) {
         if (!ents[0].isIntersecting) return;
@@ -410,6 +413,8 @@
   function resultado(nuevo) {
     var s = senales(), P = PERFIL[s.perfil];
     $(".r-titulo").innerHTML = P.t;
+    $(".r-dx").textContent = (s.h + s.d === 0) ? "Marcaste muy pocas señales, y qué bueno. Aquí abajo va lo poco que se puede afinar."
+      : P.dx.replace("{h}", s.h).replace("{hMax}", s.hMax).replace("{d}", s.d).replace("{dMax}", s.dMax);
 
     var z = zonas();
     [[".hoy", 1], [".con", 3]].forEach(function (l) {
@@ -422,12 +427,12 @@
     /* Plan de 7 días: una acción por zona que marcó, y siempre la de la panza */
     $(".r-tips").innerHTML = plan7(z).map(function (t) {
       return "<li><i>" + t.e + "</i><h3>" + esc(t.t) + "</h3><p>" + esc(t.como) + "</p>" +
-        (t.porque ? '<p class="r-porque"><b>Por qué:</b> ' + esc(t.porque) +
+        (t.porque ? '<p class="r-porque"><b>🔬 La ciencia:</b> ' + esc(t.porque) +
           (t.fuente ? ' <a href="' + t.url + '" target="_blank" rel="noopener">' + esc(t.fuente) + "</a>" : "") + "</p>" : "") + "</li>";
     }).join("");
     $(".r-ya").hidden = R.ftn !== "actual";
     $(".r-bajada").textContent = (s.h + s.d === 0)
-      ? "Marcaste muy pocas señales, y qué bueno. Reset te lleva por las 3 etapas en orden para que siga así." : P.p;
+      ? "Casi todo lo haces bien. Esto fue lo poco que marcaste:" : P.p;
     $(".r-barras").innerHTML =
       '<section class="' + (s.hP >= s.dP ? "mas" : "") + '"><p>Descanso y estrés <small>' + s.h + " de " + s.hMax + ' señales</small></p><div><i data-w="' + s.hP + '"></i></div></section>' +
       '<section class="' + (s.dP >= s.hP ? "mas" : "") + '"><p>Digestión <small>' + s.d + " de " + s.dMax + ' señales</small></p><div><i data-w="' + s.dP + '"></i></div></section>';
@@ -448,20 +453,7 @@
         : R.comes && R.comes !== "calma" ? "Me dijiste: “" + opcion("comes", R.comes)[1].toLowerCase() + "”. Aquí lo acomodamos." : "",
       3: (R.meta === "grasa" ? "Quieres bajar grasa: el déficit llega en la semana 3, con proteína en cada comida. " : "") + (LUGAR[R.lugar] || "")
     };
-    var ET = [
-      [1, "Semana", "1", "Etapa 1: Hormonas", "Dormir mejor, glucosa estable y menos estrés."],
-      [2, "Semana", "2", "Etapa 2: Digestión", "Más fibra y agua, menos inflamación y adiós pesadez."],
-      [3, "Semanas", "3 y 4", "Etapa 3: Recomposición", "Más músculo y menos % de grasa."]
-    ];
-    $(".r-etapas").innerHTML = ET.map(function (e) {
-      var clave = P.clave.indexOf(e[0]) !== -1;
-      return '<li class="' + (clave ? "clave" : "") + '"><span class="num"><small>' + e[1] + "</small>" + e[2] + "</span>" +
-        (clave ? '<p class="tuya">Tu semana clave</p>' : "") + "<h3>" + e[3] + "</h3><p>" + e[4] + "</p>" +
-        (porTi[e[0]] ? '<p class="por-ti">' + esc(porTi[e[0]]) + "</p>" : "") + "</li>";
-    }).join("");
-    $(".r-futuro").textContent = "Imagínate el 7 de febrero: " + (FUTURO[R.futuro] || FUTURO.agusto) + ".";
-    var dias = Math.ceil((Date.parse("2027-01-11T06:00:00Z") - Date.now()) / 864e5);
-    $(".r-donde").textContent = "Arrancamos el lunes 11 de enero." + (dias > 1 ? " Faltan " + dias + " días." : "");
+    $(".r-futuro").textContent = "Y si 7 días ya se sienten, imagínate el 7 de febrero, después de 4 semanas de Reset: " + (FUTURO[R.futuro] || FUTURO.agusto) + ".";
 
     /* 3 razones: su semana clave, lo que la ha frenado y que no va sola */
     var f = FRENO[R.freno] || FRENO.inicio;
@@ -476,7 +468,7 @@
       return "<li><span>" + (i + 1) + "</span><h3>" + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p></li>";
     }).join("");
     $(".r-cita").innerHTML = "“" + P.cita[0] + "”<cite>" + P.cita[1] + "</cite>";
-    $(".r-oferta-p").textContent = "4 semanas para " + (META[R.meta] || META.desinflamar) + ", con Bren y su equipo. Y participas por $100,000.";
+    $(".r-oferta-p").textContent = "4 semanas para " + (META[R.meta] || META.desinflamar) + ", con Bren y su equipo.";
 
     test.hidden = true;
     $("#resultado").hidden = false;
@@ -536,7 +528,7 @@
       });
       ve();
     }, { rootMargin: "0px 0px -90px 0px" });
-    todos("#resultado .cta, #oferta, #oferta2").forEach(function (el) { io.observe(el); });
+    todos("#resultado .cta, #oferta").forEach(function (el) { io.observe(el); });
     window.addEventListener("scroll", ve, { passive: true });
   }
 
