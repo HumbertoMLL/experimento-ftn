@@ -29,6 +29,47 @@ async function sql(query, params) {
   return r.json();
 }
 
+/* ---------- Mensaje de WhatsApp (API de WhatsApp Business de Meta) ----------
+   Se manda UNA vez por persona, justo cuando deja su numero. Solo corre si
+   en Vercel existen estas variables; sin ellas el numero nada mas se guarda:
+     WHATSAPP_TOKEN         token permanente del usuario del sistema
+     WHATSAPP_PHONE_ID      id del numero que envia (no el numero)
+     WHATSAPP_PLANTILLA     nombre de la plantilla aprobada, sin variables
+     WHATSAPP_PLANTILLA_IDIOMA   opcional, por defecto es_MX
+   Meta solo deja iniciar conversacion con una plantilla aprobada.
+   Queda anotado en la fila: wa_estado (enviado / fallo), wa_enviado, wa_detalle. */
+function numeroIntl(n) {
+  const d = n.replace(/\D/g, "");
+  if (n.startsWith("+")) return d;
+  if (d.length === 10) return "52" + d;                    /* Mexico sin lada de pais */
+  if (d.length === 13 && d.startsWith("521")) return "52" + d.slice(3);
+  return d;
+}
+
+async function mandaWhatsapp(sesion, whatsapp) {
+  const { WHATSAPP_TOKEN, WHATSAPP_PHONE_ID, WHATSAPP_PLANTILLA } = process.env;
+  if (!WHATSAPP_TOKEN || !WHATSAPP_PHONE_ID || !WHATSAPP_PLANTILLA) return;
+  /* Aparta el envio: si ya se mando (o se esta mandando), no se repite */
+  const aparta = await sql("update quiz_sesiones set wa_estado = 'enviando' where sesion = $1 and wa_estado is null returning sesion", [sesion]);
+  if (!aparta.rows || !aparta.rows.length) return;
+  let estado = "fallo", detalle = "";
+  try {
+    const r = await fetch("https://graph.facebook.com/v21.0/" + WHATSAPP_PHONE_ID + "/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + WHATSAPP_TOKEN },
+      body: JSON.stringify({
+        messaging_product: "whatsapp", to: numeroIntl(whatsapp), type: "template",
+        template: { name: WHATSAPP_PLANTILLA, language: { code: process.env.WHATSAPP_PLANTILLA_IDIOMA || "es_MX" } },
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.messages && j.messages[0]) { estado = "enviado"; detalle = String(j.messages[0].id || ""); }
+    else detalle = String((j.error && j.error.message) || r.status).slice(0, 300);
+  } catch (err) { detalle = String(err.message || err).slice(0, 300); }
+  if (estado === "fallo") console.error("[quiz] WhatsApp no salio:", sesion, detalle);
+  await sql("update quiz_sesiones set wa_estado = $2, wa_enviado = case when $2 = 'enviado' then now() end, wa_detalle = $3 where sesion = $1", [sesion, estado, detalle]);
+}
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -85,6 +126,7 @@ export default async function handler(req, res) {
         b.vio_planes === true, TEXTO(b.clic_plan, 20), dispositivo,
       ]
     );
+    if (whatsapp !== null) await mandaWhatsapp(sesion, whatsapp);
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("[quiz] No se pudo guardar:", String(err.message || err));
