@@ -207,6 +207,8 @@ img{display:block;max-width:100%}
    La carta de Reset trae fecha y precio escritos a mano: búscala
    como CARTA para actualizarla.
    ============================================================ */
+/* /vision-board/influencer: misma página, pero la oferta de Reset sale con src vision-board-influencer */
+const CANAL = /\/influencer\/?$/.test(location.pathname) || /[?&]src=influencer\b/.test(location.search) ? "influencer" : "";
 const SRC = (s, chica) => (s.cambia && S.yo[s.a]) || FOTO(s.a, s.n, chica);
 const FOTO = (a, n, chica) => "/assets/vision/" + a + "-" + n + (chica ? "-s" : "") + ".jpg";
 
@@ -312,7 +314,7 @@ function registra(extra) {
     const r = { cierre: S.cierre, sentir: S.sentir.join(","), musica: S.musica, sabado: S.sabado, areas: S.areas.join(","), freno: S.freno, soltar: S.soltar, palabra: S.palabra, cuidarme: S.cuidarme === null ? "" : String(S.cuidarme), estilo: S.estilo };
     S.areas.forEach((a) => { r["foto_" + a] = String(S.foto[a] || ""); r["accion_" + a] = String(S.accion[a] ?? ""); r["termo_" + a] = String(S.termo[a] ?? ""); });
     fetch("/api/vision", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.assign({ sesion, paso: Math.max(0, i), total: pasos().length, arquetipo: arquetipo(), nombre: S.nombre, respuestas: r, origen: location.search.slice(1, 200) }, extra || {})) }).catch(() => {});
+      body: JSON.stringify(Object.assign({ sesion, paso: Math.max(0, i), total: pasos().length, arquetipo: arquetipo(), nombre: S.nombre, respuestas: r, origen: (CANAL ? "canal=" + CANAL + "&" : "") + location.search.slice(1, 180) }, extra || {})) }).catch(() => {});
   } catch (e) {}
 }
 
@@ -628,7 +630,7 @@ function carta(conCuerpo) {
     "<p>Arrancamos el <strong>lunes 11 de enero</strong>. Entras por $599 al mes, y la mejor transformación se lleva $100,000.</p>" +
     "<p>Si tu 2027 empieza por ti, aquí te espero.</p>" +
     '<p class="firma">Bren</p>' +
-    '<a class="boton acento" id="a-reset" href="/reset?src=vision-board">Quiero empezar con Reset 💪</a>' +
+    '<a class="boton acento" id="a-reset" href="/reset?src=vision-board' + (CANAL ? "-" + CANAL : "") + '">Quiero empezar con Reset 💪</a>' +
     '<p class="pd">P. D. Tu board es tuyo, entres o no. Ponlo de fondo de pantalla.</p>' +
     "</div></div>";
 }

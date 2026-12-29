@@ -455,7 +455,9 @@ window.FTN_CONFIG = {
   }
   retos["reset"] = landing("Reto Reset 2027", "reset-");
   /* Solo /reset: también /customerservice, /ftnsocialmedia y /posadas-fest */
-  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest");
+  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest", "vision-board", "vision-board-influencer");
+  /* Quien llega del vision board (/vision-board y /vision-board/influencer): el src va tal cual, sin el prefijo reset- */
+  retos["reset"].srcPorCanal = { "vision-board": "vision-board", "vision-board-influencer": "vision-board-influencer" };
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
   retos["reset-35"] = landing("Reto Reset 2027 · Más de 35", "reset-35-");
   /* Landing 4 (22 dic 2026): mismo dolor hormonal, versión corta con titulares de curiosidad. src: hormonas-meta, hormonas-influencer… */
@@ -468,6 +470,8 @@ window.FTN_CONFIG = {
   retos["hormonas-carta"] = landing("Reto Reset 2027 · Hormonas carta", "hormonas-carta-");
   /* Quiz de inflamación (/quiz-inflamacion): 13 preguntas y al final los mismos planes. src: quiz-inflamacion-meta, quiz-inflamacion-influencer… */
   retos["quiz-inflamacion"] = landing("Reto Reset 2027 · Quiz inflamación", "quiz-inflamacion-");
+  /* Versión influencer: brenvita.shop/quiz-inflamacion/influencer. A Hotmart llega &src=quiz-influencer */
+  retos["quiz-inflamacion"].srcPorCanal = { influencer: "quiz-influencer" };
 })(window.FTN_CONFIG.retos);
 
 /* --- ENTRENOS DE EBOOK (/entreno-gluteologia, /entreno-abdominologia, /entreno-upperologia)

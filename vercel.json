@@ -114,6 +114,10 @@
       "destination": "/reset-clasica"
     },
     {
+      "source": "/vision-board/influencer",
+      "destination": "/vision-board"
+    },
+    {
       "source": "/hormonas/regresoacasa",
       "destination": "/hormonas"
     },
