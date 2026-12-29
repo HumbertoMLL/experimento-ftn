@@ -18,7 +18,7 @@
 <script src="/js/config.js?v=7"></script>
 <script src="/js/pixel.js"></script>
 <style>
-:root{--bg:#F6EFE6;--ink:#211B17;--suave:#4A403A;--linea:rgba(33,27,23,.16);--acento:#C92C63}
+:root{--bg:#F6EFE6;--ink:#211B17;--suave:#4A403A;--linea:rgba(33,27,23,.16);--acento:#C92C63;--claro:#FF8FB3;--noche:#17122B;--oro:#FFD66B}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:17px;line-height:1.5;min-height:100dvh;overflow-x:hidden}
@@ -33,7 +33,7 @@ img{display:block;max-width:100%}
 .barra i{display:block;height:100%;width:0;background:var(--acento);transition:width .35s}
 .cuenta{font-size:14px;font-weight:700;min-width:44px;text-align:right}
 
-.portada{padding:34px 0 60px;text-align:center}
+.portada.banda{padding:40px 0 70px;text-align:center;min-height:100dvh}
 .portada h1{font-family:Poppins,system-ui,sans-serif;font-weight:700;font-size:clamp(40px,11vw,62px);line-height:1.02;letter-spacing:-.02em}
 .portada h1 em,.res h1 em{color:var(--acento);font-weight:500}
 .versos{margin:22px 0 26px;font-family:Poppins,system-ui,sans-serif;font-style:italic;font-size:21px;line-height:1.45}
@@ -49,7 +49,7 @@ img{display:block;max-width:100%}
 .boton.linea{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .boton:disabled{opacity:.35}
 .mini{font-size:15px;color:var(--suave);margin-top:14px}
-.liga{display:block;margin:18px auto 0;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.liga{display:block;margin:22px auto 0;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 
 .paso{padding:14px 0 100px;animation:entra .35s both}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -87,13 +87,13 @@ img{display:block;max-width:100%}
 .termo input{width:100%;margin:12px 0 4px;accent-color:var(--acento);height:32px}
 .termo p{display:flex;justify-content:space-between;font-size:14px;color:var(--suave)}
 
-.armando{min-height:70dvh;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:Poppins,system-ui,sans-serif;font-style:italic;font-size:30px;line-height:1.3}
+.armando.banda{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;text-align:center;font-family:Poppins,system-ui,sans-serif;font-style:italic;font-size:30px;line-height:1.3}
 .armando p{opacity:0;animation:verso .6s forwards}
 .armando .emo{font-style:normal;font-size:70px;opacity:1;animation:late 1s infinite alternate}
 @keyframes verso{to{opacity:1}}
 @keyframes late{to{transform:scale(1.15) rotate(6deg)}}
 
-.res{padding:18px 0 80px}
+.res{padding:0}
 .brillo{position:relative;height:128px;text-align:center}
 .brillo .cara{font-size:104px;line-height:128px;display:inline-block;animation:late 1.4s infinite alternate}
 .brillo i{position:absolute;font-style:normal;font-size:34px;animation:titila 1.6s infinite alternate}
@@ -117,8 +117,31 @@ img{display:block;max-width:100%}
 .cambia img{aspect-ratio:3/4;object-fit:cover;width:100%}
 .acciones{display:grid;gap:12px;margin-top:20px}
 .aviso{font-size:15px;text-align:center;margin-top:12px;min-height:22px;font-weight:700}
-.sec{border-top:1px solid var(--linea);margin-top:46px;padding-top:36px}
-.sec h2{font-family:Poppins,system-ui,sans-serif;font-size:34px;line-height:1.08;margin-bottom:16px;text-align:center}
+.banda{--b:var(--bg);position:relative;padding:56px 0;background:var(--b);box-shadow:0 0 0 100vmax var(--b);clip-path:inset(0 -100vmax)}
+.banda.tinte{--b:#EFE3D3;--b:color-mix(in srgb,var(--acento) 13%,#F6EFE6)}
+.banda.fuerte{--b:var(--acento);color:#fff;text-align:center}
+.banda.noche{--b:var(--noche);--acento:var(--claro);--linea:rgba(255,255,255,.2);color:#F6EFE6}
+.banda.noche::before{content:"";position:absolute;z-index:0;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(120% 70% at 50% 0%,#3A2A66 0%,var(--noche) 62%)}
+.banda.noche>*:not(.st),.banda.fuerte>*{position:relative;z-index:2}
+.st{z-index:1}
+.banda h2::before{content:"✦";display:block;font-size:20px;line-height:1;color:var(--acento);margin-bottom:12px}
+.fuerte h2::before,.fuerte .sub::before{color:var(--oro)}
+.noche .boton{background:var(--oro);color:var(--noche)}
+.fuerte .boton{background:#fff;color:var(--ink);box-shadow:none}
+.noche .mini,.fuerte .mini{color:inherit;opacity:.92}
+.noche .liga,.fuerte .liga{color:inherit}
+.st{position:absolute;z-index:0;pointer-events:none;font-style:normal;line-height:1;color:var(--oro);animation:titila 2.6s infinite alternate}
+.lluvia{position:fixed;inset:0;z-index:50;pointer-events:none;overflow:hidden}
+.lluvia i{position:absolute;top:-60px;font-style:normal;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(115vh) rotate(260deg);opacity:.2}}
+.sube>*{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.sube.ver>*{opacity:1;transform:none}
+.sube.ver>*:nth-child(2){transition-delay:.08s}.sube.ver>*:nth-child(3){transition-delay:.16s}.sube.ver>*:nth-child(n+4){transition-delay:.24s}
+.hero{padding:34px 0 50px}
+.hero h1 em{text-shadow:0 0 26px color-mix(in srgb,var(--claro) 60%,transparent)}
+.board{border:8px solid #fff}
+@media(prefers-reduced-motion:reduce){.sube>*{opacity:1;transform:none}.st{animation:none}}
+.banda h2{font-family:Poppins,system-ui,sans-serif;font-size:34px;line-height:1.08;margin-bottom:16px;text-align:center}
 .poema{font-family:Poppins,system-ui,sans-serif;font-size:24px;line-height:1.42;text-align:center}
 .poema p{margin-bottom:20px}
 .poema em{color:var(--acento)}
@@ -128,7 +151,7 @@ img{display:block;max-width:100%}
 .ritual li b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
 .ritual li span{font-family:Poppins,system-ui,sans-serif;font-size:22px;line-height:1.25}
 .ritual li small{display:block;font-size:15px;color:var(--suave);margin-top:4px}
-.sec p.t{font-size:17px;text-align:center;margin-bottom:18px}
+.banda p.t{font-size:17px;text-align:center;margin-bottom:18px}
 .carta{background:#fff;padding:30px 24px 26px;box-shadow:0 14px 40px rgba(33,27,23,.14);transform:rotate(-.6deg);font-family:Poppins,system-ui,sans-serif;font-size:20px;line-height:1.5}
 .carta p{margin-bottom:16px}
 .carta .de{display:flex;align-items:center;gap:12px;font-family:Poppins,sans-serif;font-size:15px;font-weight:700;margin-bottom:20px}
@@ -149,7 +172,7 @@ img{display:block;max-width:100%}
 .detalles span{display:block;font-size:19px;font-weight:700;line-height:1.25}
 .detalles small{display:block;font-size:15px;color:var(--suave);margin-top:3px}
 .detalles button{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
-.selfie{margin-top:40px;text-align:center}
+.selfie .sub::before{content:"✦";display:block;font-size:20px;line-height:1;margin-bottom:12px}
 .selfie p{margin-bottom:14px}
 .selfie .boton{cursor:pointer}
 @media(min-width:800px){
@@ -262,7 +285,27 @@ function arquetipo() {
   if (S.lugar >= 0) p[LUGAR[S.lugar][3]] += 1;
   return Object.keys(p).sort((a, b) => p[b] - p[a])[0];
 }
-function pintaAcento() { document.documentElement.style.setProperty("--acento", ARQ[arquetipo()].acento); }
+function pintaAcento() { const a = ARQ[arquetipo()], r = document.documentElement.style; r.setProperty("--acento", a.acento); r.setProperty("--claro", a.claro); }
+/* estrellitas que titilan dentro de una banda de noche */
+function estrellas(el, n) {
+  if (!el) return;
+  for (let k = 0; k < n; k++) {
+    const e = document.createElement("i"); e.className = "st"; e.textContent = k % 5 ? "✦" : "★";
+    e.style.cssText = "left:calc(50% + " + ((Math.random() - .5) * 100).toFixed(1) + "vw);top:" + (Math.random() * 100).toFixed(1) + "%;font-size:" + (8 + Math.random() * 16).toFixed(0) + "px;animation-delay:" + (Math.random() * 3).toFixed(2) + "s";
+    el.appendChild(e);
+  }
+}
+/* lluvia de estrellas, una sola vez, al ver el resultado */
+function lluvia() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("div"); c.className = "lluvia";
+  for (let k = 0; k < 36; k++) {
+    const e = document.createElement("i"); e.textContent = ["⭐", "✨", "💫", "🌟"][k % 4];
+    e.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "vw;font-size:" + (18 + Math.random() * 26).toFixed(0) + "px;animation-duration:" + (1.8 + Math.random() * 1.6).toFixed(2) + "s;animation-delay:" + (Math.random() * .9).toFixed(2) + "s";
+    c.appendChild(e);
+  }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 4600);
+}
 
 function registra(extra) {
   try {
@@ -420,13 +463,14 @@ document.getElementById("atras").onclick = () => va(i - 1);
 
 function portada() {
   app.appendChild($(
-    '<section class="portada">' +
+    '<section class="portada banda noche">' +
     '<div class="abanico"><img alt="" src="' + FOTO("viajes", 3, true) + '"><img alt="" src="' + FOTO("cuerpo", 4, true) + '"><img alt="" src="' + FOTO("familia", 2, true) + '"></div>' +
     "<h1>Tu 2027 no se desea. <em>Se decide.</em> ✨</h1>" +
     '<p class="versos">Sin recortar revistas.<br>Sin escribir de más.<br>Sin dejarlo para enero.</p>' +
     '<button type="button" class="boton" id="empieza">Hacer mi vision board 🤩</button>' +
     '<p class="mini">20 toques, 2 minutos. Sales con tu board para el celular y la compu, tu manifiesto y tu ritual. Gratis.</p>' +
     "</section>"));
+  estrellas(app.querySelector(".noche"), 34);
   document.getElementById("empieza").onclick = () => va(0);
 }
 
@@ -565,7 +609,8 @@ function arma() {
   i = pasos().length; pintaAcento(); limpia();
   document.getElementById("tope").hidden = true;
   const v = ["Juntando tus fotos.", "Juntando tus palabras.", "Juntando tu 2027."];
-  app.innerHTML = '<section class="armando"><p class="emo">✨</p>' + v.map((t, k) => '<p style="animation-delay:' + (k * 0.7) + 's">' + t + "</p>").join("") + "</section>";
+  app.innerHTML = '<section class="armando banda noche"><p class="emo">✨</p>' + v.map((t, k) => '<p style="animation-delay:' + (k * 0.7) + 's">' + t + "</p>").join("") + "</section>";
+  estrellas(app.querySelector(".noche"), 40);
   window.scrollTo(0, 0);
   registra({ terminado: true });
   Promise.all([dibuja("celular").catch(() => null), new Promise((r) => setTimeout(r, 2500))]).then(([c]) => resultado(c));
@@ -573,7 +618,7 @@ function arma() {
 
 /* CARTA de Reset: fecha de arranque y precio están escritos aquí */
 function carta(conCuerpo) {
-  return '<div class="sec"><div class="carta">' +
+  return '<div class="banda tinte sube"><div class="carta">' +
     '<p class="de"><img alt="" src="/assets/bren-avatar.webp">Una carta de Bren, nutrióloga y entrenadora</p>' +
     "<p>Hermana" + (S.nombre ? " " + esc(S.nombre) : "") + ":</p>" +
     "<p>Ya hiciste lo difícil: decidir qué quieres." + (conCuerpo ? " Y pusiste tu cuerpo en tu board. Eso me encantó." : "") + "</p>" +
@@ -594,29 +639,29 @@ async function resultado(c0) {
   const conCuerpo = S.areas.includes("cuerpo") || S.cuidarme, s3 = slots().slice(0, 3);
   app.innerHTML =
     '<section class="res">' +
-    '<div class="brillo"><span class="cara">🤩</span><i>✨</i><i>⭐</i><i>💫</i><i>✨</i></div>' +
+    '<div class="banda noche hero"><div class="brillo"><span class="cara">🤩</span><i>✨</i><i>⭐</i><i>💫</i><i>✨</i></div>' +
     "<h1>" + (n ? esc(n) + ", tu" : "Tu") + " 2027 <em>brilla.</em></h1>" +
     '<p class="kicker">' + esc((CIERRE[S.cierre] || CIERRE.pausa)[1]) + "</p>" +
-    '<div class="arq"><img alt="" src="/assets/vision/arq-' + k + '.jpg"><div><b>Eres ' + arq.nombre + " " + arq.e + "</b><p>" + arq.texto + "</p></div></div>" +
+    '<div class="arq"><img alt="" src="/assets/vision/arq-' + k + '.jpg"><div><b>Eres ' + arq.nombre + " " + arq.e + "</b><p>" + arq.texto + "</p></div></div></div>" +
 
-    '<p class="sub">Tu palabra, hecha con tus fotos 📲</p><p class="mini" style="text-align:center;margin:4px 0 16px">Este es para tu celular. Llévalo contigo.</p>' +
+    '<div class="banda"><p class="sub">Tu palabra, hecha con tus fotos 📲</p><p class="mini" style="text-align:center;margin:4px 0 16px">Este es para tu celular. Llévalo contigo.</p>' +
     '<img class="board" id="board" alt="Tu vision board 2027">' +
     '<div class="fondos"><span>Fondo:</span>' + ESTILOS.map(([e, t]) => '<button type="button" data-e="' + e + '"><i></i>' + t + "</button>").join("") + "</div>" +
     '<div class="acciones"><button type="button" class="boton acento" id="g-cel">Guardar para mi celular 📲</button></div>' +
-    '<p class="aviso" id="aviso"></p>' +
-    (S.wa === "si" ? '<div class="selfie"><p class="sub">¿Lo quieres todavía más tuyo? 🤳</p><p>Súbete una selfie y te ponemos a ti en tus fotos. Tarda unos 20 segundos.</p>' +
+    '<p class="aviso" id="aviso"></p></div>' +
+    (S.wa === "si" ? '<div class="banda fuerte selfie"><p class="sub">¿Lo quieres todavía más tuyo? 🤳</p><p>Súbete una selfie y te ponemos a ti en tus fotos. Tarda unos 20 segundos.</p>' +
       '<label class="boton linea">Subir mi selfie 🤳<input type="file" accept="image/*" id="f-selfie" hidden></label>' +
       '<p class="mini">Solo una foto tuya, de frente y con buena luz. No la guardamos: se usa para hacer tus fotos y se borra.</p><p class="aviso" id="aviso-s"></p></div>' : "") +
 
-    '<div class="sec"><h2>Fíjate en los detalles 👀</h2><p class="t">Nada está ahí de adorno. Cada foto la pusiste tú, para acordarte de algo.</p><ul class="detalles" id="detalles"></ul></div>' +
+    '<div class="banda sube"><h2>Fíjate en los detalles 👀</h2><p class="t">Nada está ahí de adorno. Cada foto la pusiste tú, para acordarte de algo.</p><ul class="detalles" id="detalles"></ul></div>' +
 
-    '<div class="sec"><h2>Y este es para tu compu 💻</h2><p class="t">Más grande, con todas tus fotos a la vista.</p><img class="ancho" id="board-compu" alt="Tu vision board para la compu">' +
+    '<div class="banda tinte sube"><h2>Y este es para tu compu 💻</h2><p class="t">Más grande, con todas tus fotos a la vista.</p><img class="ancho" id="board-compu" alt="Tu vision board para la compu">' +
     '<div class="acciones"><button type="button" class="boton linea" id="g-compu">Guardar para mi compu 💻</button></div><p class="aviso" id="aviso2"></p></div>' +
 
-    '<div class="sec"><h2>Así se vería en tu cuarto 🖼️</h2><p class="t">Imprímelo si se te antoja. Pero llévalo contigo en tu teléfono: ahí lo ves diario.</p><img class="ancho" id="cuarto" alt="Tu vision board en un cuarto">' +
+    '<div class="banda sube"><h2>Así se vería en tu cuarto 🖼️</h2><p class="t">Imprímelo si se te antoja. Pero llévalo contigo en tu teléfono: ahí lo ves diario.</p><img class="ancho" id="cuarto" alt="Tu vision board en un cuarto">' +
     '<a class="liga" id="a-amiga" target="_blank" rel="noopener" style="text-align:center">Retar a una amiga a hacer el suyo 👯‍♀️</a></div>' +
 
-    '<div class="sec"><div class="abanico chico">' + s3.map((s) => '<img alt="" src="' + FOTO(s.a, s.n, true) + '">').join("") + "</div>" +
+    '<div class="banda noche sube"><div class="abanico chico">' + s3.map((s) => '<img alt="" src="' + FOTO(s.a, s.n, true) + '">').join("") + "</div>" +
     "<h2>Tu manifiesto ✍️</h2><div class=\"poema\">" +
     "<p>" + S.sentir.map((w) => "Me elijo <em>" + esc(w) + ".</em>").join("<br>") + "</p>" +
     "<p>Suelto " + esc(SOLTAR[S.soltar] || "la culpa") + ".<br>Suelto empezar de cero cada lunes.<br>Suelto lo que ya no soy.</p>" +
@@ -625,7 +670,7 @@ async function resultado(c0) {
     '<p class="grande">' + esc(S.palabra) + ".</p>" +
     "<p><em>" + arq.cierre + "</em> " + arq.e + "</p></div></div>" +
 
-    '<div class="sec"><h2>Tu ritual 🕯️</h2><p class="t">Hermana, un board que solo se mira no mueve nada. Lo que mueve es lo que haces cada semana.</p><ul class="ritual">' +
+    '<div class="banda sube"><h2>Tu ritual 🕯️</h2><p class="t">Hermana, un board que solo se mira no mueve nada. Lo que mueve es lo que haces cada semana.</p><ul class="ritual">' +
     S.areas.map((a) => "<li><i>" + AREAS[a].e + "</i><div><b>" + esc(AREAS[a].corto) + " · hoy vas en " + (S.termo[a] ?? 4) + " de 10</b><span>" + esc(AREAS[a].acciones[S.accion[a] || 0][0]) + "</span></div></li>").join("") +
     (S.cuidarme ? "<li><i>💪</i><div><b>Cuerpo</b><span>Mover mi cuerpo 4 días a la semana</span></div></li>" : "") +
     "<li><i>☀️</i><div><b>Cada mañana</b><span>Mira tu board. Lee tu palabra. Haz una sola cosa de la lista.</span><small>Ponlo de fondo de pantalla para verlo sin buscarlo.</small></div></li>" +
@@ -633,9 +678,12 @@ async function resultado(c0) {
 
     carta(conCuerpo) +
 
-    '<div class="sec"><h2>¿Ya lo guardaste? 🤩</h2><p class="t">Que no se quede en esta página. Ponlo donde lo veas diario.</p><div class="acciones"><button type="button" class="boton acento" id="g-cel2">Guardar para mi celular 📲</button></div></div>' +
+    '<div class="banda fuerte sube"><h2>¿Ya lo guardaste? 🤩</h2><p class="t">Que no se quede en esta página. Ponlo donde lo veas diario.</p><div class="acciones"><button type="button" class="boton acento" id="g-cel2">Guardar para mi celular 📲</button></div></div>' +
     "</section>";
   window.scrollTo(0, 0);
+  document.querySelectorAll(".res .noche").forEach((e) => estrellas(e, 26)); lluvia();
+  const ojo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("ver"); ojo.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".sube").forEach((e) => ojo.observe(e));
 
   const img = document.getElementById("board"), aviso = document.getElementById("aviso");
   const pone = async (id, c, q) => { const el = document.getElementById(id), u = URL.createObjectURL(await aBlob(c, q || 0.88)); if (el.src) URL.revokeObjectURL(el.src); el.src = u; };
@@ -668,7 +716,7 @@ async function resultado(c0) {
   const fs = document.getElementById("f-selfie");
   if (fs) fs.onchange = async () => {
     const av = document.getElementById("aviso-s"), arch = fs.files && fs.files[0]; if (!arch) return;
-    const quien = slots().filter((s) => s.cambia).slice(0, 3);
+    const quien = slots().filter((s) => s.cambia);
     av.textContent = "Poniéndote en tu 2027… ✨ No cierres esta página.";
     try {
       const u = URL.createObjectURL(arch), im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });

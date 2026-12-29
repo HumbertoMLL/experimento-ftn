@@ -21,7 +21,7 @@
    ============================================================ */
 
 const MODELO = "gemini-3.1-flash-image";
-const POR_SESION = 6;
+const POR_SESION = 10;
 
 const BASE =
   "This is a real photo of a woman. Create a new realistic candid photo of this exact same woman: keep her face, age, skin tone, hair, glasses if she wears them, and body shape exactly as they are. Do not make her thinner, younger or more glamorous. She is fully and casually dressed. Natural phone-camera look, warm light, vertical photo, no text or logos. Scene: ";
