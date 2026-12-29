@@ -136,6 +136,19 @@ img{display:block;max-width:100%}
 .carta strong{color:var(--acento)}
 .carta .firma{font-family:Caveat,cursive;font-size:44px;line-height:1;color:var(--acento);margin:4px 0 18px}
 .carta .pd{font-size:17px;color:var(--suave);margin:18px 0 0}
+.fondos{display:flex;justify-content:center;align-items:center;gap:18px;margin:18px 0 4px;font-size:16px;font-weight:700}
+.fondos button{display:flex;align-items:center;gap:7px;font-weight:700;padding:6px 0}
+.fondos button i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--linea)}
+.fondos button.si{color:var(--acento);text-decoration:underline;text-underline-offset:5px}
+.fondos button.si i{box-shadow:0 0 0 3px var(--acento)}
+.ancho{width:100%;box-shadow:0 14px 40px rgba(33,27,23,.24);background:#e6dccf}
+#board-compu{aspect-ratio:16/9}#cuarto{aspect-ratio:4/5;object-fit:cover}
+.detalles li{list-style:none;display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.detalles img{width:84px;height:106px;object-fit:cover}
+.detalles b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
+.detalles span{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.detalles small{display:block;font-size:15px;color:var(--suave);margin-top:3px}
+.detalles button{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
 @media(min-width:800px){
   .caja{max-width:640px}
   .fotos{grid-template-columns:repeat(4,1fr)}
@@ -227,10 +240,10 @@ const FRENO = {
 };
 const SOLTAR = { culpa: "la culpa", comparar: "compararme", final: "dejarme al final", dirán: "el miedo al qué dirán", prisa: "la prisa" };
 const PALABRAS = ["Constancia", "Calma", "Valentía", "Disfrutar", "Abundancia", "Fuerza", "Libertad", "Amor", "Enfoque", "Soltar", "Florecer", "Confianza"];
-const ESTILOS = [["recortes", "Recortes"], ["minimal", "Minimal"], ["locochon", "Locochón"]];
+const ESTILOS = [["crema", "Crema"], ["noche", "Noche"], ["color", "Color"]];
 
 /* ---------- estado ---------- */
-const S = { nombre: "", cierre: "", sentir: [], musica: "", manana: -1, sabado: "", lugar: -1, areas: [], foto: {}, accion: {}, termo: {}, freno: "", soltar: "", palabra: "", cuidarme: null, estilo: "recortes", wa: "" };
+const S = { nombre: "", cierre: "", sentir: [], musica: "", manana: -1, sabado: "", lugar: -1, areas: [], foto: {}, accion: {}, termo: {}, freno: "", soltar: "", palabra: "", cuidarme: null, estilo: "crema", wa: "" };
 const sesion = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12)).toLowerCase();
 let i = -1; // -1 = portada
 const app = document.getElementById("app");
@@ -440,182 +453,106 @@ function pideWhats() {
 
 /* ---------- lo que va en el board ---------- */
 function slots() {
-  const s = S.areas.map((a) => ({ a, n: S.foto[a] || 1, t: AREAS[a].deseos[(S.foto[a] || 1) - 1] }));
-  if (S.cuidarme) s.splice(1, 0, { a: "cuerpo", n: S.foto.cuerpo || 4, t: AREAS.cuerpo.deseos[(S.foto.cuerpo || 4) - 1] });
+  const paso = (a) => "Tu paso: " + AREAS[a].acciones[S.accion[a] || 0][0].toLowerCase() + ".";
+  const s = S.areas.map((a) => ({ a, n: S.foto[a] || 1, t: AREAS[a].deseos[(S.foto[a] || 1) - 1], por: AREAS[a].por, nota: paso(a), cambia: "area" }));
+  if (S.cuidarme) s.splice(1, 0, { a: "cuerpo", n: S.foto.cuerpo || 4, t: AREAS.cuerpo.deseos[(S.foto.cuerpo || 4) - 1], por: "Por mi cuerpo", nota: "Tu paso: moverte 4 días a la semana.", cambia: "area" });
   const extra = [];
-  if (S.manana >= 0) extra.push({ a: MANANA[S.manana][0], n: MANANA[S.manana][1], t: "" });
-  if (S.lugar >= 0) extra.push({ a: LUGAR[S.lugar][0], n: LUGAR[S.lugar][1], t: "" });
-  ["viajes-1", "casa-4", "calma-1", "familia-3"].forEach((x) => { const [a, n] = x.split("-"); extra.push({ a, n: +n, t: "" }); });
+  if (S.manana >= 0) extra.push({ a: MANANA[S.manana][0], n: MANANA[S.manana][1], t: MANANA[S.manana][2], por: "Tu mañana ideal", nota: "Para que te acuerdes de cómo quieres despertar." });
+  if (S.lugar >= 0) extra.push({ a: LUGAR[S.lugar][0], n: LUGAR[S.lugar][1], t: LUGAR[S.lugar][2], por: "Donde respiras mejor", nota: "Para que vuelvas ahí cuando el año se ponga pesado." });
+  [["viajes", 1, "Salir de la rutina"], ["casa", 4, "Recibir a los tuyos"], ["calma", 1, "Un rato para ti"], ["familia", 3, "Celebrar más"]].forEach(([a, n, t]) => extra.push({ a, n, t, por: "Un extra", nota: "Para que no se te olvide disfrutar el camino." }));
   for (const e of extra) { if (s.length >= 6) break; if (!s.some((x) => x.a === e.a && x.n === e.n)) s.push(e); }
   return s.slice(0, 6);
 }
 const freno = () => (FRENO[S.freno] || FRENO.cansancio)[1];
 
-/* ---------- el board en canvas ---------- */
+/* ---------- el board en canvas: la palabra del año hecha con sus fotos ---------- */
 const cache = {};
 const carga = (src) => cache[src] || (cache[src] = new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }));
-const F = (peso, px, cursiva) => (cursiva ? "italic " : "") + peso + " " + Math.round(px) + "px Poppins, system-ui, sans-serif";
-const J = (peso, px) => peso + " " + Math.round(px) + 'px Poppins, system-ui, sans-serif';
-const C = (px) => "700 " + Math.round(px) + "px Caveat, cursive";
-const EM = (px) => Math.round(px) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-const RAD = Math.PI / 180;
-const INK = "#211B17";
+const P = (peso, px, cursiva) => (cursiva ? "italic " : "") + peso + " " + Math.round(px) + "px Poppins, system-ui, sans-serif";
+const TEMA = (e, arq) => e === "noche" ? { bg: "#14110F", ink: "#F6EFE6", ac: arq.claro, velo: .2 } : e === "color" ? { bg: arq.acento, ink: "#fff", ac: "#FFE45C", velo: .17 } : { bg: "#F6EFE6", ink: "#211B17", ac: arq.acento, velo: .13 };
+/* dónde queda el marco vacío en /assets/vision/cuarto.jpg: x, y, ancho, alto */
+const MARCO = [385, 272, 425, 790];
 
 function renglones(x, texto, ancho) {
   const out = []; let r = "";
   texto.split(" ").forEach((w) => { const t = r ? r + " " + w : w; if (x.measureText(t).width > ancho && r) { out.push(r); r = w; } else r = t; });
   if (r) out.push(r); return out;
 }
-function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 function cubre(x, im, a, b, w, h) { const k = Math.max(w / im.width, h / im.height), iw = im.width * k, ih = im.height * k; x.drawImage(im, a + (w - iw) / 2, b + (h - ih) / 2, iw, ih); }
-function sombra(x, c, dy, blur) { x.shadowColor = c; x.shadowOffsetX = 0; x.shadowOffsetY = dy; x.shadowBlur = blur; }
-function sinSombra(x) { x.shadowColor = "transparent"; x.shadowBlur = 0; x.shadowOffsetY = 0; x.shadowOffsetX = 0; }
-function emoji(x, e, cx, cy, px, giro) { x.save(); x.translate(cx, cy); x.rotate((giro || 0) * RAD); x.font = EM(px); x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#000"; x.fillText(e, 0, 0); x.restore(); }
-function destello(x, cx, cy, r, color) { x.save(); x.translate(cx, cy); x.fillStyle = color; x.beginPath(); for (let k = 0; k < 8; k++) { const d = k % 2 ? r * .28 : r, a = k * 45 * RAD; x.lineTo(Math.sin(a) * d, -Math.cos(a) * d); } x.closePath(); x.fill(); x.restore(); }
-function cabe(x, texto, fuente, max, ancho, min) { let px = max; x.font = fuente(px); while (x.measureText(texto).width > ancho && px > (min || 40)) { px -= 3; x.font = fuente(px); } return px; }
+function recorta(x, im, a, b, w, h) { x.save(); x.beginPath(); x.rect(a, b, w, h); x.clip(); cubre(x, im, a, b, w, h); x.restore(); }
 
-/* --- foto según el estilo --- */
-function foto(x, est, im, r, pie, k, E, u) {
-  const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-  if (est === "minimal") {
-    x.save(); x.beginPath(); x.rect(r.x, r.y, r.w, r.h); x.clip(); cubre(x, im, r.x, r.y, r.w, r.h);
-    if (pie) {
-      const px = Math.max(26, Math.min(34, r.w / 11)) * u; x.font = J(800, px);
-      const rs = renglones(x, pie, r.w - 36 * u), alto = rs.length * px * 1.2 + 34 * u;
-      const g = x.createLinearGradient(0, r.y + r.h - alto - 70 * u, 0, r.y + r.h); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.72)");
-      x.fillStyle = g; x.fillRect(r.x, r.y + r.h - alto - 70 * u, r.w, alto + 70 * u);
-      x.fillStyle = "#fff"; x.textAlign = "left"; x.textBaseline = "alphabetic";
-      rs.forEach((t, j) => x.fillText(t, r.x + 18 * u, r.y + r.h - 20 * u - (rs.length - 1 - j) * px * 1.2));
-    }
-    x.restore(); return;
-  }
-  if (est === "recortes") {
-    const w = r.w * .9, h = r.h * .9, m = 14 * u, giro = [-3.5, 3, -3, 2, 3.5, -2.5][k];
-    x.save(); x.translate(cx, cy); x.rotate(giro * RAD);
-    sombra(x, "rgba(0,0,0,.38)", 12 * u, 30 * u); x.fillStyle = "#fff"; x.fillRect(-w / 2 - m, -h / 2 - m, w + m * 2, h + m * 2); sinSombra(x);
-    x.save(); x.beginPath(); x.rect(-w / 2, -h / 2, w, h); x.clip(); cubre(x, im, -w / 2, -h / 2, w, h); x.restore();
-    x.save(); x.translate((k % 2 ? 1 : -1) * w * .18, -h / 2 - m); x.rotate((k % 2 ? 5 : -6) * RAD); x.fillStyle = "rgba(243,226,172,.86)"; x.fillRect(-70 * u, -22 * u, 140 * u, 44 * u); x.restore();
-    if (pie) {
-      const px = 44 * u; x.font = C(px); const rs = renglones(x, pie, w - 20 * u), ancho = Math.max(...rs.map((t) => x.measureText(t).width)) + 36 * u, alto = rs.length * px * .98 + 22 * u;
-      x.save(); x.translate(-w / 2 - 10 * u, h / 2 - alto + 26 * u); x.rotate(-2 * RAD);
-      sombra(x, "rgba(0,0,0,.3)", 5 * u, 12 * u); x.fillStyle = "#FFFDF2"; x.fillRect(0, 0, ancho, alto); sinSombra(x);
-      x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic"; rs.forEach((t, j) => x.fillText(t, 18 * u, px * .86 + j * px * .98 + 6 * u));
-      x.restore();
-    }
-    x.restore(); return;
-  }
-  /* locochón */
-  const w = r.w * .93, h = r.h * .93, giro = [-2, 2, -2, 1.5, -1.5, 2][k], rad = 34 * u;
-  x.save(); x.translate(cx, cy); x.rotate(giro * RAD);
-  x.fillStyle = INK; rr(x, -w / 2 + 10 * u, -h / 2 + 12 * u, w, h, rad); x.fill();
-  x.save(); rr(x, -w / 2, -h / 2, w, h, rad); x.clip(); cubre(x, im, -w / 2, -h / 2, w, h); x.restore();
-  x.lineWidth = 9 * u; x.strokeStyle = "#fff"; rr(x, -w / 2, -h / 2, w, h, rad); x.stroke();
-  if (pie) {
-    const px = 30 * u; x.font = J(800, px); const rs = renglones(x, pie, w - 60 * u), ancho = Math.max(...rs.map((t) => x.measureText(t).width)) + 44 * u, alto = rs.length * px * 1.18 + 24 * u;
-    const a = -w / 2 + 16 * u, b = h / 2 - alto + 14 * u;
-    x.fillStyle = INK; rr(x, a + 5 * u, b + 6 * u, ancho, alto, 22 * u); x.fill();
-    x.fillStyle = "#FFE45C"; rr(x, a, b, ancho, alto, 22 * u); x.fill();
-    x.fillStyle = INK; x.textAlign = "left"; x.textBaseline = "alphabetic"; rs.forEach((t, j) => x.fillText(t, a + 22 * u, b + px * 1.02 + j * px * 1.18 + 6 * u));
-  }
-  x.restore();
+/* parte la palabra en renglones parejos: DISFRUTAR → DIS / FRU / TAR */
+function parte(palabra, L) {
+  const ws = palabra.toUpperCase().trim().split(/\s+/);
+  if (ws.length > 1) return ws.map((w) => [...w]);
+  const ch = [...ws[0]], n = ch.length, out = []; L = Math.min(L, n); let i = 0;
+  for (let r = 0; r < L; r++) { const m = Math.floor(n / L) + (r < n % L ? 1 : 0); out.push(ch.slice(i, i + m)); i += m; }
+  return out;
 }
 
-/* --- palabra del año en letras recortadas --- */
-function letras(x, palabra, cx, cy, ancho, pxMax, ac, izq) {
-  const ch = [...palabra.toUpperCase()], n = ch.length;
-  const px = Math.min(pxMax, ancho / (n * .8)), bw = px * .72, gap = px * .08, total = n * bw + (n - 1) * gap, x0 = izq ? cx : cx - total / 2;
-  const P = [[INK, "#fff"], [ac, "#fff"], ["#FFFDF2", INK], ["#F2C94C", INK], ["#E9D8C2", INK]];
-  ch.forEach((c, k) => {
-    if (c === " ") return;
-    x.save(); x.translate(x0 + k * (bw + gap) + bw / 2, cy + (k % 2 ? px * .05 : -px * .05)); x.rotate([-5, 4, -2, 6, -4, 3][k % 6] * RAD);
-    sombra(x, "rgba(0,0,0,.3)", px * .05, px * .12); x.fillStyle = P[k % 5][0]; x.fillRect(-bw / 2, -px * .55, bw, px * 1.1); sinSombra(x);
-    x.fillStyle = P[k % 5][1]; x.font = [F(700, px * .84), J(800, px * .78), F(700, px * .84, true)][k % 3]; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(c, 0, px * .04);
-    x.restore();
+/* dibuja los renglones dentro de la caja B; cada grupo de letras es la ventana de una foto */
+function palabraFotos(x, lineas, ims, B) {
+  const W = x.canvas.width, H = x.canvas.height, L = lineas.length, CAP = .7, GAP = .17, nf = ims.length;
+  x.font = P(800, 100);
+  const an = lineas.map((l) => l.map((c) => x.measureText(c).width));
+  const maxW = Math.max(...an.map((a) => a.reduce((t, v) => t + v, 0)));
+  const px = Math.min(B.w / maxW * 100, B.h / (L * CAP + (L - 1) * GAP));
+  const cap = px * CAP, gap = px * GAP, y0 = B.y + (B.h - (L * cap + (L - 1) * gap)) / 2;
+  const off = document.createElement("canvas"); off.width = W; off.height = H; const o = off.getContext("2d");
+  let f = 0;
+  lineas.forEach((l, r) => {
+    const w = an[r].map((v) => v * px / 100), tot = w.reduce((t, v) => t + v, 0), m = l.length;
+    const esp = m > 1 ? Math.min((B.w - tot) / (m - 1), px * .12) : 0;
+    let cx = B.x + (B.w - tot - esp * (m - 1)) / 2; const pos = w.map((v) => { const q = cx; cx += v + esp; return q; });
+    const base = y0 + r * (cap + gap) + cap, cuantas = Math.max(1, Math.min(m, Math.floor(nf / L) + (r < nf % L ? 1 : 0)));
+    let i = 0;
+    for (let g = 0; g < cuantas; g++) {
+      const mg = Math.floor(m / cuantas) + (g < m % cuantas ? 1 : 0), a = pos[i], b = pos[i + mg - 1] + w[i + mg - 1];
+      o.globalCompositeOperation = "source-over"; o.clearRect(0, 0, W, H); o.font = P(800, px); o.textBaseline = "alphabetic"; o.textAlign = "left"; o.fillStyle = "#000";
+      for (let j = i; j < i + mg; j++) o.fillText(l[j], pos[j], base);
+      o.globalCompositeOperation = "source-in"; cubre(o, ims[f % nf], a, base - cap * 1.32, b - a, cap * 1.38);
+      o.globalCompositeOperation = "source-atop"; o.fillStyle = "rgba(20,12,6,.1)"; o.fillRect(a, base - cap * 1.4, b - a, cap * 1.5);
+      x.save(); x.shadowColor = "rgba(20,12,6,.34)"; x.shadowBlur = px * .07; x.shadowOffsetY = px * .025; x.drawImage(off, 0, 0); x.restore(); f++; i += mg;
+    }
   });
 }
 
-async function dibuja(tipo, estilo) {
-  const est = estilo || S.estilo, arq = ARQ[arquetipo()];
-  const movil = tipo === "celular", W = movil ? 1080 : 2560, H = movil ? 1920 : 1440, u = movil ? 1 : 1.35;
+async function dibuja(tipo) {
+  const arq = ARQ[arquetipo()], T = TEMA(S.estilo, arq), movil = tipo === "celular", W = movil ? 1080 : 2560, H = movil ? 1920 : 1440;
   const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
-  await Promise.all([document.fonts.load(F(700, 80, true)), document.fonts.load(F(700, 80)), document.fonts.load(F(500, 80)), document.fonts.load(J(800, 40)), document.fonts.load(J(500, 40)), document.fonts.load(C(40))]).catch(() => {});
+  await Promise.all([document.fonts.load(P(800, 80)), document.fonts.load(P(600, 40)), document.fonts.load(P(500, 40)), document.fonts.load(P(700, 40, true))]).catch(() => {});
   const sl = slots(), ims = await Promise.all(sl.map((s) => carga(FOTO(s.a, s.n))));
-  const E = est === "locochon" ? { ink: "#fff", ac: "#FFE45C" } : { ink: INK, ac: arq.acento };
-  const elijo = S.sentir.map((w) => "Me elijo " + w + "."), palabra = S.palabra || "Constancia";
-  const titulo = S.nombre ? S.nombre.toUpperCase() + "  ·  2 0 2 7" : "MI  2 0 2 7";
+  const palabra = S.palabra || "Constancia", n = [...palabra.replace(/\s/g, "")].length;
+  const titulo = (S.nombre ? S.nombre.toUpperCase() : "MI AÑO") + "  ·  2027", elijo = S.sentir.map((w) => "Me elijo " + w + ".").join(" ");
 
-  /* fondo */
-  if (est === "minimal") { x.fillStyle = "#F6EFE6"; x.fillRect(0, 0, W, H); }
-  if (est === "recortes") { cubre(x, await carga("/assets/vision/papel-" + (movil ? "v" : "h") + ".jpg"), 0, 0, W, H); x.fillStyle = "rgba(250,244,234,.42)"; x.fillRect(0, 0, W, H); }
-  if (est === "locochon") {
-    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, arq.g[0]); g.addColorStop(1, arq.g[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    x.fillStyle = "rgba(255,255,255,.14)"; [[.1, .36, .22], [.92, .5, .2], [.5, .98, .3]].forEach(([a, b, r]) => { x.beginPath(); x.arc(W * a, H * b, W * r, 0, 7); x.fill(); });
-    [[.08, .03, 26], [.93, .02, 34], [.97, .73, 30], [.03, .735, 24]].forEach(([a, b, r]) => destello(x, W * a, H * b, r * u, "rgba(255,255,255,.9)"));
-  }
+  /* fondo: sus mismas fotos, apenas visibles */
+  x.fillStyle = T.bg; x.fillRect(0, 0, W, H);
+  const cols = movil ? 2 : 3, filas = movil ? 3 : 2, cw = W / cols, ch = H / filas;
+  x.globalAlpha = T.velo; ims.forEach((im, k) => { const q = (k + 3) % 6; recorta(x, im, (q % cols) * cw, Math.floor(q / cols) * ch, cw, ch); }); x.globalAlpha = 1;
 
-  /* geometría */
-  let R, cab, pal, sen, txt;
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
   if (movil) {
-    const M = 44, G = 14, AN = W - M * 2, w3 = (AN - G * 2) / 3;
-    R = [{ x: M, y: 56, w: 590, h: 560 }, { x: M + 590 + G, y: 56, w: AN - 590 - G, h: 560 }, { x: M, y: 944, w: w3, h: 470 }, { x: M + w3 + G, y: 944, w: w3, h: 470 }, { x: M + (w3 + G) * 2, y: 944, w: w3, h: 470 }, { x: M, y: 1428, w: 470, h: 436 }];
-    cab = { x: W / 2, y: 690, c: true }; pal = { x: W / 2, y: 800, w: AN - 30, max: 168, c: true }; sen = { x: W / 2, y: 908 }; txt = { x: M + 470 + 34, y: 1456, w: AN - 470 - 34, fin: 1858 };
+    x.fillStyle = T.ink; x.font = P(600, 38); x.fillText(titulo, W / 2, 468);
+    palabraFotos(x, parte(palabra, n <= 3 ? 1 : n <= 6 ? 2 : n <= 12 ? 3 : 4), ims, { x: 96, y: 540, w: 888, h: 900 });
+    x.fillStyle = T.ink; x.font = P(500, 35); let y = 1548; renglones(x, elijo, 860).forEach((t) => { x.fillText(t, W / 2, y); y += 50; });
+    x.fillStyle = T.ac; x.font = P(700, 35, true); x.fillText(arq.cierre, W / 2, y + 22);
   } else {
-    const gx = 1000, gy = 90, G = 20, gw = (W - 90 - gx - G * 2) / 3, gh = (H - 180 - G) / 2;
-    R = sl.map((s, k) => ({ x: gx + (k % 3) * (gw + G), y: gy + Math.floor(k / 3) * (gh + G), w: gw, h: gh }));
-    cab = { x: 90, y: 200, c: false }; pal = { x: 90, y: 360, w: 800, max: 200, c: false }; sen = null; txt = { x: 90, y: 560, w: 800, fin: H - 96 };
-  }
-
-  sl.forEach((s, k) => foto(x, est, ims[k], R[k], s.t, k, E, u));
-
-  /* encabezado, palabra y sentires */
-  x.textBaseline = "alphabetic"; x.textAlign = cab.c ? "center" : "left";
-  if (est === "minimal") {
-    x.fillStyle = E.ink; x.font = J(800, 32 * u); x.fillText(titulo, cab.x, cab.y);
-    const px = cabe(x, palabra, (p) => F(700, p, true), pal.max, pal.w); x.fillStyle = E.ac; x.font = F(700, px, true); x.fillText(palabra, pal.x - (pal.c ? 0 : 6), pal.y + px * .3);
-    if (sen) { x.fillStyle = E.ink; x.font = F(500, 38); x.textAlign = "center"; x.fillText(S.sentir.join("  ·  "), sen.x, sen.y); }
-  }
-  if (est === "recortes") {
-    x.fillStyle = E.ink; x.font = C(58 * u); x.fillText(S.nombre ? "El 2027 de " + S.nombre : "Mi 2027", cab.x, cab.y + 4);
-    letras(x, palabra, pal.x, pal.y + (movil ? 6 : 0), pal.w, pal.max * .82, E.ac, !pal.c);
-    if (sen) { x.fillStyle = E.ink; x.font = C(50); x.textAlign = "center"; x.fillText(S.sentir.join("  ·  "), sen.x, sen.y + 12); }
-  }
-  if (est === "locochon") {
-    x.fillStyle = "#fff"; x.font = J(800, 34 * u); x.fillText("✨ " + titulo + " ✨", cab.x, cab.y - 6);
-    const P = palabra.toUpperCase(), px = cabe(x, P, (p) => J(800, p), pal.max * .86, pal.w);
-    x.save(); x.translate(pal.c ? pal.x : pal.x + x.measureText(P).width / 2, pal.y); x.rotate(-3 * RAD); x.textAlign = "center"; x.textBaseline = "middle"; x.font = J(800, px);
-    x.fillStyle = INK; x.fillText(P, 8 * u, 9 * u); x.fillStyle = "#fff"; x.fillText(P, 0, 0); x.restore(); x.textBaseline = "alphabetic";
-    if (sen) { x.fillStyle = "#fff"; x.font = J(700, 36); x.textAlign = "center"; x.fillText(S.sentir.join("  ·  "), sen.x, sen.y + 4); }
-    if (movil) { emoji(x, "🤩", 968, 672, 104, 12); emoji(x, "💖", 104, 676, 82, -12); emoji(x, "⭐", 1012, 1424, 62, 10); }
-    else { emoji(x, "🤩", 820, 190, 130, 12); emoji(x, "💖", 800, 1240, 110, -10); emoji(x, "⭐", 905, 520, 80, 10); }
-  }
-
-  /* bloque de frases */
-  x.textAlign = "left"; x.textBaseline = "alphabetic"; let y = txt.y;
-  if (est === "minimal") {
-    y += 44 * u; x.fillStyle = E.ink;
-    elijo.forEach((t) => { const px = cabe(x, t, (p) => F(700, p, true), 50 * u, txt.w, 28); x.font = F(700, px, true); x.fillText(t, txt.x, y); y += 66 * u; });
-    y += 8 * u; x.fillStyle = E.ac; x.fillRect(txt.x, y - 34 * u, 70 * u, 4 * u); y += 22 * u;
-    x.fillStyle = E.ink; x.font = J(500, 31 * u); renglones(x, freno(), txt.w).forEach((t) => { x.fillText(t, txt.x, y); y += 42 * u; });
-    x.fillStyle = E.ac; x.font = F(500, 33 * u, true); const rc = renglones(x, arq.cierre, txt.w); rc.forEach((t, j) => x.fillText(t, txt.x, txt.fin - (rc.length - 1 - j) * 42 * u));
-  }
-  if (est === "recortes") {
-    y += 10 * u;
-    elijo.forEach((t, k) => {
-      const T = t.toUpperCase(), px = cabe(x, T, (p) => J(800, p), 36 * u, txt.w - 44 * u, 22), an = x.measureText(T).width + 40 * u, al = px * 1.7;
-      x.save(); x.translate(txt.x, y); x.rotate([-1.5, 1, -1][k % 3] * RAD); sombra(x, "rgba(0,0,0,.3)", 5 * u, 10 * u); x.fillStyle = INK; x.fillRect(0, 0, an, al); sinSombra(x);
-      x.fillStyle = "#fff"; x.font = J(800, px); x.textBaseline = "middle"; x.fillText(T, 20 * u, al / 2 + 1); x.restore(); y += al + 16 * u;
+    x.fillStyle = T.ink; x.font = P(600, 44); x.fillText(titulo, W / 2, 150);
+    palabraFotos(x, parte(palabra, n <= 10 ? 1 : 2), ims, { x: 200, y: 215, w: 2160, h: 540 });
+    const fw = 330, g = 36, fy = 810;
+    sl.forEach((s, k) => {
+      const fx = 200 + k * (fw + g); recorta(x, ims[k], fx, fy, fw, fw);
+      x.fillStyle = T.ink; x.font = P(600, 26); renglones(x, s.t, fw).slice(0, 2).forEach((t, j) => x.fillText(t, fx + fw / 2, fy + fw + 44 + j * 34));
     });
-    x.textBaseline = "alphabetic"; y += 46 * u; x.fillStyle = INK; x.font = C(46 * u); renglones(x, freno(), txt.w).forEach((t) => { x.fillText(t, txt.x, y); y += 46 * u; });
-    x.font = F(700, 31 * u, true); const rc = renglones(x, arq.cierre, txt.w - 20 * u);
-    rc.forEach((t, j) => { const yy = txt.fin - (rc.length - 1 - j) * 44 * u; x.fillStyle = "#F2C94C"; x.fillRect(txt.x - 8 * u, yy - 30 * u, x.measureText(t).width + 16 * u, 40 * u); x.fillStyle = INK; x.fillText(t, txt.x, yy); });
-  }
-  if (est === "locochon") {
-    y += 44 * u; x.fillStyle = "#fff";
-    elijo.forEach((t) => { const T = "⭐ " + t, px = cabe(x, T, (p) => J(800, p), 44 * u, txt.w, 26); x.font = J(800, px); x.fillStyle = INK; x.fillText(T, txt.x + 3 * u, y + 4 * u); x.fillStyle = "#fff"; x.fillText(T, txt.x, y); y += 64 * u; });
-    y += 14 * u; x.font = J(700, 30 * u); renglones(x, freno(), txt.w).forEach((t) => { x.fillText(t, txt.x, y); y += 42 * u; });
-    x.fillStyle = "#FFE45C"; x.font = J(800, 30 * u); const rc = renglones(x, arq.cierre, txt.w); rc.forEach((t, j) => { const yy = txt.fin - (rc.length - 1 - j) * 40 * u; x.fillStyle = INK; x.fillText(t, txt.x + 3 * u, yy + 3 * u); x.fillStyle = "#FFE45C"; x.fillText(t, txt.x, yy); });
+    x.fillStyle = T.ink; x.font = P(500, 36); x.fillText(elijo, W / 2, 1302);
+    x.fillStyle = T.ac; x.font = P(700, 36, true); x.fillText(arq.cierre, W / 2, 1356);
   }
   return c;
+}
+async function enCuarto(c) {
+  const f = await carga("/assets/vision/cuarto.jpg"), k = document.createElement("canvas"); k.width = f.width; k.height = f.height;
+  const x = k.getContext("2d"), [a, b, w, h] = MARCO; x.drawImage(f, 0, 0); recorta(x, c, a, b, w, h);
+  x.fillStyle = "rgba(70,45,20,.07)"; x.fillRect(a, b, w, h); return k;
 }
 const aBlob = (c, q) => new Promise((ok) => c.toBlob(ok, "image/jpeg", q || 0.92));
 
@@ -658,13 +595,19 @@ async function resultado(c0) {
     '<p class="kicker">' + esc((CIERRE[S.cierre] || CIERRE.pausa)[1]) + "</p>" +
     '<div class="arq"><img alt="" src="/assets/vision/arq-' + k + '.jpg"><div><b>Eres ' + arq.nombre + " " + arq.e + "</b><p>" + arq.texto + "</p></div></div>" +
 
-    '<p class="sub">Elige el estilo de tu board 🎨</p><p class="mini" style="text-align:center;margin-top:0">Toca uno. Es tuyo, tú lo diseñas.</p>' +
-    '<div class="estilos">' + ESTILOS.map(([e, t]) => '<button type="button" data-e="' + e + '"><img alt="">' + t + "</button>").join("") + "</div>" +
+    '<p class="sub">Tu palabra, hecha con tus fotos 📲</p><p class="mini" style="text-align:center;margin:4px 0 16px">Este es para tu celular. Llévalo contigo.</p>' +
     '<img class="board" id="board" alt="Tu vision board 2027">' +
-    '<p class="mini" style="text-align:center">¿No te late una foto? Tócala y cambia:</p><div class="cambia" id="cambia"></div>' +
-    '<div class="acciones"><button type="button" class="boton acento" id="g-cel">Guardar para mi celular 📲</button><button type="button" class="boton linea" id="g-compu">Guardar para mi compu 💻</button></div>' +
+    '<div class="fondos"><span>Fondo:</span>' + ESTILOS.map(([e, t]) => '<button type="button" data-e="' + e + '"><i></i>' + t + "</button>").join("") + "</div>" +
+    '<div class="acciones"><button type="button" class="boton acento" id="g-cel">Guardar para mi celular 📲</button></div>' +
     '<p class="aviso" id="aviso"></p>' +
-    '<a class="liga" id="a-amiga" target="_blank" rel="noopener" style="text-align:center">Retar a una amiga a hacer el suyo 👯‍♀️</a>' +
+
+    '<div class="sec"><h2>Fíjate en los detalles 👀</h2><p class="t">Nada está ahí de adorno. Cada foto la pusiste tú, para acordarte de algo.</p><ul class="detalles" id="detalles"></ul></div>' +
+
+    '<div class="sec"><h2>Y este es para tu compu 💻</h2><p class="t">Más grande, con todas tus fotos a la vista.</p><img class="ancho" id="board-compu" alt="Tu vision board para la compu">' +
+    '<div class="acciones"><button type="button" class="boton linea" id="g-compu">Guardar para mi compu 💻</button></div><p class="aviso" id="aviso2"></p></div>' +
+
+    '<div class="sec"><h2>Así se vería en tu cuarto 🖼️</h2><p class="t">Imprímelo si se te antoja. Pero llévalo contigo en tu teléfono: ahí lo ves diario.</p><img class="ancho" id="cuarto" alt="Tu vision board en un cuarto">' +
+    '<a class="liga" id="a-amiga" target="_blank" rel="noopener" style="text-align:center">Retar a una amiga a hacer el suyo 👯‍♀️</a></div>' +
 
     '<div class="sec"><div class="abanico chico">' + s3.map((s) => '<img alt="" src="' + FOTO(s.a, s.n, true) + '">').join("") + "</div>" +
     "<h2>Tu manifiesto ✍️</h2><div class=\"poema\">" +
@@ -688,52 +631,49 @@ async function resultado(c0) {
   window.scrollTo(0, 0);
 
   const img = document.getElementById("board"), aviso = document.getElementById("aviso");
-  const urls = {};
-  const pintaEstilos = async (primero) => {
-    for (const [e] of ESTILOS) {
-      const c = (e === S.estilo && primero) || await dibuja("celular", e), b = await aBlob(c, 0.85);
-      if (urls[e]) URL.revokeObjectURL(urls[e]); urls[e] = URL.createObjectURL(b);
-      document.querySelector('.estilos button[data-e="' + e + '"] img').src = urls[e];
-      if (e === S.estilo) img.src = urls[e];
-    }
+  const pone = async (id, c, q) => { const el = document.getElementById(id), u = URL.createObjectURL(await aBlob(c, q || 0.88)); if (el.src) URL.revokeObjectURL(el.src); el.src = u; };
+  let turno = 0;
+  const refresca = async (c) => {
+    const t = ++turno; c = c || await dibuja("celular"); if (t !== turno) return;
+    await pone("board", c);
+    enCuarto(c).then((k) => t === turno && pone("cuarto", k, 0.86)).catch(() => {});
+    const d = await dibuja("compu"); if (t === turno) pone("board-compu", d, 0.84);
   };
-  const marca = () => document.querySelectorAll(".estilos button").forEach((b) => b.classList.toggle("si", b.dataset.e === S.estilo));
-  document.querySelectorAll(".estilos button").forEach((b) => { b.onclick = () => { S.estilo = b.dataset.e; marca(); if (urls[S.estilo]) img.src = urls[S.estilo]; registra(); }; });
-  marca(); pintaEstilos(c0);
+  const marca = () => document.querySelectorAll(".fondos button").forEach((b) => b.classList.toggle("si", b.dataset.e === S.estilo));
+  document.querySelectorAll(".fondos button").forEach((b) => {
+    b.querySelector("i").style.background = TEMA(b.dataset.e, arq).bg;
+    b.onclick = () => { S.estilo = b.dataset.e; marca(); refresca(); registra(); };
+  });
+  marca(); refresca(c0);
 
-  const cambia = document.getElementById("cambia");
-  const pintaCambia = () => {
-    cambia.innerHTML = "";
+  const det = document.getElementById("detalles");
+  const pintaDetalles = () => {
+    det.innerHTML = "";
     slots().forEach((s) => {
-      const t = $('<button type="button"><img alt="Cambiar foto" src="' + FOTO(s.a, s.n, true) + '"></button>');
-      t.onclick = () => {
-        const sig = (s.n % 4) + 1;
-        if (S.areas.includes(s.a) || (S.cuidarme && s.a === "cuerpo")) S.foto[s.a] = sig;
-        else if (S.manana >= 0 && MANANA[S.manana][0] === s.a && MANANA[S.manana][1] === s.n) S.manana = (S.manana + 1) % 4;
-        else if (S.lugar >= 0 && LUGAR[S.lugar][0] === s.a && LUGAR[S.lugar][1] === s.n) S.lugar = (S.lugar + 1) % 4;
-        pintaCambia(); pintaEstilos();
-      };
-      cambia.appendChild(t);
+      const li = $('<li><img alt="" src="' + FOTO(s.a, s.n, true) + '"><div><b>' + esc(s.por) + "</b><span>" + esc(s.t) + "</span><small>" + esc(s.nota) + "</small>" + (s.cambia ? '<button type="button">Cambiar foto</button>' : "") + "</div></li>");
+      const b = li.querySelector("button");
+      if (b) b.onclick = () => { S.foto[s.a] = (s.n % 4) + 1; pintaDetalles(); refresca(); registra(); };
+      det.appendChild(li);
     });
   };
-  pintaCambia();
+  pintaDetalles();
 
-  const guarda = async (tipo) => {
-    aviso.textContent = "Preparando tu imagen…";
+  const guarda = async (tipo, av) => {
+    av.textContent = "Preparando tu imagen…";
     const b = await aBlob(await dibuja(tipo));
     const nombre = "mi-2027-" + tipo + ".jpg", f = new File([b], nombre, { type: "image/jpeg" });
     registra({ descargo: tipo });
     const tactil = matchMedia("(pointer:coarse)").matches;
     if (tactil && navigator.canShare && navigator.canShare({ files: [f] })) {
-      try { await navigator.share({ files: [f] }); aviso.textContent = "¡Listo! Guárdala en tus fotos o mándatela por WhatsApp."; return; }
-      catch (e) { if (e && e.name === "AbortError") { aviso.textContent = ""; return; } }
+      try { await navigator.share({ files: [f] }); av.textContent = "¡Listo! Guárdala en tus fotos o mándatela por WhatsApp."; return; }
+      catch (e) { if (e && e.name === "AbortError") { av.textContent = ""; return; } }
     }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
-    aviso.textContent = tactil ? "Si no se descargó, mantén presionada la imagen de arriba y elige «Guardar»." : "¡Listo! Búscala en tus descargas.";
+    av.textContent = tactil ? "Si no se descargó, mantén presionada la imagen de arriba y elige «Guardar»." : "¡Listo! Búscala en tus descargas.";
   };
-  document.getElementById("g-cel").onclick = () => guarda("celular");
-  document.getElementById("g-compu").onclick = () => guarda("compu");
-  document.getElementById("g-cel2").onclick = () => { document.getElementById("board").scrollIntoView({ block: "center" }); guarda("celular"); };
+  document.getElementById("g-cel").onclick = () => guarda("celular", aviso);
+  document.getElementById("g-compu").onclick = () => guarda("compu", document.getElementById("aviso2"));
+  document.getElementById("g-cel2").onclick = () => { img.scrollIntoView({ block: "center" }); guarda("celular", aviso); };
 
   const am = document.getElementById("a-amiga");
   am.href = "https://wa.me/?text=" + encodeURIComponent("Acabo de hacer mi vision board 2027 en 2 minutos 🤩 Me salió " + arq.nombre + " y mi palabra del año es " + S.palabra + ". Haz el tuyo y me cuentas qué te salió: " + location.origin + "/vision-board");
