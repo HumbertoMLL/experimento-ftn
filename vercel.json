@@ -182,6 +182,9 @@
     }
   ],
   "functions": {
+    "api/retrato.js": {
+      "maxDuration": 60
+    },
     "api/cartas.js": {
       "maxDuration": 300,
       "includeFiles": "cartas-2027/ejemplo.json"

@@ -149,6 +149,9 @@ img{display:block;max-width:100%}
 .detalles span{display:block;font-size:19px;font-weight:700;line-height:1.25}
 .detalles small{display:block;font-size:15px;color:var(--suave);margin-top:3px}
 .detalles button{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+.selfie{margin-top:40px;text-align:center}
+.selfie p{margin-bottom:14px}
+.selfie .boton{cursor:pointer}
 @media(min-width:800px){
   .caja{max-width:640px}
   .fotos{grid-template-columns:repeat(4,1fr)}
@@ -181,6 +184,7 @@ img{display:block;max-width:100%}
    La carta de Reset trae fecha y precio escritos a mano: búscala
    como CARTA para actualizarla.
    ============================================================ */
+const SRC = (s, chica) => (s.cambia && S.yo[s.a]) || FOTO(s.a, s.n, chica);
 const FOTO = (a, n, chica) => "/assets/vision/" + a + "-" + n + (chica ? "-s" : "") + ".jpg";
 
 /* deseos: lo que dice cada foto (en orden 1-4). acciones: [como botón, en primera persona] */
@@ -243,7 +247,7 @@ const PALABRAS = ["Constancia", "Calma", "Valentía", "Disfrutar", "Abundancia",
 const ESTILOS = [["crema", "Crema"], ["noche", "Noche"], ["color", "Color"]];
 
 /* ---------- estado ---------- */
-const S = { nombre: "", cierre: "", sentir: [], musica: "", manana: -1, sabado: "", lugar: -1, areas: [], foto: {}, accion: {}, termo: {}, freno: "", soltar: "", palabra: "", cuidarme: null, estilo: "crema", wa: "" };
+const S = { nombre: "", cierre: "", sentir: [], musica: "", manana: -1, sabado: "", lugar: -1, areas: [], foto: {}, accion: {}, termo: {}, freno: "", soltar: "", palabra: "", cuidarme: null, estilo: "crema", wa: "", yo: {} };
 const sesion = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12)).toLowerCase();
 let i = -1; // -1 = portada
 const app = document.getElementById("app");
@@ -432,7 +436,7 @@ function pideWhats() {
   i = pasos().length; limpia(); window.scrollTo(0, 0);
   document.getElementById("avance").style.width = "100%"; document.getElementById("cuenta").textContent = "";
   const el = $('<section class="paso"><p class="emo">📲</p><p class="etapa">Último paso</p><h2>¡Listo' + (S.nombre ? ", " + esc(S.nombre) : "") + '! Tu board ya está. ¿A qué WhatsApp te escribo?</h2>' +
-    '<p class="mini" style="margin-top:0">Para mandarte recordatorios y tips para que sí lo cumplas.</p>' +
+    '<p class="mini" style="margin-top:0">Para mandarte recordatorios y tips para que sí lo cumplas. Con tu número también puedes subir una selfie y salir tú en tu board. 🤳</p>' +
     '<input class="campo" type="tel" inputmode="tel" autocomplete="tel" placeholder="55 1234 5678" maxlength="20" aria-label="Tu WhatsApp, con lada">' +
     '<p class="error" hidden>Revisa tu número: van al menos 10 dígitos.</p>' +
     '<button type="button" class="boton acento">Ver mi board 🤩</button>' +
@@ -521,7 +525,7 @@ async function dibuja(tipo) {
   const arq = ARQ[arquetipo()], T = TEMA(S.estilo, arq), movil = tipo === "celular", W = movil ? 1080 : 2560, H = movil ? 1920 : 1440;
   const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
   await Promise.all([document.fonts.load(P(800, 80)), document.fonts.load(P(600, 40)), document.fonts.load(P(500, 40)), document.fonts.load(P(700, 40, true))]).catch(() => {});
-  const sl = slots(), ims = await Promise.all(sl.map((s) => carga(FOTO(s.a, s.n))));
+  const sl = slots(), ims = await Promise.all(sl.map((s) => carga(SRC(s))));
   const palabra = S.palabra || "Constancia", n = [...palabra.replace(/\s/g, "")].length;
   const titulo = (S.nombre ? S.nombre.toUpperCase() : "MI AÑO") + "  ·  2027", elijo = S.sentir.map((w) => "Me elijo " + w + ".").join(" ");
 
@@ -600,6 +604,9 @@ async function resultado(c0) {
     '<div class="fondos"><span>Fondo:</span>' + ESTILOS.map(([e, t]) => '<button type="button" data-e="' + e + '"><i></i>' + t + "</button>").join("") + "</div>" +
     '<div class="acciones"><button type="button" class="boton acento" id="g-cel">Guardar para mi celular 📲</button></div>' +
     '<p class="aviso" id="aviso"></p>' +
+    (S.wa === "si" ? '<div class="selfie"><p class="sub">¿Lo quieres todavía más tuyo? 🤳</p><p>Súbete una selfie y te ponemos a ti en tus fotos. Tarda unos 20 segundos.</p>' +
+      '<label class="boton linea">Subir mi selfie 🤳<input type="file" accept="image/*" id="f-selfie" hidden></label>' +
+      '<p class="mini">Solo una foto tuya, de frente y con buena luz. No la guardamos: se usa para hacer tus fotos y se borra.</p><p class="aviso" id="aviso-s"></p></div>' : "") +
 
     '<div class="sec"><h2>Fíjate en los detalles 👀</h2><p class="t">Nada está ahí de adorno. Cada foto la pusiste tú, para acordarte de algo.</p><ul class="detalles" id="detalles"></ul></div>' +
 
@@ -650,13 +657,33 @@ async function resultado(c0) {
   const pintaDetalles = () => {
     det.innerHTML = "";
     slots().forEach((s) => {
-      const li = $('<li><img alt="" src="' + FOTO(s.a, s.n, true) + '"><div><b>' + esc(s.por) + "</b><span>" + esc(s.t) + "</span><small>" + esc(s.nota) + "</small>" + (s.cambia ? '<button type="button">Cambiar foto</button>' : "") + "</div></li>");
+      const li = $('<li><img alt="" src="' + SRC(s, true) + '"><div><b>' + esc(s.por) + "</b><span>" + esc(s.t) + "</span><small>" + esc(s.nota) + "</small>" + (s.cambia && !S.yo[s.a] ? '<button type="button">Cambiar foto</button>' : "") + "</div></li>");
       const b = li.querySelector("button");
       if (b) b.onclick = () => { S.foto[s.a] = (s.n % 4) + 1; pintaDetalles(); refresca(); registra(); };
       det.appendChild(li);
     });
   };
   pintaDetalles();
+
+  const fs = document.getElementById("f-selfie");
+  if (fs) fs.onchange = async () => {
+    const av = document.getElementById("aviso-s"), arch = fs.files && fs.files[0]; if (!arch) return;
+    const quien = slots().filter((s) => s.cambia).slice(0, 3);
+    av.textContent = "Poniéndote en tu 2027… ✨ No cierres esta página.";
+    try {
+      const u = URL.createObjectURL(arch), im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+      const k = Math.min(1, 768 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      const selfie = c.toDataURL("image/jpeg", 0.85).split(",")[1];
+      const res = await Promise.all(quien.map((s) => fetch("/api/retrato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sesion, area: s.a, n: s.n, selfie }) })
+        .then((r) => r.json()).then(async (j) => { if (!j.ok) return j.error || "error"; S.yo[s.a] = URL.createObjectURL(await (await fetch("data:" + j.tipo + ";base64," + j.imagen)).blob()); return "ok"; }).catch(() => "error")));
+      const bien = res.filter((r) => r === "ok").length;
+      if (!bien) { av.textContent = res.includes("limite") ? "Ya usaste tus intentos de selfie en este board." : res.includes("tope") ? "Hoy ya se llenó el cupo de selfies. Vuelve mañana y lo intentas." : "No se pudo con esa foto. Prueba con otra, de frente y con buena luz."; fs.value = ""; return; }
+      pintaDetalles(); await refresca(); av.textContent = "¡Lista! Ya sales tú en tu board 🤩 ¿No te convenció? Sube otra foto.";
+      img.scrollIntoView({ block: "center", behavior: "smooth" });
+    } catch (e) { av.textContent = "No pude leer esa foto. Prueba con otra."; }
+    fs.value = "";
+  };
 
   const guarda = async (tipo, av) => {
     av.textContent = "Preparando tu imagen…";
