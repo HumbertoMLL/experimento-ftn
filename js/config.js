@@ -466,6 +466,8 @@ window.FTN_CONFIG = {
   /* Pruebas de diseño de la landing 4: test que se palomea y carta de Bren. src: hormonas-test-meta, hormonas-carta-meta… */
   retos["hormonas-test"] = landing("Reto Reset 2027 · Hormonas test", "hormonas-test-");
   retos["hormonas-carta"] = landing("Reto Reset 2027 · Hormonas carta", "hormonas-carta-");
+  /* Quiz de inflamación (/quiz-inflamacion): 13 preguntas y al final los mismos planes. src: quiz-inflamacion-meta, quiz-inflamacion-influencer… */
+  retos["quiz-inflamacion"] = landing("Reto Reset 2027 · Quiz inflamación", "quiz-inflamacion-");
 })(window.FTN_CONFIG.retos);
 
 /* --- ENTRENOS DE EBOOK (/entreno-gluteologia, /entreno-abdominologia, /entreno-upperologia)

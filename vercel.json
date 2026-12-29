@@ -33,7 +33,7 @@
       "permanent": false
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/meta",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas|quiz-inflamacion)/meta",
       "destination": "/:landing",
       "permanent": false
     },
@@ -118,7 +118,7 @@
       "destination": "/hormonas"
     },
     {
-      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
+      "source": "/:landing(reset|reset-hormonas|reset-35|hormonas|quiz-inflamacion)/:canal(influencer|instagram|email|mail|whatsapp|customersuccess|tiktok)",
       "destination": "/:landing"
     },
     {
