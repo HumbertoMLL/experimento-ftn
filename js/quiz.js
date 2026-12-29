@@ -177,37 +177,26 @@
 
   var PERFIL = {
     descanso: { t: "Tu inflamación apunta a tu <span>estrés y tu descanso</span>",
-      dx: "Marcaste {h} de {hMax} señales de estrés y mal descanso. Cuando duermes mal o andas a mil, tu panza lo resiente.",
+      dx: "Cuando duermes mal o andas a mil, tu panza lo resiente.",
       p: "Esto fue lo que más pesó: tu sueño, tu estrés y tus antojos.", clave: [1],
       cita: ["Fue un reset mental y emocional enorme para mí.", "Alumna del Reto Reset"] },
     digestion: { t: "Tu inflamación apunta a <span>tu digestión</span>",
-      dx: "Marcaste {d} de {dMax} señales de digestión: cómo comes, cuánta agua tomas y hábitos que te meten aire.",
+      dx: "Pesa cómo comes, cuánta agua tomas y lo que te mete aire.",
       p: "Esto fue lo que más pesó: cómo comes, cuánta agua tomas y un par de hábitos que te meten aire.", clave: [2],
       cita: ["No había podido desinflamar y menos en un corto tiempo.", "Alumna del Reto Reset"] },
     ambas: { t: "Tu inflamación viene de dos lados: <span>estrés y digestión</span>",
-      dx: "Marcaste {h} de {hMax} señales de estrés y mal descanso, y {d} de {dMax} de digestión. Van casi parejas.",
+      dx: "Marcaste señales de los dos lados, casi parejas.",
       p: "Marcaste señales de los dos lados casi por igual. Esto fue lo que más pesó:", clave: [1, 2],
       cita: ["Mi digestión cambió por completo y empecé a dormir increíblemente bien.", "Alumna de FTN"] }
   };
-  var PROBADO = [
-    ["menos", "Ya probaste comer menos. Aquí no se trata de comer menos. Se trata del orden."],
-    ["quitar", "Ya probaste quitarte cosas. En Reset entiendes qué te cae mal, sin quitarte media lista del súper."],
-    ["tes", "Ya probaste tés y detox. Aquí vas por etapas: hormonas, digestión y recomposición."],
-    ["ejercicio", "Ya lo intentaste sola. Aquí no empiezas sola."],
-    ["nada", "Qué bueno que empiezas aquí: no tienes que adivinar por dónde."]
-  ];
   var FRENO = {
-    tiempo: ["30 minutos. A la hora que puedas.", "Los menús son sencillos y los entrenos son de 30 minutos, en casa o en el gym. Está pensado para tu vida como está hoy, no para cuando tengas menos pendientes."],
-    inicio: ["No tienes que adivinar.", "Reset ya trae el orden: semana 1 hormonas, semana 2 digestión, semanas 3 y 4 recomposición. Abres la app de FTN y haces lo de hoy."],
-    dejo: ["Empezar nunca fue tu problema. Seguir sola, sí.", "Son 4 semanas, una etapa a la vez, y cada fin de semana nos vemos en vivo. Si fallas un día, sigues al otro."],
-    hambre: ["Comes delicioso, sin pasar hambre.", "Primero te enseñamos a comer suficiente. El déficit llega hasta la semana 3, con proteína en cada comida."],
-    todo: ["No es otra dieta. Es el orden.", "No todo abdomen inflamado es grasa, y no todo se arregla con otra dieta. Por eso Reset va por etapas: primero hormonas, luego digestión y al final recomposición."]
+    tiempo: ["30 minutos. A la hora que puedas.", "Entrenos de 30 minutos y menús sencillos."],
+    inicio: ["No tienes que adivinar.", "Abres la app y haces lo de hoy."],
+    dejo: ["Empezar nunca fue el problema.", "Aquí vas una etapa a la vez. Si fallas un día, sigues al otro."],
+    hambre: ["Comes rico, sin pasar hambre.", "Primero aprendes a comer suficiente."],
+    todo: ["No es otra dieta. Es el orden.", "Va por etapas: hormonas, digestión y recomposición."]
   };
-  var FUTURO = { pantalon: "el pantalón te cierra sin pelear", energia: "despiertas con energía",
-    noche: "llegas a la noche sin la panza inflamada", agusto: "te sientes a gusto con tu cuerpo" };
   var META = { desinflamar: "dejar de inflamarte", energia: "tener más energía", grasa: "bajar grasa", dormir: "dormir mejor" };
-  var LUGAR = { casa: "Elegiste casa: tus entrenos son de 30 minutos, sin salir.", gym: "Elegiste gym: tus rutinas son de 30 minutos.",
-    dos: "Tienes rutinas para casa y para gym, y cambias cuando quieras.", nunca: "Nunca has entrenado: las primeras dos semanas son simples y poco demandantes." };
 
   /* ---------- El test ---------- */
   var test = $("#test"), paso = $(".q-paso"), portada = $(".q-portada"), avance = $(".q-avance");
@@ -368,29 +357,31 @@
 
   /* Tips del plan de 7 días. zona → lista de candidatos; `si` decide cuál le toca. */
   var TIPS = /*TIPS*/{
-    papel:   { e: "📝", t: "Vacía tu cabeza en papel", como: "Antes de dormir, 5 minutos: escribe todo lo que traes pendiente para mañana. Con pluma, sin orden.", porque: "En un estudio, escribir 5 minutos los pendientes ayudó a dormirse más rápido que escribir lo ya hecho.", fuente: "Scullin, 2018", url: "https://pubmed.ncbi.nlm.nih.gov/29058942/" },
-    respira: { e: "🌬️", t: "5 minutos de respiración lenta", como: "Una vez al día: inhala 4 segundos por la nariz y exhala 6 por la boca. Pon un cronómetro y ya.", porque: "Los ejercicios de respiración se asocian con menos estrés, según un análisis de 12 estudios con 785 adultos.", fuente: "Fincham, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/36624160/" },
-    cafe:    { e: "☕", t: "Tu último café, antes de las 2", como: "Café, té negro o refresco de cola: el último antes de las 2 de la tarde. Después, agua o té sin cafeína.", porque: "En un estudio, una dosis alta de cafeína 6 horas antes de acostarse redujo el tiempo de sueño.", fuente: "Drake, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/24235903/" },
-    horario: { e: "🌙", t: "Acuéstate 30 minutos antes", como: "Esta semana, a la cama 30 minutos antes y a la misma hora los 7 días. El celular se queda lejos.", porque: "Los expertos en sueño coinciden: dormir y despertar a horas parecidas es importante para tu salud.", fuente: "National Sleep Foundation, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37684151/" },
-    orden:   { e: "🥗", t: "Primero la verdura y la proteína", como: "En cada comida, empieza por la verdura y la proteína. El arroz, la tortilla o el pan, al final.", porque: "En estudios, comer primero verduras y proteína y al final los carbohidratos moderó la subida de azúcar.", fuente: "Shaheen, 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39559800/" },
-    aire:    { e: "💨", t: "7 días sin tragar aire", como: "Una semana sin chicle, sin popote y sin bebidas con gas. Es de lo más fácil de probar.", porque: "Mascar chicle, usar popote o comer con prisa puede hacerte tragar más aire, y las bebidas con gas suman.", fuente: "Colegio Americano de Gastroenterología", url: "https://gi.org/topics/belching-bloating-and-flatulence/" },
-    despacio:{ e: "🍽️", t: "Come sentada y sin prisa", como: "Una comida al día, sentada y sin pantalla. Suelta el cubierto entre bocados y que te dure 20 minutos.", porque: "Comer con prisa puede hacerte tragar más aire. Y comer más despacio se asocia con comer un poco menos.", fuente: "Robinson, 2014", url: "https://pubmed.ncbi.nlm.nih.gov/24847856/" },
-    fibra:   { e: "🥝", t: "Fibra y agua, poquito a poquito", como: "Suma una porción de fruta o verdura al día (2 kiwis funcionan muy bien) y un vaso de agua con cada comida.", porque: "En un estudio con 79 personas con estreñimiento, comer 2 kiwis verdes al día ayudó a mejorarlo. Súbele poco a poco: al inicio la fibra puede dar más gas.", fuente: "Chey, 2021", url: "https://pubmed.ncbi.nlm.nih.gov/34074830/" },
-    frijoles:{ e: "🫘", t: "Remoja tus frijoles", como: "Déjalos en agua toda la noche, tira esa agua y cuécelos en agua nueva.", porque: "Remojar los frijoles y tirar esa agua reduce parte de los azúcares que producen gas.", fuente: "Queiroz, 2002", url: "https://pubmed.ncbi.nlm.nih.gov/12489819/" },
-    camina:  { e: "🚶‍♀️", t: "Camina 10 minutos después de comer", como: "Después de tu comida más pesada, 10 minutos caminando. Sin ropa deportiva, a tu paso.", porque: "En un estudio con 94 personas con hinchazón, caminar 10 a 15 minutos después de comer mejoró sus síntomas.", fuente: "Hosseini-Asl, 2021", url: "https://pubmed.ncbi.nlm.nih.gov/33868611/" }
+    papel:   { e: "📝", t: "Vacía tu cabeza en papel", como: "Antes de dormir, escribe 5 minutos tus pendientes de mañana.", porque: "En un estudio, quienes lo hicieron se durmieron más rápido.", fuente: "Scullin, 2018", url: "https://pubmed.ncbi.nlm.nih.gov/29058942/" },
+    respira: { e: "🌬️", t: "5 minutos de respiración lenta", como: "Una vez al día: inhala 4 segundos y exhala 6.", porque: "Respirar así se asocia con menos estrés, según 12 estudios.", fuente: "Fincham, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/36624160/" },
+    cafe:    { e: "☕", t: "Tu último café, antes de las 2", como: "Café, té negro o refresco de cola: el último antes de las 2 de la tarde.", porque: "En un estudio, la cafeína 6 horas antes de dormir redujo el sueño.", fuente: "Drake, 2013", url: "https://pubmed.ncbi.nlm.nih.gov/24235903/" },
+    horario: { e: "🌙", t: "Acuéstate 30 minutos antes", como: "A la cama 30 minutos antes y a la misma hora los 7 días.", porque: "Dormir a horas parecidas es importante para tu salud, dicen los expertos en sueño.", fuente: "National Sleep Foundation, 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37684151/" },
+    orden:   { e: "🥗", t: "Primero la verdura y la proteína", como: "La tortilla, el arroz o el pan, al final.", porque: "En estudios, comer en ese orden moderó la subida de azúcar.", fuente: "Shaheen, 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39559800/" },
+    aire:    { e: "💨", t: "7 días sin tragar aire", como: "Una semana sin chicle, sin popote y sin bebidas con gas.", porque: "El chicle y el popote pueden hacerte tragar más aire, y el gas suma.", fuente: "Colegio Americano de Gastroenterología", url: "https://gi.org/topics/belching-bloating-and-flatulence/" },
+    despacio:{ e: "🍽️", t: "Come sentada y sin prisa", como: "Una comida al día sin pantalla, y que te dure 20 minutos.", porque: "Comer con prisa puede hacerte tragar más aire.", fuente: "Colegio Americano de Gastroenterología", url: "https://gi.org/topics/belching-bloating-and-flatulence/" },
+    fibra:   { e: "🥝", t: "2 kiwis y más agua", como: "Dos kiwis al día y un vaso de agua con cada comida.", porque: "En un estudio, 2 kiwis al día ayudaron con el estreñimiento.", fuente: "Chey, 2021", url: "https://pubmed.ncbi.nlm.nih.gov/34074830/" },
+    frijoles:{ e: "🫘", t: "Remoja tus frijoles", como: "Toda la noche. Tira esa agua y cuécelos en agua nueva.", porque: "Remojarlos quita parte de los azúcares que dan gas.", fuente: "Queiroz, 2002", url: "https://pubmed.ncbi.nlm.nih.gov/12489819/" },
+    camina:  { e: "🚶‍♀️", t: "Camina 10 minutos después de comer", como: "Después de tu comida más pesada, a tu paso.", porque: "En un estudio, caminar después de comer mejoró la hinchazón.", fuente: "Hosseini-Asl, 2021", url: "https://pubmed.ncbi.nlm.nih.gov/33868611/" }
   }/*FIN*/;
-  function plan7(z) {
-    var hs = habitos(), out = [];
-    function pon(k) { if (TIPS[k] && out.indexOf(TIPS[k]) === -1) out.push(TIPS[k]); }
-    if (R.estres === "casi" || R.estres === "siempre") pon("papel"); else if (R.estres === "algunos") pon("respira");
-    if (R.sueno === "madrugada" || R.sueno === "cansada") pon("cafe"); else if (R.sueno === "poco") pon("horario");
-    if (R.antojos === "diario" || R.antojos === "aveces") pon("orden");
-    if (hs.indexOf("chicle") !== -1 || hs.indexOf("popote") !== -1 || hs.indexOf("gas") !== -1) pon("aire");
-    else if (R.comes === "rapido") pon("despacio");
-    if (R.bano && R.bano !== "diario" || hs.indexOf("agua") !== -1) pon("fibra");
-    if (hs.indexOf("frijoles") !== -1 && out.length < 5) pon("frijoles");
-    pon("camina");
-    return out.slice(0, 5);
+  /* Solo 3 pasos: primero los del lado que más pesó, y siempre uno de la panza */
+  function plan7(perfil) {
+    var hs = habitos(), H = [], D = [];
+    if (R.estres === "casi" || R.estres === "siempre") H.push("papel"); else if (R.estres === "algunos") H.push("respira");
+    if (R.sueno === "madrugada" || R.sueno === "cansada") H.push("cafe"); else if (R.sueno === "poco") H.push("horario");
+    if (R.antojos === "diario" || R.antojos === "aveces") H.push("orden");
+    if (hs.indexOf("chicle") !== -1 || hs.indexOf("popote") !== -1 || hs.indexOf("gas") !== -1) D.push("aire");
+    else if (R.comes === "rapido") D.push("despacio");
+    if (R.bano && R.bano !== "diario" || hs.indexOf("agua") !== -1) D.push("fibra");
+    if (hs.indexOf("frijoles") !== -1) D.push("frijoles");
+    D.push("camina");
+    var k = perfil === "descanso" ? H.slice(0, 2).concat(D) : perfil === "digestion" ? D.slice(0, 2).concat(H, D.slice(2)) : [];
+    if (perfil === "ambas") for (var i = 0; i < 4; i++) { if (H[i]) k.push(H[i]); if (D[i]) k.push(D[i]); }
+    return k.slice(0, 3).map(function (x) { return TIPS[x]; });
   }
 
   /* Hasta dónde baja en la página final: Clarity y, lo importante, Neon */
@@ -413,8 +404,7 @@
   function resultado(nuevo) {
     var s = senales(), P = PERFIL[s.perfil];
     $(".r-titulo").innerHTML = P.t;
-    $(".r-dx").textContent = (s.h + s.d === 0) ? "Marcaste muy pocas señales, y qué bueno. Aquí abajo va lo poco que se puede afinar."
-      : P.dx.replace("{h}", s.h).replace("{hMax}", s.hMax).replace("{d}", s.d).replace("{dMax}", s.dMax);
+    $(".r-dx").textContent = (s.h + s.d === 0) ? "Marcaste muy pocas señales, y qué bueno." : P.dx;
 
     var z = zonas();
     [[".hoy", 1], [".con", 3]].forEach(function (l) {
@@ -425,44 +415,26 @@
     }).join("");
 
     /* Plan de 7 días: una acción por zona que marcó, y siempre la de la panza */
-    $(".r-tips").innerHTML = plan7(z).map(function (t) {
+    $(".r-tips").innerHTML = plan7(s.perfil).map(function (t) {
       return "<li><i>" + t.e + "</i><h3>" + esc(t.t) + "</h3><p>" + esc(t.como) + "</p>" +
-        (t.porque ? '<p class="r-porque"><b>🔬 La ciencia:</b> ' + esc(t.porque) +
+        (t.porque ? '<p class="r-porque"><b>🔬</b> ' + esc(t.porque) +
           (t.fuente ? ' <a href="' + t.url + '" target="_blank" rel="noopener">' + esc(t.fuente) + "</a>" : "") + "</p>" : "") + "</li>";
     }).join("");
     $(".r-ya").hidden = R.ftn !== "actual";
-    $(".r-bajada").textContent = (s.h + s.d === 0)
-      ? "Casi todo lo haces bien. Esto fue lo poco que marcaste:" : P.p;
     $(".r-barras").innerHTML =
       '<section class="' + (s.hP >= s.dP ? "mas" : "") + '"><p>Descanso y estrés <small>' + s.h + " de " + s.hMax + ' señales</small></p><div><i data-w="' + s.hP + '"></i></div></section>' +
       '<section class="' + (s.dP >= s.hP ? "mas" : "") + '"><p>Digestión <small>' + s.d + " de " + s.dMax + ' señales</small></p><div><i data-w="' + s.dP + '"></i></div></section>';
 
-    var c = contaste(s.perfil);
-    $(".r-lista").innerHTML = c.map(function (x) { return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</li>"; }).join("");
-    var prob = PROBADO.filter(function (x) { return tiene("probado", x[0]); })[0] || PROBADO[4];
-    $(".r-remate").textContent = prob[1];
-
-    /* Las 3 etapas, con lo suyo marcado en la que le toca */
-    var hs = habitos();
-    var porTi = {
-      1: R.sueno && R.sueno !== "bien" ? "Me dijiste: “" + opcion("sueno", R.sueno)[1].toLowerCase() + "”. Empezamos por ahí."
-        : (R.estres === "casi" || R.estres === "siempre") ? "Me dijiste que andas estresada. Empezamos por ahí."
-        : R.antojos === "diario" ? "Me dijiste que los antojos te pegan casi diario. Empezamos por ahí." : "",
-      2: hs.length ? "Marcaste " + enlista(hs.map(function (h) { return DIJO.habitos[h]; })) + ". Aquí lo acomodamos."
-        : R.bano && R.bano !== "diario" ? "Me dijiste que batallas para ir al baño. Aquí lo trabajamos."
-        : R.comes && R.comes !== "calma" ? "Me dijiste: “" + opcion("comes", R.comes)[1].toLowerCase() + "”. Aquí lo acomodamos." : "",
-      3: (R.meta === "grasa" ? "Quieres bajar grasa: el déficit llega en la semana 3, con proteína en cada comida. " : "") + (LUGAR[R.lugar] || "")
-    };
-    $(".r-futuro").textContent = "Y si 7 días ya se sienten, imagínate el 7 de febrero, después de 4 semanas de Reset: " + (FUTURO[R.futuro] || FUTURO.agusto) + ".";
+    $(".r-lista").innerHTML = contaste(s.perfil).slice(0, 3).map(function (x) { return "<li>" + esc(x[0]) + "</li>"; }).join("");
 
     /* 3 razones: su semana clave, lo que la ha frenado y que no va sola */
     var f = FRENO[R.freno] || FRENO.inicio;
-    var claveTxt = s.perfil === "ambas" ? "Tus semanas clave son la 1 y la 2: Hormonas y Digestión."
+    var claveTxt = s.perfil === "ambas" ? "Tus semanas clave: la 1, Hormonas, y la 2, Digestión."
       : s.perfil === "descanso" ? "Tu semana clave es la 1: Hormonas." : "Tu semana clave es la 2: Digestión.";
     var razones = [
-      ["Va en el orden que tu cuerpo necesita", claveTxt + " " + (porTi[P.clave[0]] || "")],
-      [f[0], "Me dijiste: “" + (opcion("freno", R.freno)[1] || "No sé por dónde empezar") + "”. " + f[1]],
-      ["No lo haces sola", "Cada fin de semana nos vemos en vivo, y entras a una comunidad de mujeres que van en la misma semana que tú."]
+      ["Va en el orden que tu cuerpo necesita", claveTxt],
+      [f[0], f[1]],
+      ["No lo haces sola", "Nos vemos en vivo cada fin de semana."]
     ];
     $(".r-raz").innerHTML = razones.map(function (x, i) {
       return "<li><span>" + (i + 1) + "</span><h3>" + esc(x[0]) + "</h3><p>" + esc(x[1]) + "</p></li>";
