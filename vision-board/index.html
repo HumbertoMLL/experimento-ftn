@@ -725,10 +725,17 @@ async function resultado(c0) {
       const k = Math.min(1, 768 / Math.max(im.width, im.height)), c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       const selfie = c.toDataURL("image/jpeg", 0.85).split(",")[1];
-      const res = await Promise.all(quien.map((s) => fetch("/api/retrato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sesion, area: s.a, n: s.n, selfie }) })
-        .then((r) => r.json()).then(async (j) => { if (!j.ok) return j.error || "error"; S.yo[s.a] = URL.createObjectURL(await (await fetch("data:" + j.tipo + ";base64," + j.imagen)).blob()); return "ok"; }).catch(() => "error")));
-      const bien = res.filter((r) => r === "ok").length;
-      if (!bien) { av.textContent = res.includes("limite") ? "Ya usaste tus intentos de selfie en este board." : res.includes("tope") ? "Hoy ya se llenó el cupo de selfies. Vuelve mañana y lo intentas." : "No se pudo con esa foto. Prueba con otra, de frente y con buena luz."; fs.value = ""; return; }
+      /* una sola imagen con 4 cuadritos (2 x 2); aquí se corta en 4 */
+      const ped = []; quien.forEach((s) => { if (ped.length < 4 && !ped.some((x) => x.area === s.a)) ped.push({ area: s.a, n: s.n }); });
+      const j = await fetch("/api/retrato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sesion, escenas: ped, selfie }) }).then((r) => r.json()).catch(() => ({}));
+      if (!j.ok) { av.textContent = j.error === "limite" ? "Ya usaste tus intentos de selfie en este board." : j.error === "tope" ? "Hoy ya se llenó el cupo de selfies. Vuelve mañana y lo intentas." : "No se pudo con esa foto. Prueba con otra, de frente y con buena luz."; fs.value = ""; return; }
+      const g = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = "data:" + j.tipo + ";base64," + j.imagen; });
+      const cw = g.width / 2, ch = g.height / 2, m = Math.round(g.width * 0.012);
+      for (let i = 0; i < ped.length; i++) {
+        const q = document.createElement("canvas"); q.width = Math.round(cw - 2 * m); q.height = Math.round(ch - 2 * m);
+        q.getContext("2d").drawImage(g, (i % 2) * cw + m, Math.floor(i / 2) * ch + m, q.width, q.height, 0, 0, q.width, q.height);
+        S.yo[ped[i].area] = URL.createObjectURL(await new Promise((ok) => q.toBlob(ok, "image/jpeg", 0.92)));
+      }
       pintaDetalles(); await refresca(); av.textContent = "¡Lista! Ya sales tú en tu board 🤩 ¿No te convenció? Sube otra foto.";
       img.scrollIntoView({ block: "center", behavior: "smooth" });
     } catch (e) { av.textContent = "No pude leer esa foto. Prueba con otra."; }

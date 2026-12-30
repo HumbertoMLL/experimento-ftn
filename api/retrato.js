@@ -1,14 +1,19 @@
 /* ============================================================
    VISION BOARD 2027  ·  /api/retrato
    ------------------------------------------------------------
-   Recibe la selfie de una persona y una escena (área + número de
-   deseo) y devuelve una foto de ella en esa escena, hecha con
-   Gemini. La selfie no se guarda: se manda a Gemini y se olvida.
+   Recibe la selfie de una persona y sus escenas (área + número de
+   deseo, hasta 4) y devuelve UNA sola imagen con 4 cuadritos
+   (2 x 2), ella en cada escena, hecha con Gemini. La página la
+   corta en 4. Así cada selfie cuesta una imagen y no cuatro.
+   La selfie no se guarda: se manda a Gemini y se olvida.
+
+   (Todavía acepta el pedido viejo de una escena por llamada,
+   para quien tenga la página abierta desde antes.)
 
    Candados para cuidar el gasto:
    - solo sesiones que ya existen en vision_sesiones y dejaron WhatsApp
-   - máximo POR_SESION fotos por persona
-   - máximo VISION_TOPE_DIARIO fotos al día entre todas (600 si no se pone)
+   - máximo INTENTOS selfies por persona (cada una cuenta 4 en la columna retratos)
+   - máximo VISION_TOPE_DIARIO imágenes al día entre todas (600 si no se pone)
    Las escenas están escritas aquí: la página no puede mandar su
    propio texto a Gemini.
 
@@ -21,7 +26,22 @@
    ============================================================ */
 
 const MODELO = "gemini-3.1-flash-image";
-const POR_SESION = 10;
+const POR_SESION = 10; // pedido viejo: fotos sueltas
+const INTENTOS = 2;    // pedido nuevo: selfies por persona
+
+const LUGARES = ["Top-left", "Top-right", "Bottom-left", "Bottom-right"];
+const REJILLA =
+  "This is a real photo of a woman. Create ONE image that is a 2x2 grid of four separate realistic candid photos of this exact same woman. The four panels are exactly the same size, each one a vertical 3:4 photo, divided by one thin straight white vertical line at the exact center and one thin straight white horizontal line at the exact center. In every panel keep her face, age, skin tone, hair, glasses if she wears them, and body shape exactly as they are in her photo. Do not make her thinner, younger or more glamorous. She is fully and casually dressed, with different clothes in each panel. Each panel is its own complete photo with her clearly visible and her face well inside the panel, never cut by the dividing lines. Natural phone-camera look, warm light, no text, no numbers, no logos. ";
+
+/* completa a 4 escenas (si eligió menos, repite área con otro deseo) y arma el texto */
+export function rejilla(pedidas) {
+  const e = pedidas.slice(0, 4);
+  for (let i = 0; e.length < 4 && i < 12; i++) {
+    const b = pedidas[i % pedidas.length], n = ((b.n + Math.floor(i / pedidas.length)) % 4) + 1;
+    if (!e.some((x) => x.area === b.area && x.n === n)) e.push({ area: b.area, n });
+  }
+  return REJILLA + e.map((x, i) => LUGARES[i] + " panel: " + ESCENAS[x.area][x.n - 1]).join(" ");
+}
 
 const BASE =
   "This is a real photo of a woman. Create a new realistic candid photo of this exact same woman: keep her face, age, skin tone, hair, glasses if she wears them, and body shape exactly as they are. Do not make her thinner, younger or more glamorous. She is fully and casually dressed. Natural phone-camera look, warm light, vertical photo, no text or logos. Scene: ";
@@ -100,12 +120,17 @@ export default async function handler(req, res) {
   if (!key) return res.status(503).json({ ok: false, error: "Sin llave" });
 
   const sesion = typeof b.sesion === "string" && /^[a-z0-9-]{8,40}$/.test(b.sesion) ? b.sesion : null;
-  const escena = (ESCENAS[b.area] || [])[(b.n | 0) - 1];
+  const pedidas = Array.isArray(b.escenas)
+    ? b.escenas.slice(0, 4).map((x) => ({ area: x && x.area, n: (x && x.n) | 0 })).filter((x) => (ESCENAS[x.area] || [])[x.n - 1])
+    : null;
+  const escena = pedidas ? (pedidas.length ? "rejilla" : null) : (ESCENAS[b.area] || [])[(b.n | 0) - 1];
   const selfie = typeof b.selfie === "string" && b.selfie.length > 2000 && b.selfie.length < 900000 && /^[A-Za-z0-9+/=]+$/.test(b.selfie) ? b.selfie : null;
   if (!sesion || !escena || !selfie) return res.status(400).json({ ok: false, error: "Datos invalidos" });
 
   try {
-    const s = await sql("update vision_sesiones set retratos = retratos + 1 where sesion = $1 and whatsapp is not null and retratos < $2 returning retratos", [sesion, POR_SESION]);
+    const s = pedidas
+      ? await sql("update vision_sesiones set retratos = retratos + 4 where sesion = $1 and whatsapp is not null and retratos + 4 <= $2 returning retratos", [sesion, INTENTOS * 4])
+      : await sql("update vision_sesiones set retratos = retratos + 1 where sesion = $1 and whatsapp is not null and retratos < $2 returning retratos", [sesion, POR_SESION]);
     if (!s.rows || !s.rows.length) return res.status(403).json({ ok: false, error: "limite" });
     const tope = parseInt(process.env.VISION_TOPE_DIARIO, 10) || 600;
     const d = await sql("insert into vision_retratos_dia (dia, n) values (current_date, 1) on conflict (dia) do update set n = vision_retratos_dia.n + 1 where vision_retratos_dia.n < $1 returning n", [tope]);
@@ -120,7 +145,7 @@ export default async function handler(req, res) {
       method: "POST",
       headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [{ parts: [{ inlineData: { mimeType: "image/jpeg", data: selfie } }, { text: BASE + escena }] }],
+        contents: [{ parts: [{ inlineData: { mimeType: "image/jpeg", data: selfie } }, { text: pedidas ? rejilla(pedidas) : BASE + escena }] }],
         generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "3:4" } },
       }),
     });
