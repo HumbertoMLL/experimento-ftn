@@ -47,7 +47,7 @@ section{padding:56px 0}
 .btn.wa svg{width:26px;height:26px}
 
 /* precio */
-.precio{margin-top:14px;color:#111}
+.precio{margin:14px auto 0;color:#111;max-width:420px}
 .precio .monto{font-weight:700;font-size:clamp(23px,6.5vw,38px);line-height:1.15;white-space:nowrap}
 .precio .diario{font-weight:700}
 .precio .regular{font-size:15px;color:#3A3A3A;margin-top:2px}
@@ -79,7 +79,7 @@ section{padding:56px 0}
 .fuente{font-size:14px;margin:26px auto 0;max-width:640px}
 
 /* 3 · hero */
-.hero{padding:14px 0 0}
+.hero{padding:14px 0 34px}
 .hero h1{font-size:clamp(25px,6.8vw,46px);font-weight:400;margin:8px 0 10px}
 .hero h1 em{display:block}
 .hero .checks{margin-bottom:16px}
@@ -111,8 +111,8 @@ section{padding:56px 0}
 .incluye h2{font-size:clamp(29px,7vw,44px)}
 .incluye .subt{font-size:clamp(19px,4.8vw,25px);margin-top:6px}
 .incluye .linea{margin:6px 0 28px}
-.grid{display:grid;gap:16px}
-.tarjeta{background:#D9FAF9;border-radius:16px;padding:22px 18px;display:grid;justify-items:center;align-content:start;gap:14px;color:#111}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tarjeta{background:#D9FAF9;border-radius:16px;padding:14px 12px;display:grid;align-content:center;color:#111;font-size:15px;line-height:1.35}
 .redonda{width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:50% 22%}
 
 /* 7 · testimonios */
@@ -171,10 +171,10 @@ details p{padding:0 0 16px 22px}
   body{font-size:18px}
   section{padding:80px 0}
   .dos{grid-template-columns:1fr 1fr;gap:56px}
-  .hero{padding:30px 0 0}
+  .hero{padding:30px 0 60px}
   .logo img{width:320px}
   .sello span:nth-child(1){font-size:26px}.sello span:nth-child(2){font-size:48px}.sello span:nth-child(3){font-size:31px}
-  .grid{grid-template-columns:repeat(3,1fr);gap:22px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto}.tarjeta{font-size:17px;padding:20px 16px}
   .bolas{grid-template-columns:repeat(3,1fr)}
   .pista{grid-auto-columns:calc((100% - 16px)/2)}
   .origen .col.centro{text-align:left}.origen .logo{justify-content:flex-start}
