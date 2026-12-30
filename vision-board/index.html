@@ -478,16 +478,15 @@ function portada() {
 
 /* WhatsApp: se pide al final, cuando ya contestó todo */
 function pideWhats() {
-  if (S.wa) return arma();
+  if (S.wa === "si") return arma();
   i = pasos().length; limpia(); window.scrollTo(0, 0);
   document.getElementById("avance").style.width = "100%"; document.getElementById("cuenta").textContent = "";
-  const el = $('<section class="paso"><p class="emo">📲</p><p class="etapa">Último paso</p><h2>¡Listo' + (S.nombre ? ", " + esc(S.nombre) : "") + '! Tu board ya está. ¿A qué WhatsApp te escribo?</h2>' +
-    '<p class="mini" style="margin-top:0">Para mandarte recordatorios y tips para que sí lo cumplas. Con tu número también puedes subir una selfie y salir tú en tu board. 🤳</p>' +
+  const el = $('<section class="paso"><p class="emo">📲</p><p class="etapa">Último paso</p><h2>¡Listo' + (S.nombre ? ", " + esc(S.nombre) : "") + '! Tu board ya está. Deja tu WhatsApp para verlo 👇</h2>' +
+    '<p class="mini" style="margin-top:0">Ahí te mando recordatorios y tips para que sí lo cumplas. Y con tu número puedes subir una selfie y salir tú en tu board. 🤳</p>' +
     '<input class="campo" type="tel" inputmode="tel" autocomplete="tel" placeholder="55 1234 5678" maxlength="20" aria-label="Tu WhatsApp, con lada">' +
     '<p class="error" hidden>Revisa tu número: van al menos 10 dígitos.</p>' +
     '<button type="button" class="boton acento">Ver mi board 🤩</button>' +
-    '<p class="mini">Al dejar tu número aceptas que FTN te escriba por WhatsApp. Puedes pedir que dejemos de escribirte cuando quieras.</p>' +
-    '<button type="button" class="liga">Ver mi board sin dejar mi número</button></section>');
+    '<p class="mini">Al dejar tu número aceptas que FTN te escriba por WhatsApp. Puedes pedir que dejemos de escribirte cuando quieras.</p></section>');
   app.appendChild(el);
   const c = el.querySelector("input"), err = el.querySelector(".error");
   const ok = () => {
@@ -498,7 +497,6 @@ function pideWhats() {
     arma();
   };
   el.querySelector(".boton").onclick = ok; c.onkeydown = (e) => { if (e.key === "Enter") ok(); };
-  el.querySelector(".liga").onclick = () => { S.wa = "no"; arma(); };
 }
 
 /* ---------- lo que va en el board ---------- */
