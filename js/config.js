@@ -455,7 +455,8 @@ window.FTN_CONFIG = {
   }
   retos["reset"] = landing("Reto Reset 2027", "reset-");
   /* Solo /reset: también /customerservice, /ftnsocialmedia y /posadas-fest */
-  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest", "vision-board", "vision-board-influencer");
+  /* "ebooks" y "premio" salen de la dirección /reset-ebooks y /reset-premio: el pago va con src=reset-ebooks y src=reset-premio */
+  retos["reset"].canales = oferta.canales.concat("customerservice", "ftnsocialmedia", "posadas-fest", "vision-board", "vision-board-influencer", "ebooks", "premio");
   /* Quien llega del vision board (/vision-board y /vision-board/influencer): el src va tal cual, sin el prefijo reset- */
   retos["reset"].srcPorCanal = { "vision-board": "vision-board", "vision-board-influencer": "vision-board-influencer" };
   retos["reset-hormonas"] = landing("Reto Reset 2027 · Hormonas", "reset-hormonas-");
