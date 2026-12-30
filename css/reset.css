@@ -827,3 +827,29 @@ body.v-carta .carta.vsl{padding:36px 0 44px}
 .garantia b{display:block;font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px}
 body.v-carta #oferta .garantia{color:#fff}
 @media (min-width:700px){.garantia{font-size:19px;max-width:420px}.garantia b{font-size:28px}}
+
+/* ============================================================
+   /reset-premio (body.v-n.v-p) · 29 dic 2026 · basada en la propuesta de Rudy
+   Portada con el cheque de $100,000 y planes enseguida.
+   ============================================================ */
+.v-p .promesa{padding-top:20px}
+.v-p .promesa .arriba{font-size:15px;font-weight:800;letter-spacing:-.01em;color:var(--rosa-txt);margin-bottom:6px}
+.v-p .promesa h1{font-size:clamp(30px,8.6vw,40px);line-height:1.02;text-wrap:balance}
+.v-p .foto-bren{margin-top:12px;padding:40px 0 34px}
+.v-p .foto-bren .fiesta{width:min(74%,calc(24vh*1.45),330px);max-width:none;margin:0 auto;padding:0}
+.v-p .golpe{padding-top:44px}
+.v-p .golpe .logo{width:min(46%,200px);height:auto;margin:0 auto}
+.v-p .golpe .gancho{font-size:clamp(27px,7.8vw,36px);line-height:1.02;letter-spacing:-.04em;margin-top:8px}
+.v-p .golpe .gancho em{color:#FFC93C;font-style:normal;white-space:nowrap}
+.v-p .golpe .sub{font-size:16px;line-height:1.3;margin-top:9px;text-wrap:balance}
+.v-p .golpe .cta{margin-top:14px}
+@media (max-width:699px) and (max-height:700px){.v-p .promesa h1{font-size:27px}.v-p .foto-bren{padding:34px 0 28px}.v-p .foto-bren .fiesta{width:min(60%,calc(19vh*1.45))}.v-p .golpe .sub{font-size:15px;margin-top:6px}.v-p .golpe .gancho{font-size:27px}}
+@media (min-width:700px){
+  .v-p .promesa .arriba{font-size:18px}
+  .v-p .promesa h1{font-size:clamp(42px,4.6vw,58px)}
+  .v-p .foto-bren{padding:66px 0 60px}
+  .v-p .foto-bren .fiesta{width:min(420px,calc(26vh*1.45))}
+  .v-p .golpe .logo{width:230px}
+  .v-p .golpe .gancho{font-size:52px}.v-p .golpe .sub{font-size:19px}
+}
+@media (min-width:700px) and (max-height:920px){.v-p .promesa h1{font-size:40px}.v-p .foto-bren{padding:58px 0 48px}.v-p .foto-bren .fiesta{width:min(300px,calc(22vh*1.45))}.v-p .golpe .gancho{font-size:40px}.v-p .golpe .sub{font-size:17px;margin-top:6px}}
