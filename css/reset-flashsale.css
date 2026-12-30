@@ -112,6 +112,11 @@ section{padding:56px 0}
 .incluye .subt{font-size:clamp(19px,4.8vw,25px);margin-top:6px}
 .incluye .linea{margin:6px 0 28px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bonos-t{font-size:22px;font-weight:800;margin:30px 0 12px;color:#111}
+.bonos{list-style:none;counter-reset:b;margin:0 auto;padding:0;max-width:560px;text-align:left;display:grid;gap:12px}
+.bonos li{counter-increment:b;position:relative;padding-left:46px;font-size:15px;line-height:1.4;color:#111}
+.bonos li::before{content:counter(b);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#111;color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px}
+.bonos b{display:block;font-size:17px;font-weight:800}
 .tarjeta{background:#D9FAF9;border-radius:16px;padding:14px 12px;display:grid;align-content:center;color:#111;font-size:15px;line-height:1.35}
 .redonda{width:118px;height:118px;border-radius:50%;object-fit:cover;object-position:50% 22%}
 
