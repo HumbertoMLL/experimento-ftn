@@ -789,10 +789,14 @@ body.v-carta .carta.vsl{padding:36px 0 44px}
 .v-e .foto-bren{margin-top:12px;padding-top:46px;padding-bottom:36px}
 .v-e .portadas{--eh:min(13.5vh,112px);--g:9px;display:grid;gap:var(--g);transform:rotate(-2.2deg) scale(1.04)}
 .v-e .portadas .fila{overflow:hidden;padding:3px 0}
-.v-e .portadas .fila>div{display:flex;gap:var(--g);padding-right:var(--g);width:max-content;animation:eb-corre 76s linear infinite}
-.v-e .portadas .f1>div{animation-direction:reverse;animation-duration:88s}
+.v-e .portadas .fila>div{display:flex;gap:var(--g);padding-right:var(--g);width:max-content;animation:eb-corre 150s linear infinite;will-change:transform;backface-visibility:hidden}
+.v-e .portadas .f1>div{animation-direction:reverse;animation-duration:176s}
 .v-e .portadas img{height:var(--eh);width:auto;border-radius:5px;box-shadow:0 0 0 2px #fff}
-@keyframes eb-corre{to{transform:translateX(-50%)}}
+@keyframes eb-corre{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* Sin clip-path sobre las filas que se mueven (en iPhone parpadea): la diagonal de arriba la pinta un triángulo blanco fijo */
+.v-e .foto-bren{clip-path:none;overflow:hidden}
+.v-e .foto-bren::before{content:"";position:absolute;z-index:2;left:0;right:0;top:-1px;height:31px;background:#fff;clip-path:polygon(0 0,100% 0,0 100%);pointer-events:none}
+.v-e .portadas img{backface-visibility:hidden}
 @media (prefers-reduced-motion:reduce){.v-e .portadas .fila>div{animation:none}}
 .v-e .golpe{padding-top:44px}
 .v-e .golpe .logo{width:min(46%,200px);height:auto;margin:0 auto}
@@ -809,6 +813,7 @@ body.v-carta .carta.vsl{padding:36px 0 44px}
 @media (min-width:700px){
   .v-e .promesa h1{font-size:clamp(40px,4.2vw,54px)}
   .v-e .portadas{--eh:min(17vh,170px);--g:12px}
+  .v-e .foto-bren::before{height:57px}
   .v-e .foto-bren{padding-top:70px;padding-bottom:60px}
   .v-e .golpe .logo{width:230px}
   .v-e .golpe .gancho{font-size:60px}.v-e .golpe .sub{font-size:20px}.v-e .golpe .cien{font-size:24px}
