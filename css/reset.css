@@ -853,3 +853,13 @@ body.v-carta #oferta .garantia{color:#fff}
   .v-p .golpe .gancho{font-size:52px}.v-p .golpe .sub{font-size:19px}
 }
 @media (min-width:700px) and (max-height:920px){.v-p .promesa h1{font-size:40px}.v-p .foto-bren{padding:58px 0 48px}.v-p .foto-bren .fiesta{width:min(300px,calc(22vh*1.45))}.v-p .golpe .gancho{font-size:40px}.v-p .golpe .sub{font-size:17px;margin-top:6px}}
+
+/* Ganadora de enero 2026 con su día 1 y día 28 (30 dic 2026): la foto se ve completa y el título va abajo */
+.gano.dias img{height:auto;aspect-ratio:1/1;object-position:center;display:block;max-width:720px;margin:0 auto}
+.gano.dias::after{display:none}
+.gano.dias h2{position:static;padding:18px 18px 30px}
+@media (min-width:1180px){
+  .gano.dias{display:grid;align-content:center;padding:48px 40px}
+  .gano.dias img{position:static;height:auto;max-width:640px}
+  .gano.dias h2{padding:24px 0 0;font-size:clamp(40px,3.6vw,60px)}
+}
